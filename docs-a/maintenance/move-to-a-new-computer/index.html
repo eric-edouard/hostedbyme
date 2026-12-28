@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta name="robots" content="noindex, nofollow"><style>/* Life's brand (docs/brand.md): the one source of its values. Pages inline or link this file first (its @import must
+   come before any rule); the email (apps/server/src/memory/email.ts), the Mac app (apps/mac/Sources/LifeApp/Brand.swift)
+   and the phone (apps/ios/Shared/Palette.swift) copy its values, and brand.test.ts fails when a copy
+   drifts. Colour always means something; most of a screen is black and cream. */
+
+:root {
+  --bg: light-dark(#f3f4f5, #000000);
+  --fg: light-dark(#0d0e11, #fff8ea);
+  --card: light-dark(#e8e9eb, #0b0c0e);
+  --tile: light-dark(#e8e9eb, #111214);
+  --sheet: light-dark(#f3f4f5, #000000);
+  /* A small sheet over a page of the same black: lifted, so its edge shows. */
+  --raised: light-dark(#f3f4f5, #1a1c20);
+  --paper: light-dark(#fbfbfa, #131416);
+  --muted: light-dark(#57544f, #8a867e);
+  --faint: light-dark(#6c6964, #85817a);
+  --line: light-dark(#d8d9dc, #1f2024);
+  /* The body of a thing drawn in Settings: a pendant, a phone, a laptop. */
+  --frame: light-dark(#aeb1b7, #44474e);
+  /* Needs the owner, a deadline, a failure. */
+  --flag: light-dark(#b3412b, #f0896f);
+  /* An agent, or a guess of Life's. */
+  --ai: light-dark(#33468f, #9aa8ec);
+  /* It worked. */
+  --ok: light-dark(#2c7a4b, #78b88a);
+  /* The computer's load: working hard, then overloaded. Never "needs you": that is --flag. */
+  --warn: light-dark(#b45f06, #f5a742);
+  --critical: light-dark(#c4261a, #ff5f4a);
+  /* Text on a filled button. */
+  --on: light-dark(#f3f4f5, #000000);
+  /* On track for native iOS switches: warm slate so the white thumb stays legible in both themes. */
+  --switch-on: light-dark(#3b3935, #56534e);
+  /* Display accent face (`>= 24 px`): DM Sans; legible reading/UI text (`<= 19 px`) uses the system sans (SF Pro on Apple). */
+  --sans:
+    "DM Sans", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI",
+    sans-serif;
+  /* Code, figures and the pairing code. */
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  /* Cream at a strength, over whatever it sits on (the phone's `Palette.tint`, `glass`, `wash`). Quiet
+     pills, his bubble and a loading shape; floating controls; an unfolded item. */
+  --tint: color-mix(in srgb, var(--fg) 10%, transparent);
+  --glass: color-mix(in srgb, var(--fg) 14%, transparent);
+  --wash: color-mix(in srgb, var(--fg) 5%, transparent);
+  /* A face's hue: the initial of someone with no picture, the same for a name every time. Each at least 3:1 on `bg`;
+     never red or bright green: those mean `flag` and `ok`. */
+  --face-rose: light-dark(#a3345e, #ee8fb1);
+  --face-amber: light-dark(#8f5510, #f2ad5b);
+  --face-sand: light-dark(#7a5a24, #e3c48f);
+  --face-sage: light-dark(#3f6b35, #a7cf96);
+  --face-teal: light-dark(#126e66, #6cd0c4);
+  --face-sky: light-dark(#1f5f8b, #86c5f0);
+  --face-orchid: light-dark(#6a3ba6, #c59bf0);
+  --face-silver: light-dark(#555963, #c4c7cf);
+  /* Four shapes: a button is a full pill; a small control 12; a block in the thread (option card, box, settings
+     block) 18; a sheet 22. */
+  --control-radius: 12px;
+  --block-radius: 18px;
+  --panel-radius: 22px;
+  /* How big Life's L is drawn, everywhere, against the size each place first drew it at (owner, 23 Dec 2026: 0.78, a
+     capital letter's exact height as an iPhone symbol). After a change run `bun scripts/gen/draw-life-l.ts`: it redraws every icon. */
+  --mark-scale: 0.78;
+  /* The thread reading size and its first-level heading. */
+  --text-thread-body: 17px;
+  --text-thread-headline: 48px;
+  --thread-speaker-gap: 28px;
+  /* The wider brand scale: a profile's name 26, an unfolded header 19, a row's title 16, body 15, a row's line 13.5, a
+     section heading 13, meta 11.5. Weights 450, 600, 650 only. The opening greeting is 48;
+     earlier designs also used 44 and 34 for display text. */
+  --text-greeting: 48px;
+  --text-idea: 44px;
+  --text-question: 34px;
+  /* The Home Screen widget: a card's title in small and medium, then in large; its largest words; the minutes to an
+     event in medium, then in large. */
+  --text-widget-title: 24px;
+  --text-widget-title-large: 28px;
+  --text-widget-headline: 36px;
+  --text-widget-minutes: 56px;
+  --text-widget-minutes-large: 84px;
+  --text-onboarding-title: 30px;
+  --text-profile: 26px;
+  --text-header: 19px;
+  --text-title: 16px;
+  --text-body: 15px;
+  --text-line: 13.5px;
+  --text-heading: 13px;
+  --text-meta: 11.5px;
+  color-scheme: light dark;
+}
+/* Dark is each colour's second value (light-dark). The system's choice unless a page sets data-theme (the decisions
+   page's switcher). */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+</style><link rel="preload" as="font" type="font/woff2" href="/docs-a/_astro/DMSans-600.-InASSML.woff2" crossorigin><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Move to a new computer | Life docs</title><link rel="canonical" href="https://hostedbyme.app/docs-a/maintenance/move-to-a-new-computer/"/><link rel="sitemap" href="/docs-a/sitemap-index.xml"/><link rel="shortcut icon" href="/docs-a/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Move to a new computer"/><meta property="og:type" content="article"/><meta property="og:url" content="https://hostedbyme.app/docs-a/maintenance/move-to-a-new-computer/"/><meta property="og:locale" content="en"/><meta property="og:description" content="How do I move Life, with or without the old computer?"/><meta property="og:site_name" content="Life docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="How do I move Life, with or without the old computer?"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/docs-a/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/docs-a/_astro/common.FFyjfOwy.css"><script type="module" src="/docs-a/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><header class="bar print:hidden"><a class="home" href="/docs-a/" aria-label="Life docs"><svg viewBox="0 0 492 625" class="mark" aria-hidden="true">
+  <title>Life</title>
+  <path d="M14 0Q12 0 12.0 6.0Q12 12 14.478260869565217 12Q40.91304347826087 12 54.95652173913044 17.0Q69 22 76.23809523809524 37.0Q83.47619047619048 52 88 81L170 544Q178 587 168.0 600.0Q158 613 119.6 613Q118 613 118.0 619.0Q118 625 120.24242424242425 625Q142.66666666666666 625 170.13636363636363 623.5Q197.6060606060606 622 229 622Q261.1829268292683 622 290.5914634146342 623.5Q320 625 342 625Q344 625 344.0 619.0Q344 613 342 613Q315 613 301.0 607.5Q287 602 280.2142857142857 587.0Q273.42857142857144 572 268 543L187 85Q180 44.88059701492537 187.5 32.940298507462686Q195 21 223 21H249Q323 21 379.0 57.5Q435 94 480 171Q482 173 487.0 172.0Q492 171 491 168Q483 137 472.4347826086956 94.1826923076923Q461.8695652173913 51.36538461538461 456 15Q452.9162790697674 0 439.553488372093 0Z" fill="#181818" transform="translate(0 625) scale(1 -1)" />
+</svg><svg viewBox="0 -860 1567 860" class="word" aria-hidden="true">
+  <title>Life</title>
+  <g fill="#181818">
+    <path d="M14 0Q12 0 12.0 6.0Q12 12 14.478260869565217 12Q40.91304347826087 12 54.95652173913044 17.0Q69 22 76.23809523809524 37.0Q83.47619047619048 52 88 81L170 544Q178 587 168.0 600.0Q158 613 119.6 613Q118 613 118.0 619.0Q118 625 120.24242424242425 625Q142.66666666666666 625 170.13636363636363 623.5Q197.6060606060606 622 229 622Q261.1829268292683 622 290.5914634146342 623.5Q320 625 342 625Q344 625 344.0 619.0Q344 613 342 613Q315 613 301.0 607.5Q287 602 280.2142857142857 587.0Q273.42857142857144 572 268 543L187 85Q180 44.88059701492537 187.5 32.940298507462686Q195 21 223 21H249Q323 21 379.0 57.5Q435 94 480 171Q482 173 487.0 172.0Q492 171 491 168Q483 137 472.4347826086956 94.1826923076923Q461.8695652173913 51.36538461538461 456 15Q452.9162790697674 0 439.553488372093 0Z" transform="translate(1.50 0) scale(1.3760 -1.3760)" />
+    <path d="M714 0Q711 0 711 -6Q711 -12 714 -12Q745 -12 756 -26.5Q767 -41 767 -81L767 -260Q767 -293 760.5 -308.5Q754 -324 737 -324Q730 -324 720.5 -321Q711 -318 700 -313Q696 -312 693.5 -318Q691 -324 694 -325L845 -395Q847 -396 848 -396Q853 -396 858 -391Q863 -386 863 -382Q863 -370 862 -342Q861 -314 861 -262L861 -81Q861 -41 872.5 -26.5Q884 -12 915 -12Q918 -12 918 -6Q918 0 915 0Q895 0 869 -1Q843 -2 814 -2Q786 -2 760 -1Q734 0 714 0ZM810 -495Q782 -495 765.5 -511Q749 -527 749 -556Q749 -582 765.5 -597.5Q782 -613 810 -613Q838 -613 853 -597.5Q868 -582 868 -556Q868 -495 810 -495ZM930 0Q926 0 926 -6Q926 -12 930 -12Q968 -12 979 -25Q990 -38 990 -81L990 -306Q990 -328 984 -338.5Q978 -349 964 -352.5Q950 -356 926 -356Q923 -356 923 -365Q923 -374 926 -374Q961 -374 974 -383.5Q987 -393 988 -418Q993 -584 1051 -655Q1109 -726 1222 -726Q1278 -726 1309 -711Q1340 -696 1340 -667Q1340 -643 1324 -630.5Q1308 -618 1289 -618Q1262 -618 1251.5 -631.5Q1241 -645 1234 -661Q1227 -677 1217.5 -690Q1208 -703 1183 -703Q1140 -703 1112 -642Q1084 -581 1084 -439L1084 -81Q1084 -52 1090 -37Q1096 -22 1115 -17Q1134 -12 1173 -12Q1177 -12 1177 -6Q1177 0 1173 0Q1138 0 1104.5 -1Q1071 -2 1036 -2Q1007 -2 979.5 -1Q952 0 930 0ZM1191 -335Q1152 -344 1116.5 -347.5Q1081 -351 1041 -351L1041 -377Q1079 -377 1116 -380Q1153 -383 1194 -387Q1197 -387 1199 -379.5Q1201 -372 1201 -363Q1201 -353 1197.5 -343.5Q1194 -334 1191 -335ZM1408 12Q1343 12 1297.5 -15Q1252 -42 1228.5 -86.5Q1205 -131 1205 -182Q1205 -241 1234 -289Q1263 -337 1314 -366Q1365 -395 1431 -395Q1490 -395 1525.5 -368Q1561 -341 1561 -280Q1561 -267 1559 -258Q1557 -249 1550 -249L1454 -249Q1456 -306 1443 -340.5Q1430 -375 1393 -375Q1353 -375 1329.5 -334Q1306 -293 1306 -225Q1306 -167 1324 -125Q1342 -83 1377 -60Q1412 -37 1463 -37Q1493 -37 1513.5 -44.5Q1534 -52 1559 -65Q1561 -67 1564.5 -63Q1568 -59 1566 -56Q1529 -19 1490.5 -3.5Q1452 12 1408 12ZM1271 -248L1270 -267L1489 -271L1489 -249Z" />
+  </g>
+</svg><span>docs</span></a><button class="menu" type="button" popovertarget="starlight__sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lines" d="M4 7h16M4 12h16M4 17h10"></path><path class="cross" d="M6 6l12 12M18 6 6 18"></path></svg>Menu</button><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/docs-a/_astro/Search.astro_astro_type_script_index_0_lang.DuHep2Fk.js"></script></header><nav id="starlight__sidebar" class="tree print:hidden" popover aria-label="All pages" ontoggle="document.querySelector(&quot;.main-frame&quot;).inert = event.newState === &quot;open&quot;;
+this.querySelector(&quot;[aria-current]&quot;)?.scrollIntoView({ block: &quot;center&quot; })"><sl-sidebar-state-persist data-hash="01yzgzd" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul><li><h2>Get started</h2><ul><li><a href="/docs-a/">Introduction</a></li><li><a href="/docs-a/get-started/requirements-and-costs/">Requirements and costs</a></li><li><a href="/docs-a/get-started/install-on-mac/">Install on Mac</a></li><li><a href="/docs-a/get-started/install-on-windows/">Install on Windows</a></li><li><a href="/docs-a/get-started/install-on-iphone/">Install on iPhone</a></li><li><a href="/docs-a/get-started/install-on-android/">Install on Android</a></li><li><a href="/docs-a/get-started/platform-differences/">Platform differences</a></li></ul></li><li><h2>Privacy and security</h2><ul><li><a href="/docs-a/privacy-and-security/overview/">Overview</a></li><li><a href="/docs-a/privacy-and-security/what-leaves-your-computer/">What leaves your computer</a></li><li><a href="/docs-a/privacy-and-security/storage-and-encryption/">Storage and encryption</a></li><li><a href="/docs-a/privacy-and-security/agent-limits-and-approvals/">Agent limits and approvals</a></li><li><a href="/docs-a/privacy-and-security/remote-access-and-public-links/">Remote access and public links</a></li><li><a href="/docs-a/privacy-and-security/deletion-and-retention/">Deletion and retention</a></li></ul></li><li><h2>Use Life</h2><ul><li><details><summary>Ask Life<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul><li><a href="/docs-a/ask-life/ask-a-question/">Ask a question</a></li><li><a href="/docs-a/ask-life/hey-life-and-dictation/">Hey Life and dictation</a></li><li><a href="/docs-a/ask-life/siri-widgets-and-live-activities/">Siri, widgets and Live Activities</a></li></ul></details></li><li><details><summary>Messaging<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul><li><a href="/docs-a/messaging/connect-a-network/">Connect a network</a></li><li><a href="/docs-a/messaging/imessage/">iMessage</a></li><li><a href="/docs-a/messaging/read-and-reply/">Read and reply</a></li><li><a href="/docs-a/messaging/chat-filters/">Chat filters</a></li><li><a href="/docs-a/messaging/approve-and-send-a-message/">Approve and send a message</a></li><li><a href="/docs-a/messaging/writing-style-and-translation/">Writing style and translation</a></li><li><a href="/docs-a/messaging/deleted-and-edited-messages/">Deleted and edited messages</a></li></ul></details></li><li><details><summary>Voice and recordings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul><li><a href="/docs-a/voice-and-recordings/set-up-a-pendant/">Set up a pendant</a></li><li><a href="/docs-a/voice-and-recordings/record-and-replay/">Record and replay</a></li><li><a href="/docs-a/voice-and-recordings/transcription-and-speakers/">Transcription and speakers</a></li></ul></details></li><li><details><summary>Sources<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul><li><a href="/docs-a/sources/choose-sources/">Choose sources</a></li><li><a href="/docs-a/sources/mail-calendar-notes-and-calls/">Mail, calendar, notes and calls</a></li><li><a href="/docs-a/sources/photos-health-and-places/">Photos, health and places</a></li><li><a href="/docs-a/sources/screen-time-and-screen-words/">Screen Time and screen words</a></li><li><a href="/docs-a/sources/history-and-imports/">History and imports</a></li></ul></details></li><li><details><summary>Memory<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul><li><a href="/docs-a/memory/search/">Search</a></li><li><a href="/docs-a/memory/people-and-organizations/">People and organizations</a></li><li><a href="/docs-a/memory/areas-projects-and-add-ons/">Areas, projects and add-ons</a></li><li><a href="/docs-a/memory/correct-hide-or-delete/">Correct, hide or delete</a></li></ul></details></li><li><details><summary>Matters and plans<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul><li><a href="/docs-a/matters-and-plans/matters/">Matters</a></li><li><a href="/docs-a/matters-and-plans/requests-and-undo/">Requests and undo</a></li><li><a href="/docs-a/matters-and-plans/to-dos-reminders-and-calendar/">To-dos, reminders and calendar</a></li><li><a href="/docs-a/matters-and-plans/notifications/">Notifications</a></li></ul></details></li><li><details><summary>Agents and AI<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul><li><a href="/docs-a/agents-and-ai/automation-level/">Automation level</a></li><li><a href="/docs-a/agents-and-ai/standing-instructions/">Standing instructions</a></li><li><a href="/docs-a/agents-and-ai/agents/">Agents</a></li><li><a href="/docs-a/agents-and-ai/ai-models-and-spending/">AI models and spending</a></li><li><a href="/docs-a/agents-and-ai/website-sign-in/">Website sign-in</a></li><li><a href="/docs-a/agents-and-ai/publish-a-web-page/">Publish a web page</a></li></ul></details></li><li><details><summary>Control your computer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul><li><a href="/docs-a/control-your-computer/screen-and-clipboard/">Screen and clipboard</a></li><li><a href="/docs-a/control-your-computer/unlock-your-mac/">Unlock your Mac</a></li><li><a href="/docs-a/control-your-computer/run-as-administrator/">Run as administrator</a></li></ul></details></li></ul></li><li><h2>Run Life</h2><ul><li><details><summary>Devices and connections<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul><li><a href="/docs-a/devices-and-connections/pair-or-remove-a-device/">Pair or remove a device</a></li><li><a href="/docs-a/devices-and-connections/connect-chatgpt-or-claude/">Connect ChatGPT or Claude</a></li><li><a href="/docs-a/devices-and-connections/connect-another-life/">Connect another Life</a></li><li><a href="/docs-a/devices-and-connections/add-a-second-mac/">Add a second Mac</a></li><li><a href="/docs-a/devices-and-connections/install-a-plugin/">Install a plugin</a></li></ul></details></li><li><details open><summary>Maintenance<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul><li><a href="/docs-a/maintenance/settings/">Settings</a></li><li><a href="/docs-a/maintenance/updates/">Updates</a></li><li><a href="/docs-a/maintenance/back-up-and-restore/">Back up and restore</a></li><li><a href="/docs-a/maintenance/move-to-a-new-computer/" aria-current="page">Move to a new computer</a></li><li><a href="/docs-a/maintenance/troubleshooting/">Troubleshooting</a></li></ul></details></li></ul></li><li><h2>Reference</h2><ul><li><a href="/docs-a/reference/how-it-works-and-maps/">How it works and maps</a></li><li><a href="/docs-a/reference/mcp-tools/">MCP tools</a></li><li><a href="/docs-a/reference/plugin-api/">Plugin API</a></li><li><a href="/docs-a/reference/memory-files/">Memory files</a></li><li><a href="/docs-a/reference/architecture/">Architecture</a></li><li><a href="/docs-a/reference/contributing/">Contributing</a></li></ul></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script></nav><div class="main-frame"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="columns"><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="panel"><h1 id="_top">Move to a new computer</h1><p class="question">How do I move Life, with or without the old computer?</p><div class="page-actions print:hidden" data-pagefind-ignore><button type="button" data-copy="/docs-a/maintenance/move-to-a-new-computer.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v11H9zM15 9V4H5v11h4"></path></svg><span aria-live="polite">Copy as Markdown</span></button><a href="/docs-a/maintenance/move-to-a-new-computer.md">Open as Markdown</a></div><script type="module">var e=document.querySelector(`[data-copy]`);e?.addEventListener(`click`,async()=>{let t=e.querySelector(`span`),n=fetch(e.dataset.copy).then(async e=>{if(!e.ok)throw Error(e.statusText);return new Blob([await e.text()],{type:`text/plain`})});try{await navigator.clipboard.write([new ClipboardItem({"text/plain":n})]),t.textContent=`Copied`}catch{t.textContent=`Not copied. Open it instead`}setTimeout(()=>t.textContent=`Copy as Markdown`,2500)});</script></div><div class="panel"><div class="sl-markdown-content"><p>This page is not written yet.</p></div><nav class="turn print:hidden" aria-label="Previous and next page" data-pagefind-ignore><a href="/docs-a/maintenance/back-up-and-restore/" rel="prev"><small>Previous</small>Back up and restore</a><a href="/docs-a/maintenance/troubleshooting/" rel="next"><small>Next</small>Troubleshooting</a></nav></div></main><aside class="contents print:hidden"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li></ul></nav></starlight-toc><script type="module">var e=`_top`,t=class extends HTMLElement{_current=this.querySelector(`a[aria-current="true"]`);minH=parseInt(this.dataset.minH||`2`,10);maxH=parseInt(this.dataset.maxH||`3`,10);tocHeadingSelector=`h1#${e},:where(${[...Array.from({length:1+this.maxH-this.minH}).map((e,t)=>`h${this.minH+t}`)].join()})[id]`;set current(e){e!==this._current&&(this._current&&this._current.removeAttribute(`aria-current`),e.setAttribute(`aria-current`,`true`),this._current=e)}onIdle=e=>(window.requestIdleCallback||(e=>setTimeout(e,1)))(e);constructor(){super(),this.onIdle(()=>this.init())}init=()=>{let t=[...this.querySelectorAll(`a`)],n=e=>e.matches(this.tocHeadingSelector),r=t=>{for(;t;){if(t.matches(`.sl-markdown-content, main > *`))return document.getElementById(e);if(n(t))return t;let r=t.querySelector(this.tocHeadingSelector);if(r)return r;let i=t.previousElementSibling;for(;i?.lastElementChild;)i=i.lastElementChild;t=i??t.parentElement}return null},i=e=>{for(let{isIntersecting:n,target:i}of e){if(!n)continue;let e=r(i);if(!e)continue;let a=t.find(t=>t.hash===`#`+encodeURIComponent(e.id));if(a){this.current=a;break}}},a=document.querySelectorAll([`main :where(${this.tocHeadingSelector})`,`main :where(${this.tocHeadingSelector}, .sl-heading-wrapper) ~ *:not(:has(${this.tocHeadingSelector}))`,`main .sl-markdown-content > *:not(:has(${this.tocHeadingSelector}))`,`main > *:not(:has(${this.tocHeadingSelector}))`].join()),o,s=()=>{o||(o=new IntersectionObserver(i,{rootMargin:this.getRootMargin()}),a.forEach(e=>o.observe(e)))};s();let c;window.addEventListener(`resize`,()=>{o&&=(o.disconnect(),void 0),clearTimeout(c),c=setTimeout(()=>this.onIdle(s),200)})};getRootMargin(){let e=(document.querySelector(`header`)?.getBoundingClientRect().height||0)+(this.querySelector(`summary`)?.getBoundingClientRect().height||0)+32;return`-${e}px 0% ${e+53-document.documentElement.clientHeight}px`}};customElements.define(`starlight-toc`,t);</script></aside></div></div></body></html>

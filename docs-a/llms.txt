@@ -1,0 +1,112 @@
+# Life docs
+
+> Life runs on your Mac or Windows PC and builds a searchable memory from the sources you choose. Each link below is the page's Markdown.
+
+## Get started
+
+- [Introduction](https://hostedbyme.app/docs-a/index.md): What is Life, and where do I start?
+- [Requirements and costs](https://hostedbyme.app/docs-a/get-started/requirements-and-costs.md): What computer, phone and AI account do I need, and what does it cost?
+- [Install on Mac](https://hostedbyme.app/docs-a/get-started/install-on-mac.md): How do I install Life on a Mac, and which permissions does it ask for?
+- [Install on Windows](https://hostedbyme.app/docs-a/get-started/install-on-windows.md): How do I install Life on Windows, and what does the unsigned app warning mean?
+- [Install on iPhone](https://hostedbyme.app/docs-a/get-started/install-on-iphone.md): How do I install the app with TestFlight and pair it?
+- [Install on Android](https://hostedbyme.app/docs-a/get-started/install-on-android.md): How do I install the APK and pair the phone?
+- [Platform differences](https://hostedbyme.app/docs-a/get-started/platform-differences.md): Which features work on Mac, Windows, iPhone and Android?
+
+## Privacy and security
+
+- [Overview](https://hostedbyme.app/docs-a/privacy-and-security/overview.md): What does Life protect against, what does it not, and what do I do if I lose a phone or computer?
+- [What leaves your computer](https://hostedbyme.app/docs-a/privacy-and-security/what-leaves-your-computer.md): Which services receive data, including usage and error reports, and how do I turn each one off?
+- [Storage and encryption](https://hostedbyme.app/docs-a/privacy-and-security/storage-and-encryption.md): Where is each kind of data stored, and is it encrypted?
+- [Agent limits and approvals](https://hostedbyme.app/docs-a/privacy-and-security/agent-limits-and-approvals.md): What can agents do alone, and what needs my approval?
+- [Remote access and public links](https://hostedbyme.app/docs-a/privacy-and-security/remote-access-and-public-links.md): What can a relay, a paired app, another Life or anyone with a link see?
+- [Deletion and retention](https://hostedbyme.app/docs-a/privacy-and-security/deletion-and-retention.md): What does deleting remove, and what remains?
+
+## Use Life
+
+
+### Ask Life
+
+- [Ask a question](https://hostedbyme.app/docs-a/ask-life/ask-a-question.md): What can I ask, attach, share and follow up on?
+- [Hey Life and dictation](https://hostedbyme.app/docs-a/ask-life/hey-life-and-dictation.md): How do I ask by voice, and whose voice does Life accept?
+- [Siri, widgets and Live Activities](https://hostedbyme.app/docs-a/ask-life/siri-widgets-and-live-activities.md): How do I use Life without opening the app?
+
+### Messaging
+
+- [Connect a network](https://hostedbyme.app/docs-a/messaging/connect-a-network.md): How do I link WhatsApp, LINE, Instagram, Messenger, LinkedIn or Telegram, and what is the risk to my account?
+- [iMessage](https://hostedbyme.app/docs-a/messaging/imessage.md): What can Life read and do in iMessage?
+- [Read and reply](https://hostedbyme.app/docs-a/messaging/read-and-reply.md): What can I do in a chat, and what differs by network?
+- [Chat filters](https://hostedbyme.app/docs-a/messaging/chat-filters.md): Why is a chat missing from my list, and how do I bring it back?
+- [Approve and send a message](https://hostedbyme.app/docs-a/messaging/approve-and-send-a-message.md): What happens between a draft and a sent message?
+- [Writing style and translation](https://hostedbyme.app/docs-a/messaging/writing-style-and-translation.md): How does Life write like me, and translate chats?
+- [Deleted and edited messages](https://hostedbyme.app/docs-a/messaging/deleted-and-edited-messages.md): Which deleted messages does Life keep, and which does it miss?
+
+### Voice and recordings
+
+- [Set up a pendant](https://hostedbyme.app/docs-a/voice-and-recordings/set-up-a-pendant.md): How do I connect a pendant and check that it records?
+- [Record and replay](https://hostedbyme.app/docs-a/voice-and-recordings/record-and-replay.md): How do I pause, handle consent and play a recording again?
+- [Transcription and speakers](https://hostedbyme.app/docs-a/voice-and-recordings/transcription-and-speakers.md): Where is speech transcribed, and how are speakers recognized?
+
+### Sources
+
+- [Choose sources](https://hostedbyme.app/docs-a/sources/choose-sources.md): What can Life read, and how do I turn a source off?
+- [Mail, calendar, notes and calls](https://hostedbyme.app/docs-a/sources/mail-calendar-notes-and-calls.md): How does Life read each one, and when do I need my own Google client?
+- [Photos, health and places](https://hostedbyme.app/docs-a/sources/photos-health-and-places.md): What does Life read about photos, sleep, workouts and places?
+- [Screen Time and screen words](https://hostedbyme.app/docs-a/sources/screen-time-and-screen-words.md): What does Life keep about app use and the words on my screen, and what does it skip?
+- [History and imports](https://hostedbyme.app/docs-a/sources/history-and-imports.md): How far back does Life read, how do I import exports, and what does it cost?
+
+### Memory
+
+- [Search](https://hostedbyme.app/docs-a/memory/search.md): How do I find something, and does search leave my computer?
+- [People and organizations](https://hostedbyme.app/docs-a/memory/people-and-organizations.md): How does Life match one person across apps?
+- [Areas, projects and add-ons](https://hostedbyme.app/docs-a/memory/areas-projects-and-add-ons.md): How does Life organize what it knows, and what do the optional add-ons write about people?
+- [Correct, hide or delete](https://hostedbyme.app/docs-a/memory/correct-hide-or-delete.md): How do I fix or remove something, and what stays on disk?
+
+### Matters and plans
+
+- [Matters](https://hostedbyme.app/docs-a/matters-and-plans/matters.md): How does Life track something until it is finished?
+- [Requests and undo](https://hostedbyme.app/docs-a/matters-and-plans/requests-and-undo.md): What does Life ask me to decide, including payments, and what can I undo?
+- [To-dos, reminders and calendar](https://hostedbyme.app/docs-a/matters-and-plans/to-dos-reminders-and-calendar.md): Where does Life write to-dos and events?
+- [Notifications](https://hostedbyme.app/docs-a/matters-and-plans/notifications.md): When does Life notify me, and who can read the text?
+
+### Agents and AI
+
+- [Automation level](https://hostedbyme.app/docs-a/agents-and-ai/automation-level.md): What does Life start by itself, and how do I make it wait until I ask?
+- [Standing instructions](https://hostedbyme.app/docs-a/agents-and-ai/standing-instructions.md): Which of my rules does code enforce, and which does the AI follow?
+- [Agents](https://hostedbyme.app/docs-a/agents-and-ai/agents.md): How do I give an agent work and stop it, and what can it not be stopped from doing?
+- [AI models and spending](https://hostedbyme.app/docs-a/agents-and-ai/ai-models-and-spending.md): Which AI reads my data, and how do I limit spending?
+- [Website sign-in](https://hostedbyme.app/docs-a/agents-and-ai/website-sign-in.md): How does an agent use a site without seeing my password?
+- [Publish a web page](https://hostedbyme.app/docs-a/agents-and-ai/publish-a-web-page.md): Who can open a page Life publishes, and how do I take it down?
+
+### Control your computer
+
+- [Screen and clipboard](https://hostedbyme.app/docs-a/control-your-computer/screen-and-clipboard.md): How do I use my computer from my phone?
+- [Unlock your Mac](https://hostedbyme.app/docs-a/control-your-computer/unlock-your-mac.md): How does unlocking from the phone work?
+- [Run as administrator](https://hostedbyme.app/docs-a/control-your-computer/run-as-administrator.md): How do I approve one administrator command?
+
+## Run Life
+
+
+### Devices and connections
+
+- [Pair or remove a device](https://hostedbyme.app/docs-a/devices-and-connections/pair-or-remove-a-device.md): How do I add a phone or Mac, or remove one I lost?
+- [Connect ChatGPT or Claude](https://hostedbyme.app/docs-a/devices-and-connections/connect-chatgpt-or-claude.md): How do I give another assistant access to Life, and remove it?
+- [Connect another Life](https://hostedbyme.app/docs-a/devices-and-connections/connect-another-life.md): How do two people connect their Lives, limit what is shared, and disconnect?
+- [Add a second Mac](https://hostedbyme.app/docs-a/devices-and-connections/add-a-second-mac.md): How does a second Mac send its photos and screen words?
+- [Install a plugin](https://hostedbyme.app/docs-a/devices-and-connections/install-a-plugin.md): How do I review what a plugin can do, install it and remove it?
+
+### Maintenance
+
+- [Settings](https://hostedbyme.app/docs-a/maintenance/settings.md): What does each setting do, including keeping the computer awake?
+- [Updates](https://hostedbyme.app/docs-a/maintenance/updates.md): How do updates work, and how do I turn off checks?
+- [Back up and restore](https://hostedbyme.app/docs-a/maintenance/back-up-and-restore.md): What is backed up, and what is not?
+- [Move to a new computer](https://hostedbyme.app/docs-a/maintenance/move-to-a-new-computer.md): How do I move Life, with or without the old computer?
+- [Troubleshooting](https://hostedbyme.app/docs-a/maintenance/troubleshooting.md): Why is Life offline, stuck or missing data?
+
+## Reference
+
+- [How it works and maps](https://hostedbyme.app/docs-a/reference/how-it-works-and-maps.md): Where are the interactive maps and the 35 step-by-step mechanism pages? Each one is also linked from the page it explains.
+- [MCP tools](https://hostedbyme.app/docs-a/reference/mcp-tools.md): Which tools exist, and which ones can write? Generated from code.
+- [Plugin API](https://hostedbyme.app/docs-a/reference/plugin-api.md): How do I build a plugin, and what can it declare and call? Generated from code.
+- [Memory files](https://hostedbyme.app/docs-a/reference/memory-files.md): What are the files and their formats?
+- [Architecture](https://hostedbyme.app/docs-a/reference/architecture.md): How is the code organized?
+- [Contributing](https://hostedbyme.app/docs-a/reference/contributing.md): How do I build, test and submit a change?
