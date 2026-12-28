@@ -7,7 +7,7 @@ Standing instructions are plain-language rules for how Life behaves. Rules that 
 
 ## Add, edit or end a rule
 
-Tell Ask Life a rule (for example, "Always ask before sending" or "Keep replies to Alex short"), or open **Settings**, **Automation**, **Instructions** and tap **Add instruction**. Past changes stay in earlier instructions so you can restore an older rule.
+Tell Ask Life a rule (for example, "Always ask before sending" or "Keep replies to Mia short"), or open **Settings**, **Automation**, **Instructions** and tap **Add instruction**. Past changes stay in earlier instructions so you can restore an older rule.
 
 Each rule applies to everything or to one person, project, matter or channel.
 

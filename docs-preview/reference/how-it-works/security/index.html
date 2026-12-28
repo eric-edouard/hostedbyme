@@ -80,7 +80,7 @@ SOFTWARE.
 <p><strong>Chosen AI provider</strong> (Outside service): Receives the text to read, on the owner’s own account. It cannot open Life’s files by itself.</p>
 <p>The owner chooses the provider: a Claude or ChatGPT subscription, or a service used with the owner’s own key. The provider receives the text of each call and applies its own terms. This is the largest path out, so its recipient is always the owner’s choice.</p>
 <p>Before a memory call, Life removes lines that look like passwords and codes, key blocks, bank account numbers and card numbers. The filter works by pattern and can miss a secret. The model gets no tools, and code checks the quotes in its reply against the source.</p>
-<p>With OpenRouter, Life normally asks for hosts that keep nothing. If the owner picks a model marked “May keep a copy” or “Couldn’t check”, its host may keep what it receives. See <a href="/docs-preview/reference/how-it-works/ai-models">AI accounts and models</a>.</p>
+<p>With OpenRouter, Life uses hosts listed as keeping no data when the model has one. A model that may keep a copy is marked, and receives nothing until the owner chooses it in the app. See <a href="/docs-preview/reference/how-it-works/ai-models">AI accounts and models</a>.</p>
 </li>
 <li>
 <p><strong>Check of the work’s origin</strong> (Computer): Treats messages as data. Work started only by an unknown person’s words runs read-only.</p>

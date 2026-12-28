@@ -47,7 +47,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    Before a memory call, Life removes lines that look like passwords and codes, key blocks, bank account numbers and card numbers. The filter works by pattern and can miss a secret. The model gets no tools, and code checks the quotes in its reply against the source.
 
-   With OpenRouter, Life normally asks for hosts that keep nothing. If the owner picks a model marked “May keep a copy” or “Couldn’t check”, its host may keep what it receives. See [AI accounts and models](/docs-preview/reference/how-it-works/ai-models).
+   With OpenRouter, Life uses hosts listed as keeping no data when the model has one. A model that may keep a copy is marked, and receives nothing until the owner chooses it in the app. See [AI accounts and models](/docs-preview/reference/how-it-works/ai-models).
 
 6. **Check of the work's origin** (Computer): Treats messages as data. Work started only by an unknown person's words runs read-only.
 

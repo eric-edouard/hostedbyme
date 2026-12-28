@@ -1629,7 +1629,7 @@ Standing instructions are plain-language rules for how Life behaves. Rules that 
 
 ## Add, edit or end a rule
 
-Tell Ask Life a rule (for example, "Always ask before sending" or "Keep replies to Alex short"), or open **Settings**, **Automation**, **Instructions** and tap **Add instruction**. Past changes stay in earlier instructions so you can restore an older rule.
+Tell Ask Life a rule (for example, "Always ask before sending" or "Keep replies to Mia short"), or open **Settings**, **Automation**, **Instructions** and tap **Add instruction**. Past changes stay in earlier instructions so you can restore an older rule.
 
 Each rule applies to everything or to one person, project, matter or channel.
 
@@ -3128,7 +3128,7 @@ The default is Claude at the lightest level. Memory work on a subscription adds 
 
    On a subscription, one setting covers almost all memory work. “Economy” is the default: Haiku with Claude, or GPT-6.1 Sol at low effort with Codex. “Balanced” means Sonnet or medium effort, “High” means Opus or high effort.
 
-   On OpenRouter, DeepSeek V4.1 Flash is the default zero-data-retention model. The owner can pick another model from the catalog, excluding Anthropic and OpenAI; models marked “May keep a copy” or “Couldn’t check” may allow their hosts to retain what they receive. Only the amount of reasoning changes by step: facts and episodes use little, because a test found about as many correct facts and only about half as many wrong ones as with much reasoning, and pages use much.1 Flash that is changed to refuse less.
+   On OpenRouter, DeepSeek V4.1 Flash is the default and keeps nothing. The owner can pick any other model that reads images, can reason and has a large enough context. Models that may keep a copy are marked. Only the amount of reasoning changes by step: facts and episodes use little, because a test found about as many correct facts and only about half as many wrong ones as with much reasoning, and pages use much.1 Flash that is changed to refuse less.
 
    One task cannot wait: finding the end of a “Hey Life” request. It always uses the fastest level. The model that grades Life's tests has its own fixed level, so that results stay comparable.
 
@@ -3148,11 +3148,13 @@ The default is Claude at the lightest level. Memory work on a subscription adds 
 
    The next host always belongs to the same service.
 
-7. **OpenRouter** (Outside service): openrouter.ai routes each call to a model host; by default Life asks for hosts that keep nothing.
+7. **OpenRouter** (Outside service): openrouter.ai passes the call to one named host. With the default model, the host keeps nothing.
 
-   OpenRouter receives the instructions, the text and the images, and passes them to a host. Life normally asks OpenRouter to use hosts that keep nothing. If the owner picks a model marked “May keep a copy” or “Couldn’t check”, its host may keep what it receives. Life relies on OpenRouter's list; it cannot look inside a host.
+   OpenRouter receives the instructions, the text and the images, and passes them to the host. Every request refuses the collection of data. If OpenRouter lists hosts of the model that keep nothing, Life uses only those and demands zero data retention. Life relies on that list; it cannot look inside a host.
 
-   The hosts depend on the model and routing choice. DeepInfra and Morph are the built-in default for Flash; if the owner picks another model or routing preference such as “Fastest”, Life reads OpenRouter's public list, at most once an hour, and selects matching hosts. Reading the list sends no key and no personal data.
+   A model without such a host may keep a copy. It receives nothing until the owner chooses it in the app, where it is marked. If a chosen model stops keeping nothing, Life pauses it and the owner keeps it or chooses another.
+
+   Life reads OpenRouter's public list again after one hour. Without the list, only the default model runs, on fixed hosts: DeepInfra and Morph, or Modal and Fireworks first for “Fastest”. Reading the list sends no key and no personal data.
 
 8. **Check of the reply** (Computer): A reply must be complete, readable data. With a key, it must also come from the host that was asked.
 
@@ -3176,7 +3178,7 @@ The default is Claude at the lightest level. Memory work on a subscription adds 
 
    Anthropic receives the instructions, the text and the images of each call. Claude Code also sends its own usage statistics.
 
-   What Anthropic keeps, and for how long, follows from the owner's agreement with Anthropic. Life cannot set it for a subscription and makes no promise about it. This is a difference from OpenRouter, where each request can demand that nothing is kept.
+   What Anthropic keeps, and for how long, follows from the owner's agreement with Anthropic. Life cannot set it for a subscription and makes no promise about it. This is a difference from OpenRouter, where a request can demand that nothing is kept when the model has a host that offers it.
 
 - **Codex** (Outside service): OpenAI (chatgpt.com) receives the calls through the Codex program, on the owner's ChatGPT subscription.
 
@@ -5924,7 +5926,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    Before a memory call, Life removes lines that look like passwords and codes, key blocks, bank account numbers and card numbers. The filter works by pattern and can miss a secret. The model gets no tools, and code checks the quotes in its reply against the source.
 
-   With OpenRouter, Life normally asks for hosts that keep nothing. If the owner picks a model marked “May keep a copy” or “Couldn’t check”, its host may keep what it receives. See [AI accounts and models](/docs-preview/reference/how-it-works/ai-models).
+   With OpenRouter, Life uses hosts listed as keeping no data when the model has one. A model that may keep a copy is marked, and receives nothing until the owner chooses it in the app. See [AI accounts and models](/docs-preview/reference/how-it-works/ai-models).
 
 6. **Check of the work's origin** (Computer): Treats messages as data. Work started only by an unknown person's words runs read-only.
 
