@@ -1,67 +1,67 @@
 ---
-title: Who is who
-description: How does Life know that a number, a chat name, an address and a voice are one person?
+title: Identity matching
+description: Resolution of phone numbers, chat handles, email addresses and voice identities across four ranked sources.
 ---
 
-Life checks four sources in a fixed order, and the first one that knows a name decides. The result is worked out when something is read. It is not written into old facts.
+Life maps each phone number, chat handle, email address or voice identifier to a person by checking four sources in a fixed priority order and taking the first match. Resolution runs at read time rather than rewriting stored facts.
 
-A chat name, a voice, a phone number and an email address each go down the same four sources until one knows them: the owner’s word, the directory, contact cards, a model’s guess. All four read as Mia Moreau. A second account with the same name stays apart until the owner answers.
+Four identifiers for Person 1 (a chat handle, a voice ID, a phone number and an email address) are checked against four sources in order: owner corrections, directory, contact cards and model inference. All four resolve to Person 1. A second account sharing only the name stays separate until the owner confirms.
 
-1. One person reaches Life under four different names.
-2. The owner’s word is checked first. It knows Mimi, so nothing else is asked about that name.
-3. Next, the directory, the owner’s list of people. It knows the voice.
-4. Next, contact cards. One holds this number, written another way.
-5. Last, a model’s guess. It counts only with a quote found in the messages.
-6. The card and the directory share an address, so they are one Mia. The other names lead to her too.
-7. Another account shares only the name, and its guess is weak. A fact depends on it, so Life asks.
-8. The owner answers. One added line joins the two.
-9. No old fact is rewritten. Each is matched to its person when it is read.
+1. Four identifiers for Person 1 arrive from different sources.
+2. Owner corrections are checked first; handle_1 matches, so lower sources are skipped.
+3. The directory is checked next and matches the voice identity.
+4. Contact cards are checked next and match the phone number by its last 9 digits.
+5. Model inference is checked last and applies only when backed by a verified quote.
+6. The directory and contact card share p1@example.org, merging all four identifiers into Person 1.
+7. A second account shares only the name at 0.6 confidence; because a fact depends on it, Life asks.
+8. The owner confirms they are the same person, appending one same-person line to corrections.
+9. Stored facts are not rewritten; each is resolved to Person 1 when read.
 
-## The order of trust
+## Source priority
 
 | Source | File | Written by |
 | --- | --- | --- |
-| Owner's word | `memory/corrections.jsonl` | The owner's answers and corrections |
-| Directory | `truth/` | The owner, or Life on the owner's words |
-| Contact card | `memory/people-contacts.jsonl` | Code, at night, only for cards the messages need |
-| Model's guess | `memory/people-inferred.jsonl` | The model that reads the day, after a quote check |
+| Owner corrections | `memory/corrections.jsonl` | The owner's answers and corrections |
+| Directory | `truth/` | The owner, or Life on the owner's instruction |
+| Contact cards | `memory/people-contacts.jsonl` | Code, nightly, only for cards referenced by messages |
+| Model inference | `memory/people-inferred.jsonl` | The day-processing model, after quote verification |
 
-The owner's word can also rule a person out. Life then tries the next source.
+An owner correction can also exclude a person, in which case Life continues to the next source.
 
-A guess is used from confidence 0.5. From 0.85, Life no longer asks about it. A guess never enters the directory.
+A model inference is used starting at confidence 0.5. At 0.85 or above, Life stops asking for confirmation. Model inferences are never written to the directory.
 
-## What joins two records
+## Record matching rules
 
-- Phones join when the last 9 digits are equal.
-- Email addresses join when they are equal, ignoring capital letters.
-- Any other account id must be equal, ignoring capital letters. A Telegram id never matches a phone number.
-- A contact card also joins the directory by full name, or by first name and birthday together.
+- Phone numbers match when their last 9 digits are equal.
+- Email addresses match when equal, case-insensitively.
+- Other account IDs match when equal, case-insensitively. A Telegram ID never matches a phone number.
+- Contact cards also match a directory entry by full name, or by first name and birthday together.
 
-If a card's name points to one person and its number to another, it joins neither, and Life asks. A name shared by two people in the directory decides nothing.
+If a contact card's name matches one person and its phone number matches another, it is linked to neither and Life asks the owner. A name shared by two directory entries is not used to match.
 
-## Same name, nothing shared
+## Name-only matches
 
-A guess below 0.85 can have the same full name as someone else. Life asks about the pair only if a fact or an open matter depends on it. A surer guess stays apart without a question. The answer only adds lines:
+When a model inference below confidence 0.85 shares a full name with another record and shares no identifier, Life asks the owner only if a fact or an open matter depends on the pair. An inference at 0.85 or above stays separate without asking. The owner's answer appends to `memory/corrections.jsonl`:
 
-| Answer | Line in `corrections.jsonl` |
+| Answer | Record in `memory/corrections.jsonl` |
 | --- | --- |
-| Same person | `same-person`, from one record to the other |
-| Different | `not-this-person`, for each number or id of the guess |
+| Same person | `same-person`, linking one record to the other |
+| Different | `not-this-person`, for each phone number or account ID on the inference |
 
-## Why old facts follow
+## Read-time resolution
 
-A fact keeps the person it was filed under and the name or number it came from. Each read passes both through the current sources. The list of people is cached until one of these files changes, so the next read uses the correction.
+Each stored fact keeps its original person ID and source identifier. On read, Life resolves both through the current four sources. The resolved people index is cached until one of the source files changes, so the next read reflects any correction.
 
-This does not make a model read the conversations again. A page already written keeps its text until its next update.
+Resolution does not re-run AI models on past conversations. Existing pages keep their text until the next nightly page update.
 
 ## In the code
 
-- `apps/server/src/memory/people/name-reading.ts`: the order of trust
-- `apps/server/src/memory/people/who.ts`: joining records
-- `apps/server/src/memory/people/read-people.ts`: reading facts with today's people
-- `apps/server/src/memory/people/same-person.ts`: possible duplicates
+- `apps/server/src/memory/people/name-reading.ts`: source priority
+- `apps/server/src/memory/people/who.ts`: record matching
+- `apps/server/src/memory/people/read-people.ts`: read-time resolution
+- `apps/server/src/memory/people/same-person.ts`: duplicate detection
 - `apps/server/src/memory/people/contact-people.ts`: contact cards
 
 Privacy and security: what this reads, stores and sends, and how to turn it off, is in [People and organizations](/docs/memory/people-and-organizations#privacy-and-security).
 
-More detail: [Who is who](/docs/reference/how-it-works/identity) and [Speaker recognition](/docs/reference/how-it-works/speakers).
+More detail: [Identity matching](/docs/reference/how-it-works/identity) and [Speaker identification](/docs/reference/how-it-works/speakers).

@@ -1,9 +1,9 @@
 ---
 title: Writing style and translation
-description: How does Life write like me, and translate chats?
+description: Per-chat writing style matching, incoming message translation and outgoing reply translation.
 ---
 
-Life studies your past messages to each person or group so drafts match how you write there. It also translates incoming messages into languages you read, and adapts your outgoing reply before you send it.
+Life samples your past messages to each person or group so drafts match how you write there. It also translates incoming messages into languages you read, and adapts your outgoing reply before you send it.
 
 ## Writing style
 
@@ -27,6 +27,6 @@ Turn on automatic reply drafts under **Draft replies** in **Settings**, **Automa
 - Turn it off: Turn off **Draft replies** in **Settings**, **Automation**, **Agents and apps**, clear reading languages, or toggle translation off in the composer.
 - Limits: Sent email drafts are not excluded from email style samples yet. The AI decides how closely a draft follows your style.
 
-How it works: [Writing style](/docs/how-its-built/agents/writing-style).
+How it works: [Writing style profiles](/docs/how-its-built/agents/writing-style).
 
 Next: [Deleted and edited messages](/docs/messaging/deleted-and-edited-messages).

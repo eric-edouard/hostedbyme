@@ -1,60 +1,62 @@
 ---
-title: A day becomes memory
-description: How does Life turn messages, recordings and mail into facts it can prove?
+title: Memory processing pipeline
+description: Pipeline that converts messages, recordings, mail and notes into units, episodes, cited facts and pages.
 ---
 
-Life compresses each day in layers. Models read and write. Code decides what is let through, and every layer keeps references to the one below it.
+Life processes messages, transcripts from voice, mail, notes and code commits through four layers: units, episodes, facts and pages. Code splits sources into units and validates model outputs, while AI models group units into episodes, extract facts with source quotes and update summary pages. Every layer stores references to the layer below it.
 
-One day passes through five layers: sources, units, episodes, facts and pages. The example is one message, “Dinner moved to 8”.
+Memory processing pipeline across five layers: sources, units, episodes, facts and pages, tracing a plan change in a chat message.
 
-1. A day arrives from every source: messages, recordings, mail, notes, code.
-2. Code cuts it into units: one chat, talk or email thread, on one day.
-3. Fixed rules drop promotions and login codes before any model runs.
-4. A model reads the whole day and groups units into episodes.
-5. A model proposes facts from each episode. Each one must quote its source.
-6. Code looks for that quote. If the words are not there, the fact is refused.
-7. At night, changed facts become lines on the pages for people and areas.
-8. Every line keeps its source, so any page can be traced back to the exact words.
+1. Inputs arrive from all enabled sources: chats, transcripts from voice, mail, notes and code.
+2. Code splits each source into units: one chat, recording or email thread on one day.
+3. Deterministic rules drop noise such as promotions and login codes before any model runs.
+4. An AI model reads the day's units and groups related ones into episodes.
+5. An AI model extracts facts from each episode, each with an exact quote from its source.
+6. Code verifies each quote against the source text and rejects any fact whose quote is missing.
+7. During the nightly run, changed facts update the affected person and area pages.
+8. Every page line cites its fact and source, keeping a traceable link to the original text.
 
-## What each layer stores
+## Storage layers
 
 | Layer | File | Written by |
 | --- | --- | --- |
 | Units | `memory/units/YYYY-MM-DD.jsonl` | Code |
-| Episodes | `memory/episodes/YYYY-MM-DD.jsonl` | One model call per day, or several for a day too long for one |
-| Facts | `memory/observations/YYYY-MM.jsonl` | A model, after the quote check |
-| Pages | `memory/pages/` | A model, only for lines whose facts changed |
+| Episodes | `memory/episodes/YYYY-MM-DD.jsonl` | One model call per day, or several when a day exceeds one call's size |
+| Facts | `memory/observations/YYYY-MM.jsonl` | AI model, after quote verification |
+| Pages | `memory/pages/` | AI model, only for lines whose underlying facts changed |
 
-A unit points to the original words and does not copy them. A fact is called an observation in the code. Accepted facts are appended and never edited: a newer fact retires an older one with a new line in `memory/supersessions.jsonl`.
+A unit references the original text without copying it. In the code, a fact is called an observation. Accepted facts are append-only and never edited; a newer fact supersedes an older one by appending a record to `memory/supersessions.jsonl`.
 
-## When it runs
+## Schedule
 
-- **Every 30 minutes:** Life checks whether a day pass can run. It needs a nightly run that succeeded and enough AI quota. It finds new facts and refreshes the short summaries of what is true now.
-- **From 05:00, once a day:** the nightly run does the same, then updates pages and writing styles, writes the report and commits the memory to its local Git repository.
+- Every 30 minutes: Life checks whether a day pass can run, requiring a succeeded nightly run and available AI quota. It extracts new facts and refreshes current-state summaries.
+- From 05:00, once a day: the nightly run extracts new facts and refreshes current-state summaries, then updates pages and writing styles, generates the daily report and commits the memory to its local Git repository.
 
-Both read the last 7 days, because a recording can arrive late. The model that groups a day sees a unit that has not changed as one short line, not its full text.
+Both passes read the last 7 days so late-arriving recordings are included. Unchanged units are passed to the episode-grouping model as a single summary line instead of their full text.
 
-## What code refuses
+## Validation rules
 
-- A quote it cannot find in the source. It ignores accents, capitals, spacing and the style of quotation marks, dashes, ellipses and joined letters such as æ.
-- A page line that cites no known fact, repeats another line or has more than 45 words.
-- A commit when the memory's repository has a remote.
+Code rejects the following outputs before writing them:
 
-A found quote proves the words were said. It does not prove they are true, or that the model understood them.
+- A fact whose quote does not match the source text. Comparison ignores accents, letter case, whitespace, quotation mark styles, dashes, ellipses and ligatures such as æ.
+- A page line that cites no known fact, duplicates another line or exceeds 45 words.
+- A Git commit if the memory repository has a remote configured.
+
+Quote verification confirms that the quoted text appears in the source, not that the statement is true or that the model interpreted it correctly.
 
 ## In the code
 
 - `apps/server/src/memory/units/`: sources and units
-- `apps/server/src/memory/episodes/`: the day call
-- `apps/server/src/memory/units/quote-check.ts`: the quote check
+- `apps/server/src/memory/episodes/`: day-level episode grouping
+- `apps/server/src/memory/units/quote-check.ts`: quote verification
 
-More detail: [From a day to cited facts](/docs/reference/how-it-works/facts) and [Pages and situations](/docs/reference/how-it-works/pages).
+More detail: [Fact extraction](/docs/reference/how-it-works/facts) and [Page and situation generation](/docs/reference/how-it-works/pages).
 
 ## Privacy and security
 
-- Reads: Messages, mail, notes, recordings and other enabled sources from the last 7 days.
-- Stored: Units, episodes, facts and pages stay on your computer as plain files, in a local Git repository that Life refuses to commit to if it has a remote. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
-- Leaves your computer: The text of new and changed units, and the facts used to write pages, go to your **Memory AI** provider with card numbers, IBANs and labelled secrets removed. Photos and scanned PDFs in messages are sent once to be described, without that filter. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
-- Who approves: Nobody. Memory is built automatically. You can [correct or delete](/docs/memory/correct-hide-or-delete) what it holds.
-- Turn it off: Set a source to **Off** in **Settings**, **Privacy**, **Data sources**. No single switch stops memory building.
-- Limits: Hiding a source from memory does not stop its text from going to your AI provider. Turning a source off keeps the facts already built from it.
+- Reads: Messages, mail, notes, voice recordings and other enabled sources from the last 7 days.
+- Stored: Units, episodes, facts and pages stay on the host as plain files in a local Git repository that Life refuses to commit to if a remote is configured. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
+- Leaves your computer: Text of new and changed units, and facts used to write pages, are sent to the configured **Memory AI** provider with card numbers, IBANs and labelled secrets redacted. Photos and scanned PDFs in messages are sent once for description without that redaction filter. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
+- Who approves: None. Memory processing runs automatically. The owner can [correct or delete](/docs/memory/correct-hide-or-delete) stored records.
+- Turn it off: Set a source to **Off** in **Settings**, **Privacy**, **Data sources**. No single switch disables memory processing.
+- Limits: Hiding a source from memory does not stop its text from being sent to the AI provider. Turning a source off retains facts already extracted from it.

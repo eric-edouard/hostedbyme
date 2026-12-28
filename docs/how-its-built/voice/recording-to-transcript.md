@@ -1,68 +1,68 @@
 ---
-title: A recording becomes a transcript
-description: How does sound from the pendant become words with a speaker and a time?
+title: Recording transcription
+description: How pendant audio is segmented, transcribed, diarized and aligned to clock time.
 ---
 
-The phone removes long silences before the sound is transcribed, so a second in the sound is no longer a second on the clock. Life keeps a map between the two and uses it to put every word back.
+The pendant records Opus audio in numbered pages. The phone copies those pages, drops long silences and uploads speech segments to the voice server. The voice server joins segments into blocks, runs diarization and transcription, and maps block offsets back to clock time to store a timestamped transcript.
 
-One minute of sound with a long silence is cut to 24 seconds, read by three models on the computer, and put back on the clock. The followed turn is Mia saying “I booked it for eight” in Japanese at 19:02:38. The owner’s setting here is “on this computer and cloud”.
+One minute of audio with a long silence is trimmed to 24.4 seconds, processed by three local models on the host and one cloud model, and mapped back to clock time. The highlighted turn is a non-local language turn at 19:02:38. The setting shown is “on this computer and cloud”.
 
-1. The pendant stores sound in numbered pages.
-2. The phone saves each page to disk. Only then may the pendant erase it.
-3. The phone finds the seconds with speech and leaves out the long silences.
-4. The computer joins what is left into one block. A map keeps the clock times.
-5. One model marks who speaks when.
-6. If the cloud is allowed, a second model names the language of longer turns.
-7. A third writes the words. It has no Japanese, so one turn is wrong.
-8. Only that turn goes to the cloud, with spelling hints. New words replace the wrong ones.
-9. The map turns block seconds back into clock time, and the transcript is stored.
+1. The pendant stores Opus audio in numbered pages.
+2. The phone saves each page to disk before confirming that the pendant may erase it.
+3. The phone detects speech segments and drops long silences.
+4. The host joins the remaining segments into one block and records a map to clock times.
+5. Nemotron 3 diarizes the block into speaker turns.
+6. If cloud transcription is enabled, VoxLingua107 detects the language of longer turns.
+7. Parakeet Ultra transcribes locally. It does not support the non-local language, so that turn is garbled.
+8. Only that turn goes to the cloud model, with spelling hints. Its output replaces the local text.
+9. The time map converts block offsets back to clock time, and the voice server stores the transcript.
 
-The figure shows the setting "on this computer and cloud", because all three models take part in it.
+The diagram shows the "on this computer and cloud" setting, where all three local models and the cloud model run.
 
-## Who does what
+## Components
 
-| Process | Work | What it stores |
+| Component | Work | Stored data |
 | --- | --- | --- |
-| Pendant | Records Opus sound in numbered pages | Pages, until the phone confirms them |
-| iPhone app | Copies pages, selects speech, uploads pieces | Pages on disk, then speech pieces |
-| Voice server | Joins blocks, routes turns, saves the transcript | One SQLite file and an audio folder |
-| Speech service | Runs the local models | No sound and no voice measurement |
+| Pendant | Records Opus audio in numbered pages | Pages, until the phone confirms them |
+| iPhone app | Copies pages, selects speech, uploads segments | Pages on disk, then speech segments |
+| Voice server | Joins blocks, routes turns, stores the transcript | One SQLite file and an audio folder |
+| Speech service | Runs local diarization, language and transcription models | No audio and no voice embeddings |
 
-With an Android phone, the voice server selects the speech.
+With an Android phone, the voice server performs speech selection.
 
-The phone confirms only an unbroken run of pages that are on disk, recorded as missing, or kept as raw bytes. The pendant erases up to that number.
+The phone confirms only an unbroken run of pages that are on disk, recorded as missing, or kept as raw bytes. The pendant erases up to that index.
 
-## Which model hears what
+## Transcription modes
 
-| Setting | On the computer | In the cloud |
+| Setting | On the host | In the cloud |
 | --- | --- | --- |
-| This computer (default) | Speakers and words | Nothing |
-| This computer and cloud | Speakers, languages and words | Turns of 1 second or more in another language, with up to 100 spelling hints such as names |
+| This computer (default) | Diarization and transcription | Nothing |
+| This computer and cloud | Diarization, language detection and transcription | Turns of 1 second or more in a non-local language, with up to 100 spelling hints such as names |
 | Cloud | Nothing | The whole block, with the same hints |
 
-English, French, German, Spanish, Italian and Portuguese count as local. By default the language model does not run, and other languages keep Parakeet's words, which can be wrong. Both cloud settings also need the host's permission and an OpenRouter key.
+English, French, German, Spanish, Italian and Portuguese are transcribed locally. By default the language detection model does not run, and other languages keep Parakeet's output, which can be wrong. Both cloud settings also require the host's permission and an OpenRouter key.
 
-## Exact limits
+## Limits
 
-- **Speech:** Silero or Apple's sound classifier must hear it. Sound that neither could check is kept too. One second is kept on each side, and gaps under 3 seconds stay.
-- **Upload:** a piece ends at a pause, at “Hey Life” or a button press, at a quiet second after 60 seconds, or at 90 seconds of speech.
-- **Block:** at 2 minutes of speech, it is split at the widest gap after 90 seconds. It also closes at a 5-second pause once it holds 1 minute, 30 seconds after the last speech, or when a request ends. Separate pieces of sound are 0.4 seconds apart in it.
-- **Conversation:** 5 minutes without speech ends it.
+- Speech detection: Silero or Apple's sound classifier must detect speech. Audio that neither could classify is also kept. One second is kept on each side, and gaps under 3 seconds stay.
+- Upload segment: a segment ends at a pause, at "Hey Life" or a button press, at a quiet second after 60 seconds, or at 90 seconds of speech.
+- Block: at 2 minutes of speech, a block splits at the widest gap after 90 seconds. It also closes at a 5-second pause once it holds 1 minute, 30 seconds after the last speech, or when a request ends. Separate audio segments are placed 0.4 seconds apart in a block.
+- Conversation: 5 minutes without speech ends it.
 
-## When it fails
+## Failure handling
 
-- A failed block is tried three times, then marked failed. Sound that cannot be read fails at once, and a busy service is waited for. The sound stays.
-- A local failure never sends sound to the cloud.
-- A cloud request that may have been billed is never repeated. Its turns can stay without words.
+- A failed block is retried three times, then marked failed. Unreadable audio fails immediately, and a busy service is waited for. The audio stays on disk.
+- A local failure never sends audio to the cloud.
+- A cloud request that may have been billed is never retried. Its turns can stay without transcript text.
 
 ## In the code
 
-- `apps/ios/Kit/Sources/SourceStore/SourceStore.swift`: `ackableIndex`, what the pendant may erase
-- `apps/ios/Kit/Sources/Timeline/Activity.swift`: which sound is kept
-- `apps/voice-server/src/cut/cutter.ts`: when a block closes
-- `apps/voice-identity/app.py`: the local models
-- `apps/voice-server/src/transcribe/route-turns.ts`: which turns leave, and the merge
-- `apps/voice-server/src/transcribe/transcript.ts`: `captureMillis`, from block seconds to the clock
+- `apps/ios/Kit/Sources/SourceStore/SourceStore.swift`: `ackableIndex`, which pages the pendant may erase
+- `apps/ios/Kit/Sources/Timeline/Activity.swift`: speech selection
+- `apps/voice-server/src/cut/cutter.ts`: block closing rules
+- `apps/voice-identity/app.py`: local models
+- `apps/voice-server/src/transcribe/route-turns.ts`: cloud turn routing and transcript merge
+- `apps/voice-server/src/transcribe/transcript.ts`: `captureMillis`, mapping block seconds to clock time
 
 Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Transcription and speakers](/docs/voice-and-recordings/transcription-and-speakers#privacy-and-security).
 

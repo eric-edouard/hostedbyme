@@ -1,62 +1,62 @@
 ---
-title: Voices get names
-description: How does Life know who is speaking, and when does it leave a voice unnamed?
+title: Speaker identification
+description: How Life extracts voice embeddings, matches speakers against known profiles and groups unnamed voices.
 ---
 
-Life turns a voice into numbers and measures how alike two voices are. Near a known voice gives a name. Near other unnamed voices gives a group, and one question for the owner.
+For each clean speech turn, Life extracts a 192-number voice embedding and compares it against stored speaker profiles by cosine similarity. A close match assigns a known speaker name. Unmatched voices that resemble each other are clustered and queued as a single naming question for the owner.
 
-A recording is split into turns, each clean turn becomes 192 numbers, and voices are placed by likeness. Mia and Theo are known. The followed voice is Speaker 1, unknown until the owner names her Noor.
+A recording is split into turns, each clean turn becomes a 192-number embedding, and voices are placed by cosine similarity. Person A and Person B are known. Speaker 1 is unnamed until the owner identifies it as Person C.
 
-1. One model splits a recording into turns. “Speaker 1” is only a label.
-2. Turns where two people talk, or shorter than 1.5 seconds, are left out.
-3. Each clean turn becomes 192 numbers. Similar voices give similar numbers.
-4. Closer means more alike. Mia and Theo are known. Speaker 1 is near neither.
-5. Speaker 0 is 0.74 like Mia and far from Theo, so it is named Mia.
-6. Another voice is close to both. The lead is under 0.1, so no name.
-7. Each night, unnamed voices at least 0.68 alike on average join one group.
-8. The owner is asked and answers: Noor. Only the owner’s answers and corrections teach a voice.
-9. A minute later, every stored voice is compared again. Old ones become Noor.
+1. Diarization splits a recording into turns. “Speaker 1” is a temporary label.
+2. Overlapping turns and turns shorter than 1.5 seconds are excluded.
+3. Each clean turn becomes a 192-number embedding. Similar voices produce similar vectors.
+4. Closer points mean higher cosine similarity. Person A and Person B are known; Speaker 1 matches neither.
+5. Speaker 0 scores 0.74 against Person A and is far from Person B, so it is assigned to Person A.
+6. Another voice is close to both. The margin is under 0.1, so it stays unnamed.
+7. Each night, unnamed voices with at least 0.68 average similarity form one cluster.
+8. The owner identifies the cluster as Person C. Only owner answers and corrections update a voice profile.
+9. One minute later, all stored voices are re-compared. Earlier recordings are assigned to Person C.
 
-The figure is flat. The real comparison is the cosine between lists of 192 numbers, where 1 is the same direction.
+The diagram shows a 2D projection. The actual comparison uses cosine similarity between 192-dimensional vectors, where 1 is identical.
 
-## The rules for a name
+## Matching thresholds
 
-| Case | Likeness | Lead over the next person |
+| Case | Cosine similarity | Margin over next candidate |
 | --- | --- | --- |
 | 8 seconds of clean speech or more | 0.6 | 0.1 |
 | Less than 8 seconds | 0.5 | 0.2 |
 | Nearest person already named in the same conversation | 0.6 | 0.15 over others named there |
-| Very close to a voice already named nearby in the conversation | 0.7 | 0.1 |
-| Joining a group of unnamed voices | 0.68 on average | None |
+| Close to a voice already named nearby in the conversation | 0.7 | 0.1 |
+| Joining a cluster of unnamed voices | 0.68 on average | None |
 
-A person has one average voice per conversation, and a new voice is compared with the two nearest. Only confirmed clips of 3 seconds or more count. An automatic match never teaches a voice.
+Each person has one centroid embedding per conversation, and a new voice is compared against the two nearest. Only confirmed clips of 3 seconds or more count. An automatic match never updates a voice profile.
 
-A voice gets no name if it is more than 0.05 closer to people the owner called strangers, and more than 0.6 like them. The owner's own turns are also checked one by one.
+A voice stays unnamed if it is more than 0.05 closer to voices the owner marked as strangers and has a similarity above 0.6 to them. The owner's own turns are also checked individually.
 
-## Where and when it runs
+## Storage and schedule
 
-The speech service measures voices and saves neither the sound nor the numbers. The voice server keeps the numbers and names in its SQLite file. No voice measurement goes to a cloud service.
+The speech service computes embeddings and stores neither the audio nor the vectors. The voice server stores the embeddings and names in its SQLite database. No voice embedding is sent to a cloud service.
 
-- **After each transcript:** measure and compare.
-- **After 03:00, once a day:** compare every stored voice again, then rebuild the groups.
-- **One minute after an answer:** the same, without transcribing again. The owner's answers are never overwritten.
+- After each transcript: extract embeddings and compare against stored profiles.
+- After 03:00, once a day: re-compare every stored voice, then rebuild unnamed clusters.
+- One minute after an owner answer: re-compare stored voices without re-transcribing. Owner answers are never overwritten.
 
-A question needs 300 words from the voice, or 10 exchanges with the owner and a minute of speech.
+A naming question requires 300 words from the voice, or 10 exchanges with the owner and one minute of speech.
 
-## What the AI may do
+## Model-assisted naming
 
-A separate setting, off by default, lets a language model guess from the words, calendar, messages and calls. It makes at most 40 calls a night and 50 a day.
+A separate setting, off by default, lets a language model suggest a speaker from the transcript, calendar, messages and calls. It makes at most 40 calls a night and 50 a day.
 
-Code drops a guess for a person who was not offered to the model. A guess can be the first suggestion in the question. A sure guess also appears in search and reading as "named by Life". It never changes the transcript, creates a person or teaches a voice, and the owner's answer replaces it.
+Code drops any suggestion for a person who was not in the candidate list sent to the model. A suggestion can appear as the first option in the naming question. A high-confidence suggestion also appears in search and reading as "named by Life". It never alters the transcript, creates a directory entry or updates a voice profile, and the owner's answer replaces it.
 
 ## In the code
 
-- `apps/voice-server/src/speakers/recognition.ts`: every limit, with its measurements
-- `apps/voice-server/src/speakers/decide.ts`: a name, a stranger or nothing
-- `apps/voice-server/src/speakers/upkeep.ts`: the nightly pass and the groups
-- `apps/voice-server/src/naming/naming-queue.ts`: which voices become a question
-- `apps/server/src/memory/people/voice-naming.ts`: the AI guess
-- `apps/server/src/memory/people/life-named-turns.ts`: "named by Life"
+- `apps/voice-server/src/speakers/recognition.ts`: thresholds and embedding comparisons
+- `apps/voice-server/src/speakers/decide.ts`: naming, stranger exclusion and unnamed fallback
+- `apps/voice-server/src/speakers/upkeep.ts`: nightly pass and clustering
+- `apps/voice-server/src/naming/naming-queue.ts`: naming question eligibility
+- `apps/server/src/memory/people/voice-naming.ts`: model-assisted speaker suggestions
+- `apps/server/src/memory/people/life-named-turns.ts`: "named by Life" attribution
 
 Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Transcription and speakers](/docs/voice-and-recordings/transcription-and-speakers#privacy-and-security).
 

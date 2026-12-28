@@ -36,7 +36,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..LfPinb9d.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
+--><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..BUOOGYr_.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
   <title>Life</title>
   <g fill="currentColor">
     <path
@@ -59,12 +59,12 @@ SOFTWARE.
 <li>
 <p><strong>Request for a page</strong> (You): The owner asks for a page in the conversation, for example a game or a report to share.</p>
 <p>Asking for a page to share is also the approval to publish it: there is no second confirmation by default. A connected assistant can also ask to publish in the owner’s name, and Life cannot tell who typed the words. If the page contains private details that the owner did not clearly mean to make public, the agent is told to show the preview and ask first. This is a judgment of the model, not a check in code.</p>
-<p>The owner can also set defaults for all pages: Life’s look or a neutral one, the footer, and a light and dark switch in the preview. See <a href="/docs/reference/how-it-works/answer">From a question to an answer</a>.</p>
+<p>The owner can also set defaults for all pages: Life’s look or a neutral one, the footer, and a light and dark switch in the preview. See <a href="/docs/reference/how-it-works/answer">Question answering</a>.</p>
 </li>
 <li>
 <p><strong>Agent writes the page</strong> (Computer): An agent writes the page as Markdown for a report, or as HTML with scripts for a game or a tool.</p>
 <p>Making a page takes minutes, so Ask Life usually passes it to another agent. Before writing HTML, the agent is told to load a design skill, unless the owner asked for another look.</p>
-<p>Everything must be inside the page: styles, scripts and pictures. The source can have 512 KB, with up to 16 pictures of 512 KB each, and 2 MB for the finished result. The page cannot remember anything between visits. See <a href="/docs/reference/how-it-works/agent-work">How an agent works and waits</a>.</p>
+<p>Everything must be inside the page: styles, scripts and pictures. The source can have 512 KB, with up to 16 pictures of 512 KB each, and 2 MB for the finished result. The page cannot store state between visits. See <a href="/docs/reference/how-it-works/agent-work">Agent turns and waits</a>.</p>
 </li>
 <li>
 <p><strong>Check and assembly</strong> (Computer): Code puts the pictures into the page, checks the sizes, and lists every file that will not load.</p>
@@ -79,7 +79,7 @@ SOFTWARE.
 <li>
 <p><strong>Proof of the owner’s request</strong> (Computer): The publishing tool refuses unless the agent cites a request from the owner or a connected assistant in the conversation.</p>
 <p>Ask Life must quote words from the current request, and code compares the quote; a connected assistant can also send that request in the owner’s name, and Life cannot tell who typed it. Another agent must name the request handed to it from the conversation. An agent with read-only access, which is what work started by a stranger’s message gets at most, cannot publish.</p>
-<p>The limit is stated in SECURITY.md: an agent with full access runs as the owner on the computer and could change the list of public pages without this tool. The check stops strangers’ words and honest mistakes, not a hostile program. See <a href="/docs/reference/how-it-works/agent-limits">What an agent may do</a>.</p>
+<p>The limit is stated in SECURITY.md: an agent with full access runs as the owner on the computer and could change the list of public pages without this tool. The check stops strangers’ words and honest mistakes, not a hostile program. See <a href="/docs/reference/how-it-works/agent-limits">Agent permissions</a>.</p>
 </li>
 <li>
 <p><strong>List of public pages</strong> (Stored on your computer): A small file connects each public link to one page and to the exact version it shows.</p>
@@ -87,7 +87,7 @@ SOFTWARE.
 <p>The newest version is used unless the agent names an older one. If the list cannot be read, Life shows no page and refuses to overwrite the list.</p>
 </li>
 <li>
-<p><strong>Test of the link</strong> (Computer): The computer opens the new public link once and compares the fingerprint, waiting at most 10 seconds.</p>
+<p><strong>Link reachability check</strong> (Computer): The computer opens the new public link once and compares the fingerprint, waiting at most 10 seconds.</p>
 <p>The agent is told not to call the page live if the test fails. The page is published all the same, and can start to work when the connection returns.</p>
 </li>
 <li>
@@ -106,7 +106,7 @@ SOFTWARE.
 </ol>
 <p>An unknown, wrong or removed link gets the same “not found” answer, so it reveals nothing. A damaged version does too. The browser is told not to keep a copy, so a new version or a removal takes effect at the next visit.</p>
 <ol start="11">
-<li><strong>Isolation in the browser</strong> (Outside service): The visitor’s browser gives the page an identity of its own, without storage, cookies or network requests.</li>
+<li><strong>Browser isolation</strong> (Outside service): The visitor’s browser gives the page an identity of its own, without storage, cookies or network requests.</li>
 </ol>
 <p>The page shares a web address with Life’s connector. The sandbox rule makes the browser treat it as a different site all the same. A script in the page can draw, play sound and calculate, but it cannot call Life or load anything.</p>
 <p>In a Markdown report, scripts do not run at all. Other websites cannot show the page inside a frame. The page can still contain links to other sites, as any web page can, so the isolation does not make its content trustworthy.</p>
@@ -115,10 +115,10 @@ SOFTWARE.
 <li>
 <p><strong>Preview on the iPhone</strong> (Phone): The paired iPhone downloads one version over its private connection and shows it without network access.</p>
 <p>Only the owner’s phone or Mac app may download a draft; assistants connected to Life are refused. The phone checks the fingerprint again before it opens the page.</p>
-<p>The page runs in a separate web view that stores nothing and blocks all network requests. Scripts run only inside an inner frame, and links to other sites do not open. If a check or a barrier fails, the phone shows an error instead of the page. See <a href="/docs/reference/how-it-works/private-connection">Private connection</a>.</p>
+<p>The page runs in a separate web view that stores nothing and blocks all network requests. Scripts run only inside an inner frame, and links to other sites do not open. If a check or a barrier fails, the phone shows an error instead of the page. See <a href="/docs/reference/how-it-works/private-connection">Encrypted phone connection</a>.</p>
 </li>
 <li>
-<p><strong>Taking a page down</strong> (You): The owner asks to take the page down. Its link stops at the next request and never works again.</p>
+<p><strong>Page takedown</strong> (You): The owner asks to take the page down. Its link stops at the next request and never works again.</p>
 <p>The same proof of the owner’s words is needed. The entry is removed from the list, and the draft stays private on the computer. Publishing it again later creates a new link.</p>
 <p>Turning off the connector makes all public pages unreachable at once. Neither can recall a copy that a visitor saved.</p>
 </li>

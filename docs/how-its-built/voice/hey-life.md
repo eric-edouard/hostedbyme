@@ -1,71 +1,71 @@
 ---
-title: Hey Life
-description: How does Life know who asked, where the request ended and that it was asked once?
+title: Hey Life voice requests
+description: How voice requests are detected, transcribed, matched and sent.
 ---
 
-Two paths carry the same words. The live path sends them seconds after the owner stops. The recording path is slower and covers what the live path missed. Life matches them by time, never by text.
+Life transcribes each voice request twice. The transcription fast track transcribes live audio and sends the request within seconds. The full recording transcription runs later and fills in anything the fast track missed. Life matches the two by start time, so a request runs once.
 
-One spoken request and its two paths, with time running down. The live path sends it at 4.8 seconds and adds a follow-up. The recording brings the same words at about 13 seconds. Both start at second 0, so there is one request. The example is “Hey Life, when is dinner with Mia?”.
+One voice request processed by two paths over time. The transcription fast track sends the request at 4.8 seconds and appends a follow-up. The full recording transcription completes at about 13 seconds. Both share start time 0 s, so one request runs.
 
-1. The phone stores the pendant’s sound and listens to a copy.
-2. A small model on the phone scores “Hey Life”. By default, 0.94 opens a request.
-3. The computer writes the words live. 1.2 seconds without a voice end the request.
-4. The computer checks whose voice it was. The phone sends without a tap.
-5. For 15 seconds the owner can go on. The new words join the same request.
-6. The recording’s words arrive later. They start at the same second, so nothing opens twice.
+1. The phone stores the pendant audio and monitors a live copy.
+2. An on-device model scores “Hey Life”. By default, 0.94 opens a request.
+3. The voice server transcribes live audio. 1.2 seconds of silence ends the request.
+4. The voice server verifies the owner’s voice, and the phone sends the request without a tap.
+5. For 15 seconds the owner can add a follow-up, which joins the same request.
+6. The full recording transcription arrives later with the same start time, so no second request opens.
 
-The times after the request ends are an example. They depend on the network and the computer.
+The timings after speech ends are illustrative and depend on network and host speed.
 
-## Which process does what
+## Components
 
-| Process | Job | What it passes on |
+| Component | Work | Output |
 | --- | --- | --- |
-| Phone app | Scores the wake, finds the silence, sends | `ask_life` with `wakeStart`, `speechStart`, `closed` and `isPartlyUnconfirmed` |
-| Voice server | Writes live words, checks the voice, transcribes the recording | Checked words, or a reason code |
-| Life server | Asks the fast model, matches the two paths, starts the work | One row in `thread_entry` for each request or follow-up |
+| Phone app | Scores the wake phrase, detects end-of-speech silence, sends the request | `ask_life` with `wakeStart`, `speechStart`, `closed` and `isPartlyUnconfirmed` |
+| Voice server | Runs fast-track transcription, verifies the speaker, transcribes the full recording | Verified transcript, or a reason code |
+| Life server | Calls the fast model, matches the two paths by start time, starts the work | One row in `thread_entry` per request or follow-up |
 
-## The limits
+## Request limits
 
 | Rule | Value |
 | --- | --- |
-| Wake score | 0.94 by default, from 0.50 to 0.99 |
-| Silence that ends a request | 1.2 s, after 0.5 s of voice or more |
-| Fast model's answer | 3 s. A late or missing answer changes nothing |
-| Wait for the voice check | 12 s |
-| Follow-up | 15 s after the last voice, and 120 s after the first wake at most |
+| Wake score | 0.94 by default, configurable from 0.50 to 0.99 |
+| Silence that ends a request | 1.2 s, after 0.5 s of speech or more |
+| Fast model timeout | 3 s. A late or missing answer changes nothing |
+| Speaker verification wait | 12 s |
+| Follow-up window | 15 s after the last speech, and 120 s after the first wake at most |
 
-The fast model reads only the first request, never a follow-up. After a close, nothing joins without a new “Hey Life”.
+The fast model evaluates only the first request, never a follow-up. Once a request closes, later speech requires a new "Hey Life".
 
-## When the owner turns to someone else
+## End-of-request detection
 
-The owner can start talking to another person without a pause. The fast model therefore names the last line that is still meant for Life. When two answers in a row name the same line, with speech after it, the request closes there and the later lines are left out. For example, “when is dinner with Mia” is sent, and “Sam, did you feed the cat” is not.
+The owner can address another person without pausing. The fast model identifies the last line directed at Life. When two consecutive model responses name the same cutoff line and speech continues after it, the request closes at that line and later speech is excluded. For example, a question to Life is sent, and a side remark to someone else is dropped.
 
-## When the voice is not confirmed
+## Unverified speaker handling
 
-The phone sends nothing and says it is waiting for the recording. The recording has its own voice check. If a speaker is still unknown, Life waits up to 40 seconds, then refuses and shows why.
+If the speaker is not confirmed on the fast track, the phone sends nothing and waits for the full recording transcription. The full recording runs its own speaker check. If the speaker is still unknown, Life waits up to 40 seconds, then refuses the request and displays the reason.
 
-By default, only “Hey Life” must be in the owner's voice. Other people's words are cut. Uncertain words stay and mark the request. The strict setting, and every follow-up, refuses them all.
+By default, only "Hey Life" must match the owner's voice. Other speakers' words are removed. Uncertain segments remain and mark the request. The strict setting, and every follow-up, rejects all unconfirmed segments.
 
-## Cancel
+## Cancellation
 
-- **× before the request is sent:** cancels it. The computer keeps a mark, so the recording cannot start it.
-- **× after:** drops only the words said since. The request goes on.
-- **Said aloud:** two model answers in a row cancel it.
+- **×** before the request is sent: cancels it. The host records a cancellation mark so the full recording transcription cannot start it.
+- **×** after sending: drops only speech captured since sending. The request continues.
+- Spoken cancel: two consecutive fast-model responses cancel the request.
 
-## What waits for Send
+## Approval before sending
 
-A message to someone else can go at once when the owner asked for it. The usual approval rules apply: for example, Life asks when it is not sure who the message is for. A spoken request also waits for a tap on Send when:
+An outgoing message can send immediately when the owner explicitly asks for it. Standard approval rules still apply, such as asking when the recipient is ambiguous. A voice request also requires tapping **Send** when:
 
-- the request closed because the owner turned to someone else, so a “no, don't” said next was not heard
-- some words may be another person's
-- Life cannot tell which request asked for it
+- the request closed because the owner addressed someone else, so a spoken cancellation immediately after was not captured
+- some words may belong to another speaker
+- Life cannot match the outgoing message to the triggering request
 
 ## In the code
 
-- `apps/ios/Kit/Sources/HeyLife/HeyLifeRun.swift`: the order of the live path
-- `apps/server/src/host/status/hey-life-request-end.ts`: the fast model's question
-- `apps/voice-server/src/naming/hey-life-verified.ts`: the voice check
-- `apps/server/src/agent-service/main-session/thread-entries.ts`: the match by time
+- `apps/ios/Kit/Sources/HeyLife/HeyLifeRun.swift`: transcription fast track flow
+- `apps/server/src/host/status/hey-life-request-end.ts`: fast-model cutoff check
+- `apps/voice-server/src/naming/hey-life-verified.ts`: speaker verification
+- `apps/server/src/agent-service/main-session/thread-entries.ts`: start-time deduplication
 
 Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Hey Life and dictation](/docs/ask-life/hey-life-and-dictation#privacy-and-security).
 
