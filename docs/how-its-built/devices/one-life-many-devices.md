@@ -58,6 +58,14 @@ Photos and screenshots are never sent. A repeated batch of screen text is ignore
 - `apps/server/src/host/http/satellite-routes.ts`: what the second Mac may post
 - `apps/server/src/host/watcher/satellite-runner.ts`: what the second Mac sends
 
-Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Pair or remove a device](/docs/devices-and-connections/pair-or-remove-a-device#privacy-and-security), [Add a second Mac](/docs/devices-and-connections/add-a-second-mac#privacy-and-security) and [Connect ChatGPT or Claude](/docs/devices-and-connections/connect-chatgpt-or-claude#privacy-and-security).
+Privacy and security: what each part reads, stores and sends, and how to turn it off:
+
+- [Pair or remove a device](/docs/devices-and-connections/pair-or-remove-a-device#privacy-and-security)
+- [Add a second Mac](/docs/devices-and-connections/add-a-second-mac#privacy-and-security)
+- [Connect ChatGPT or Claude](/docs/devices-and-connections/connect-chatgpt-or-claude#privacy-and-security)
+- [Unlock your Mac](/docs/control-your-computer/unlock-your-mac#privacy-and-security)
+- [Screen and clipboard](/docs/control-your-computer/screen-and-clipboard#privacy-and-security)
+- [Run as administrator](/docs/control-your-computer/run-as-administrator#privacy-and-security)
+- [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals)
 
 More detail: [Assistant access](/docs/reference/how-it-works/assistant-access) and [Security and privacy](/docs/reference/how-it-works/security).
