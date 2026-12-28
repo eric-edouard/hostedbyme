@@ -24,14 +24,14 @@ The network accepts an unchanged message once. A new reply can pause the draft. 
 
 If you tell Ask Life to send a message, it can send without showing you the draft first. For one person, Life must be certain who they are. For a group, it sends to the group chat it selected. An edit to a sent message, an email with people in Cc, or a request with files to review always waits for your approval.
 
-To approve every message yourself, tell Life: "Always ask before sending."
+To stop this, tell Life: "Always ask before sending." An assistant you connected can still approve a draft in your name.
 
 ## Privacy and security
 
 - Reads: The conversation the draft belongs to, and any files attached to the draft.
 - Stored: The draft, your answer and the result are stored on your computer. Attached files can stay there for up to 7 days after a failed send, and in backups.
 - Leaves your computer: The approved message goes to its network, through a connection on your computer, Messages or Gmail. When Life writes or changes a draft, your AI provider receives the text it uses.
-- Who approves: You, in Life or through an assistant you connected, such as ChatGPT or Claude. That assistant reports your answer, and Life trusts it. When you ask for a direct send, the AI decides whether your words were a request to send.
+- Who approves: You, in Life or through an assistant you connected, such as ChatGPT or Claude. That assistant can report your answer or ask for a direct send, and Life trusts it. When you ask for a direct send, the AI decides whether your words were a request to send.
 - Turn it off: **Draft replies** in **Settings**, **Automation**, **Agents and apps** stops drafts you did not ask for.
 - Limits: An agent with full access runs programs as your computer user. Life does not give it a send tool, but cannot stop it from sending through another app. Life can also miss a message that arrived a few seconds before you tapped Send.
 

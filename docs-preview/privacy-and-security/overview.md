@@ -9,16 +9,17 @@ Life keeps your memory on your computer and encrypts traffic between your comput
 
 - A relay reading your traffic. Phone and web traffic is encrypted until it reaches your computer or phone. Live Activities on iPhone are the exception.
 - Your cloud storage reading your backups. If you turn on backup, Life encrypts it on your computer first.
-- A stranger's message giving orders to an agent. Unattended work started by an unknown sender cannot use the shell, your files or the web.
+- An unknown sender starting work on your computer. An agent on that work can only read your memory. It cannot use the shell, your files or the web.
 - Duplicate sends. Life sends an approved draft once and does not repeat an unconfirmed send.
 
 ## What Life does not protect against
 
 - Someone using your unlocked computer, or malware running as you. Your memory, archives and keys are readable files.
-- Someone using your unlocked phone. They can read your chats, approve drafts and control your computer's screen.
+- Someone using your unlocked phone. They can read your chats and approve drafts. If screen control is on, they can also use your computer.
+- A malicious text that reaches an agent with full access, through work you started or an assistant you connected.
 - An agent or plugin that misbehaves. Both run as your computer user. They can read your files and use other apps.
 - Your AI provider. It receives the text and files Life sends it.
-- An assistant you connect, such as ChatGPT or Claude. It can read your memory and report your answer to a draft.
+- An assistant you connect, such as ChatGPT or Claude. Life treats it as you: it can read your memory and chats, approve drafts and plugins, delete from memory and start agents with full access to your computer.
 
 ## If you lose your phone
 

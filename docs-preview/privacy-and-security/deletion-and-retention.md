@@ -7,7 +7,7 @@ Deleting something from Life's memory hides it everywhere Life reads memory. It 
 
 ## Delete from memory
 
-Ask Life to delete something. It shows the records it found, and deletes them after you confirm. If they changed in between, it shows you again.
+Ask Life to delete something. It lists the records it found, and deletes them once that list is confirmed. If they changed in between, it lists them again. An assistant you connected can also ask for a deletion and confirm it in your name. A line you told Life directly can only be removed from your phone.
 
 After that:
 

@@ -20,11 +20,11 @@ The files are in `~/Library/Application Support/Life` on a Mac, and `%LOCALAPPDA
 | Keys, sign-ins and passwords for services | No. On a Mac, only your user can open the files |
 | Backups | Yes |
 
-The memory's version history is a local Git repository. Life refuses to work with it if someone adds a remote.
+The memory's version history is a local Git repository. Life refuses to save new versions if someone adds a remote.
 
 ## Backups
 
-If you turn on backup, Life encrypts a copy every night, then puts it in the cloud folder you chose. Only your recovery key opens it. Keep the key somewhere other than the computer. On iPhone, it can also sync through iCloud Keychain.
+If you turn on backup, Life encrypts a copy every night, then puts it in the cloud folder you chose. Only your recovery key opens it. Life keeps the key on your computer to make the backups. Keep another copy somewhere else. On iPhone, it can also sync through iCloud Keychain.
 
 Regular backups leave out keys and sign-ins. Moving to a new computer is different: that backup includes connection keys and your OpenRouter key, encrypted. It can stay in your backup folder after the move.
 

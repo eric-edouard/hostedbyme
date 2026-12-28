@@ -107,6 +107,44 @@
 - [Architecture](https://hostedbyme.app/docs-preview/reference/architecture): How is the code organized?
 - [Contributing](https://hostedbyme.app/docs-preview/reference/contributing): How do I build, test and submit a change?
 
+## Other
+
+- [What an agent may do](https://hostedbyme.app/docs-preview/reference/how-it-works/agent-limits): Gives each turn full or read-only access, keeps agents from writing as the owner to Life, and states what it cannot prevent.
+- [How an agent works and waits](https://hostedbyme.app/docs-preview/reference/how-it-works/agent-work): An agent works in separate runs, called turns. Between them no model runs: code waits for an event, a date or the owner.
+- [AI accounts and models](https://hostedbyme.app/docs-preview/reference/how-it-works/ai-models): Which AI company reads what, on whose account, and what happens at a limit or a failure.
+- [From a question to an answer](https://hostedbyme.app/docs-preview/reference/how-it-works/answer): A question typed or spoken on the phone becomes an answer with checked parts and links to its sources.
+- [Draft, approval and one send](https://hostedbyme.app/docs-preview/reference/how-it-works/approved-send): Sends one draft into one chat after the owner approves the exact version shown, once, and never repeats it.
+- [Assistant access](https://hostedbyme.app/docs-preview/reference/how-it-works/assistant-access): Claude, ChatGPT and other assistants reach the owner’s computer at a public address, after the owner approves each one.
+- [How Life decides what to do](https://hostedbyme.app/docs-preview/reference/how-it-works/attention): A model judges what a message or recording means for the owner. Code decides what may start, with which access and at what cost.
+- [Encrypted backups and restore](https://hostedbyme.app/docs-preview/reference/how-it-works/backups): Encrypts a daily copy of Life on the computer, stores it in a folder the owner chose, and restores it elsewhere.
+- [From a plan to the calendar](https://hostedbyme.app/docs-preview/reference/how-it-works/calendar-plans): A plan agreed in a chat or email becomes one event in the owner's Google calendar, and an event the owner deletes stays deleted.
+- [Photos, documents and voice notes](https://hostedbyme.app/docs-preview/reference/how-it-works/chat-files): How the content of a photo, a document or a voice note in a chat becomes words that Life can search and use.
+- [Deletion and correction](https://hostedbyme.app/docs-preview/reference/how-it-works/deletion): Hides what the owner deletes everywhere in Life, by adding one record. The original words stay in the source app, archive and backups.
+- [Dictation](https://hostedbyme.app/docs-preview/reference/how-it-works/dictation): Speech becomes text in a field of the iPhone app: the iPhone hears it, and the paired computer helps when the iPhone is unsure.
+- [From a day to cited facts](https://hostedbyme.app/docs-preview/reference/how-it-works/facts): Reads the day's conversations with a model and stores short facts. Code keeps a fact only if its quote is found in the source.
+- [Hey Life](https://hostedbyme.app/docs-preview/reference/how-it-works/hey-life): From “Hey Life” said near the pendant to one checked request and its answer, by a fast path and a slower one.
+- [Reading past months](https://hostedbyme.app/docs-preview/reference/how-it-works/history): Reads the owner's older messages and imported archives a week at a time, the newest month first, within the limits the owner set.
+- [Who is who](https://hostedbyme.app/docs-preview/reference/how-it-works/identity): How Life decides that a number, a chat name, a mail address and a voice belong to one person, and who is close to the owner.
+- [How Life keeps running](https://hostedbyme.app/docs-preview/reference/how-it-works/keep-running): What happens when a program of Life crashes, the computer sleeps or the internet is gone.
+- [How Life keeps a matter true](https://hostedbyme.app/docs-preview/reference/how-it-works/matters): Records what is open for the owner, from the words that prove it, and corrects it until it ends.
+- [How messages arrive](https://hostedbyme.app/docs-preview/reference/how-it-works/messages-in): How messages from WhatsApp, LINE, iMessage, Gmail and others reach Life, and why a message its sender deleted can still be read.
+- [Private notifications](https://hostedbyme.app/docs-preview/reference/how-it-works/notification-privacy): Apple and the push relay carry only a type and a random-looking number. The iPhone fetches the real words from the owner's computer.
+- [When a request notifies the owner](https://hostedbyme.app/docs-preview/reference/how-it-works/notification-timing): Every request is in the app at once. Fixed rules decide whether the phone also notifies, and when.
+- [Pages and situations](https://hostedbyme.app/docs-preview/reference/how-it-works/pages): Writes lasting pages and short current summaries from stored facts. Every sentence must name the fact or event it comes from.
+- [Connection to the pendant](https://hostedbyme.app/docs-preview/reference/how-it-works/pendant-link): How the iPhone finds the pendant, connects again without a tap, and repairs a connection that stopped working.
+- [Private connection](https://hostedbyme.app/docs-preview/reference/how-it-works/private-connection): The phone reaches the owner’s computer from any network over an encrypted link that only a paired phone can open.
+- [Published pages](https://hostedbyme.app/docs-preview/reference/how-it-works/published-pages): An agent makes a web page, the owner asks to publish it, and the owner's own computer serves it at a stable link.
+- [Signed, verifiable releases](https://hostedbyme.app/docs-preview/reference/how-it-works/releases): How a merged change becomes a tested, signed release, and how a user or the app can check it.
+- [Computer control](https://hostedbyme.app/docs-preview/reference/how-it-works/screen-control): The owner sees and controls their Mac or PC from their phone, over the private link, while a sign on it says so.
+- [Words on the screen](https://hostedbyme.app/docs-preview/reference/how-it-works/screen-words): What Life keeps from the computer's screen, what it leaves out, and who can read it. Off by default.
+- [Security and privacy](https://hostedbyme.app/docs-preview/reference/how-it-works/security): Where the owner's data is stored, every kind of path out of the computer, and the protection on each path.
+- [Speaker recognition](https://hostedbyme.app/docs-preview/reference/how-it-works/speakers): How Life separates the voices in a recording, recognizes known people, and asks the owner about the rest.
+- [The to-do list](https://hostedbyme.app/docs-preview/reference/how-it-works/to-do-list): Life and the owner change the same list in Apple Reminders or Google Tasks, and Life can tell whose change it was.
+- [Transcription](https://hostedbyme.app/docs-preview/reference/how-it-works/transcription): How sound recorded by the pendant becomes a stored conversation with words, times and speakers.
+- [Updates without losing data](https://hostedbyme.app/docs-preview/reference/how-it-works/updates): Installs a new version, copies each store before converting it, and never puts an old app back on converted data.
+- [Website sign-in](https://hostedbyme.app/docs-preview/reference/how-it-works/website-sign-in): The owner signs in to a website for one task. The agent can then read that site and is never given the password.
+- [Style and language of a message](https://hostedbyme.app/docs-preview/reference/how-it-works/writing-style): Drafts follow the way the owner writes to that person, and the phone translates the owner's words into the language of the chat.
+
 ## Agent resources
 
 - [llms-full.txt](https://hostedbyme.app/docs-preview/llms-full.txt): The full Markdown of every page in one file.

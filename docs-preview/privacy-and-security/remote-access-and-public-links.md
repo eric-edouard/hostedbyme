@@ -20,8 +20,8 @@ Your web address, `<name>.hostedbyme.app`, is public: every certificate is liste
 | App | Access |
 | --- | --- |
 | Your phone | Everything: chats, drafts, settings, screen control and unlocking your Mac |
-| Mac app | Everything except screen control, unlocking and administrator commands |
-| Connected assistant, such as ChatGPT or Claude | Read your memory and chats, save to memory, and report your answers to drafts |
+| Mac app | Most of what your phone can do. Screen control, unlocking, administrator commands and some backup, voice and reminder actions need your phone |
+| Connected assistant, such as ChatGPT or Claude | Read your memory and chats, change settings and instructions, approve drafts and plugins, delete from memory, and start agents with full access to your computer |
 | Second Mac | Send words on screen and photo details to your main computer. No screenshots, no photos |
 
 An assistant connects with a six-character code that works once, for 5 minutes. Remove any app in **Settings**, **Security**, **Connected apps**.

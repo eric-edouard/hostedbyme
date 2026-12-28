@@ -12,11 +12,12 @@ Your memory stays on your computer. On by default: GitHub, Hugging Face, PostHog
 | Service | Receives | Default | Turn it off |
 | --- | --- | --- | --- |
 | Your AI provider: Claude, ChatGPT, OpenRouter or allmodels.io | Text from your sources, your questions, files, and what agents read | Off until you choose one | Choose another provider, or turn off the feature that uses it |
-| Transcription by Microsoft, through OpenRouter | Recordings, and words that help spell names | Off | Set **Speech to text** and **“Hey Life” questions** to **On your computer** |
+| An assistant you connect, such as ChatGPT or Claude | The memory, chats, files and other results it asks for | Off until you connect one | **Revoke** it in **Settings**, **Security**, **Connected apps** |
+| Transcription by Microsoft, through OpenRouter | Recordings, and words that help spell names | Off | Set **Speech to text** to **On your computer**. On iPhone, also set **“Hey Life” questions** |
 
 Life removes payment card numbers, IBANs and labelled secrets from the text it prepares for AI. The filter matches known patterns. It can miss a secret written another way. It does not check images, PDFs or files an agent opens.
 
-How long a provider keeps your data depends on the provider. With OpenRouter, Life asks for hosts that keep nothing. allmodels.io ignores that request.
+How long a provider keeps your data depends on the provider. With OpenRouter, Life asks for hosts that keep nothing, unless you accept a model marked **May keep a copy** or **Couldn’t check**. allmodels.io ignores that request.
 
 ## Messages and accounts
 
@@ -38,7 +39,7 @@ Read receipts and typing indicators are off for each network until you turn them
 | Life's push relay, Apple and Google | The phone's push token, the type and priority of a notification, and IDs | No |
 | Life's push relay and Apple, for Live Activities on iPhone | Your question, the first line of the answer or why it failed, agent task titles, steps and providers | Yes |
 
-**Remote access** in **Settings** turns off the web address. To stop Live Activities, turn them off for Life in iPhone Settings.
+**Away from home** (**Remote access** on Android) in **Settings**, **Computer**, **Connection and setup**, **Connection** turns off the web address. Turning off Live Activities for Life in iPhone Settings stops them from appearing. Life may still send updates through the relay for a while.
 
 ## From your phone
 

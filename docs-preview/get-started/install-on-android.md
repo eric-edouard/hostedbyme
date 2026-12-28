@@ -13,7 +13,7 @@ Download `Life.apk`, allow your browser to install it, then scan the QR code on 
 4. On your computer, choose **Pair an app** in Life's menu. Setup also shows the QR code at its last step.
 5. Open Life on your phone and scan the code within 5 minutes.
 
-The phone then connects to your computer over an encrypted link. Life also registers a web address for your computer. Pairing works even if that registration fails.
+The phone then connects to your computer over an encrypted link. Life also tries to register a web address for your computer. Pairing works even if that registration fails.
 
 ## Permissions
 
@@ -36,6 +36,6 @@ Life asks for some permissions during setup, and for others when you first use a
 - Leaves your computer: Traffic with your phone is end-to-end encrypted. Notifications carry IDs, not your text. See [What leaves your computer](/docs-preview/privacy-and-security/what-leaves-your-computer).
 - Who approves: You, by scanning the code and granting each permission.
 - Turn it off: Remove the phone in **Settings**, **Security**, **Connected apps**.
-- Limits: Anyone holding your unlocked phone can read your chats, approve drafts and control your computer's screen. Keep the QR code private while it is shown.
+- Limits: Anyone holding your unlocked phone can read your chats and approve drafts. If screen control is on, they can also use your computer. Keep the QR code private while it is shown.
 
 Next: [Platform differences](/docs-preview/get-started/platform-differences).
