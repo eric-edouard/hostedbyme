@@ -1,9 +1,16 @@
 ---
 title: What leaves your computer
 description: External services that receive data from Life, what each receives, its default state and how to turn it off.
+code:
+  - SECURITY.md
+  - apps/server/src/core/redact.ts
+  - apps/server/src/core/developer-reporting.ts
+  - apps/server/src/models/providers/*.ts
+  - apps/ios/Life/Settings/Areas/PrivacyPage.swift
+  - apps/ios/Kit/Sources/LifeNavigation/Navigation/PrivacyFacts.swift
 ---
 
-Your memory stays on your computer. Life sends parts of it to the services below. Each table says what a service receives and how to stop it.
+Your memory stays on your computer. Life sends parts of it to the services below. Each table says what a service receives and how to stop it. On your phone, **Settings**, **Privacy** shows what Life holds from each source and which companies receive something now.
 
 What leaves your computer, and who gets it. Your memory stays. Can read what they receive: your AI provider, an assistant you connect, Microsoft through OpenRouter for transcription, messaging networks, Google, which also carries your nightly report if you want it by email, and 1Password, all off until you use them; and, for Live Activities on iPhone, Life’s push relay and Apple. Cannot read your content: iroh, Life’s web relay, your cloud storage, and for notifications Life’s push relay, Apple and Google. Get no personal text, though most see your IP address: GitHub for updates, Hugging Face for search, PostHog in the EU, and Google Fonts, on by default; Hugging Face for photo models, only if Photos is a source; Hugging Face and GitHub for speech models, on if your Mac can run them, else when you set up speech; Astral, PyPI, npm, Anthropic and GitHub for installs; Let’s Encrypt, public certificate logs and Life’s DNS provider for your web address name; Cloudflare, Google and Quad9 for lookups. From your iPhone, Siri gets questions and answers, and Apple Maps gets coordinates. Agents, plugins and websites can contact others.
 

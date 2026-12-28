@@ -1,6 +1,16 @@
 ---
 title: Approve and send a message
 description: Reviewing, approving and sending message drafts, send failure cases and direct sends.
+code:
+  - apps/server/src/memory/needs-owner/answer-submitted-request.ts
+  - apps/server/src/memory/owner-requests/owner-request-send.ts
+  - apps/server/src/memory/owner-requests/draft-send.ts
+  - apps/server/src/memory/owner-requests/send-outcome.ts
+  - apps/server/src/memory/owner-requests/send-files.ts
+  - apps/server/src/host/owner-requests/send-on-his-ask.ts
+  - apps/server/src/agent-service/runtimes/tool-guard.ts
+  - apps/ios/Life/Items/DraftCard.swift
+  - apps/ios/Life/Items/DraftAnswerBar.swift
 ---
 
 Life writes a draft for one chat or email thread. You approve the exact version on your screen. Life sends it once.
@@ -37,4 +47,4 @@ To stop this, tell Life: "Always ask before sending." An assistant you connected
 
 How it works: [Draft approval and sending](/docs/how-its-built/agents/approve-and-send).
 
-Next: [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals), or [each step of a send](/docs/reference/how-it-works-and-maps).
+Next: [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals), or [each step of a send](/docs/reference/how-it-works).
