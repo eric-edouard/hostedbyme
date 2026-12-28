@@ -56,4 +56,6 @@ If the embedder is off, down, or takes more than 5 seconds, search uses words on
 - `apps/server/src/core/fusion.ts`: the merge
 - `apps/voice-server/src/search/search.ts`: recordings
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Search](/docs/memory/search#privacy-and-security).
+
 More detail: [From a day to cited facts](/docs/reference/how-it-works/facts) and [From a question to an answer](/docs/reference/how-it-works/answer).

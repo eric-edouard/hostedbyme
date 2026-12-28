@@ -58,4 +58,6 @@ Code drops a guess for a person who was not offered to the model. A guess can be
 - `apps/server/src/memory/people/voice-naming.ts`: the AI guess
 - `apps/server/src/memory/people/life-named-turns.ts`: "named by Life"
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Transcription and speakers](/docs/voice-and-recordings/transcription-and-speakers#privacy-and-security).
+
 More detail: [Speaker recognition](/docs/reference/how-it-works/speakers).

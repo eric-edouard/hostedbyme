@@ -55,4 +55,6 @@ Each host keeps its own copy in a private `peers` folder, outside backups and ex
 - `apps/server/src/agent-service/peer-inbox.ts`: questions, replies and approved cards
 - `apps/server/src/agent-service/registered-agent-tools/peer-tools.ts`: asking and answering
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Connect another Life](/docs/devices-and-connections/connect-another-life#privacy-and-security).
+
 More detail: [Private connection](/docs/reference/how-it-works/private-connection) and [Agent limits](/docs/reference/how-it-works/agent-limits).

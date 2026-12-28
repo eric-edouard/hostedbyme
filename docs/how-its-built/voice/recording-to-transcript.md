@@ -64,4 +64,6 @@ English, French, German, Spanish, Italian and Portuguese count as local. By defa
 - `apps/voice-server/src/transcribe/route-turns.ts`: which turns leave, and the merge
 - `apps/voice-server/src/transcribe/transcript.ts`: `captureMillis`, from block seconds to the clock
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Transcription and speakers](/docs/voice-and-recordings/transcription-and-speakers#privacy-and-security).
+
 More detail: [Transcription](/docs/reference/how-it-works/transcription) and [Connection to the pendant](/docs/reference/how-it-works/pendant-link).

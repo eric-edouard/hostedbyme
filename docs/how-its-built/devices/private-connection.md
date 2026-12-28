@@ -60,4 +60,6 @@ One write removes the phone's sign-in, renewal token and ids. Its access token i
 - `apps/ios/Kit/Sources/MacLink/MacLinkURLProtocol.swift`: the iPhone's side
 - `apps/android/app/src/main/kotlin/com/ericedouard/life/maclink/MacLink.kt`: the Android side
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Pair or remove a device](/docs/devices-and-connections/pair-or-remove-a-device#privacy-and-security).
+
 More detail: [Private connection, step by step](/docs/reference/how-it-works/private-connection).

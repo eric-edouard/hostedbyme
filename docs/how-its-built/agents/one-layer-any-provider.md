@@ -51,4 +51,6 @@ If the owner switches back within 24 hours, Life tries to reopen the old session
 - `apps/server/src/agent-service/contracts/contract.ts`: the `Runtime` interface
 - `apps/server/src/agent-service/runtimes/t3/`: the T3 server and its client
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [AI models and spending](/docs/agents-and-ai/ai-models-and-spending#privacy-and-security).
+
 More detail: [How an agent works and waits](/docs/reference/how-it-works/agent-work) and [What an agent may do](/docs/reference/how-it-works/agent-limits).

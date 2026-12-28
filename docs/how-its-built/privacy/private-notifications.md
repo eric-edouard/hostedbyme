@@ -58,4 +58,6 @@ This applies to questions asked with "Hey Life" or typed in the app. Turning off
 - `apps/ios/NotificationService/NotificationService.swift`: the iPhone's read
 - `apps/android/app/src/main/kotlin/com/ericedouard/life/push/PushWake.kt`: Android's read
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Notifications](/docs/matters-and-plans/notifications#privacy-and-security).
+
 More detail: [Private notifications](/docs/reference/how-it-works/notification-privacy) and [Private connection](/docs/reference/how-it-works/private-connection).

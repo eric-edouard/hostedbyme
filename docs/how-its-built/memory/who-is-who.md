@@ -62,4 +62,6 @@ This does not make a model read the conversations again. A page already written 
 - `apps/server/src/memory/people/same-person.ts`: possible duplicates
 - `apps/server/src/memory/people/contact-people.ts`: contact cards
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [People and organizations](/docs/memory/people-and-organizations#privacy-and-security).
+
 More detail: [Who is who](/docs/reference/how-it-works/identity) and [Speaker recognition](/docs/reference/how-it-works/speakers).

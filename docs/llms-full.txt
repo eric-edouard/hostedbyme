@@ -339,6 +339,8 @@ Photos and screenshots are never sent. A repeated batch of screen text is ignore
 - `apps/server/src/host/http/satellite-routes.ts`: what the second Mac may post
 - `apps/server/src/host/watcher/satellite-runner.ts`: what the second Mac sends
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Pair or remove a device](/docs/devices-and-connections/pair-or-remove-a-device#privacy-and-security).
+
 More detail: [Assistant access](/docs/reference/how-it-works/assistant-access) and [Security and privacy](/docs/reference/how-it-works/security).
 
 ---
@@ -403,6 +405,8 @@ One write removes the phone's sign-in, renewal token and ids. Its access token i
 - `apps/ios/Kit/Sources/MacLink/MacLinkURLProtocol.swift`: the iPhone's side
 - `apps/android/app/src/main/kotlin/com/ericedouard/life/maclink/MacLink.kt`: the Android side
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Pair or remove a device](/docs/devices-and-connections/pair-or-remove-a-device#privacy-and-security).
+
 More detail: [Private connection, step by step](/docs/reference/how-it-works/private-connection).
 
 ---
@@ -462,6 +466,8 @@ Each host keeps its own copy in a private `peers` folder, outside backups and ex
 - `apps/server/src/agent-service/peer-inbox.ts`: questions, replies and approved cards
 - `apps/server/src/agent-service/registered-agent-tools/peer-tools.ts`: asking and answering
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Connect another Life](/docs/devices-and-connections/connect-another-life#privacy-and-security).
+
 More detail: [Private connection](/docs/reference/how-it-works/private-connection) and [Agent limits](/docs/reference/how-it-works/agent-limits).
 
 ---
@@ -513,6 +519,8 @@ A found quote proves the words were said. It does not prove they are true, or th
 - `apps/server/src/memory/units/`: sources and units
 - `apps/server/src/memory/episodes/`: the day call
 - `apps/server/src/memory/units/quote-check.ts`: the quote check
+
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Search](/docs/memory/search#privacy-and-security).
 
 More detail: [From a day to cited facts](/docs/reference/how-it-works/facts) and [Pages and situations](/docs/reference/how-it-works/pages).
 
@@ -573,6 +581,8 @@ If the embedder is off, down, or takes more than 5 seconds, search uses words on
 - `apps/server/src/memory/search/vectors.ts`: stored vectors and the scan
 - `apps/server/src/core/fusion.ts`: the merge
 - `apps/voice-server/src/search/search.ts`: recordings
+
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Search](/docs/memory/search#privacy-and-security).
 
 More detail: [From a day to cited facts](/docs/reference/how-it-works/facts) and [From a question to an answer](/docs/reference/how-it-works/answer).
 
@@ -639,6 +649,8 @@ This does not make a model read the conversations again. A page already written 
 - `apps/server/src/memory/people/read-people.ts`: reading facts with today's people
 - `apps/server/src/memory/people/same-person.ts`: possible duplicates
 - `apps/server/src/memory/people/contact-people.ts`: contact cards
+
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [People and organizations](/docs/memory/people-and-organizations#privacy-and-security).
 
 More detail: [Who is who](/docs/reference/how-it-works/identity) and [Speaker recognition](/docs/reference/how-it-works/speakers).
 
@@ -708,6 +720,8 @@ English, French, German, Spanish, Italian and Portuguese count as local. By defa
 - `apps/voice-server/src/transcribe/route-turns.ts`: which turns leave, and the merge
 - `apps/voice-server/src/transcribe/transcript.ts`: `captureMillis`, from block seconds to the clock
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Transcription and speakers](/docs/voice-and-recordings/transcription-and-speakers#privacy-and-security).
+
 More detail: [Transcription](/docs/reference/how-it-works/transcription) and [Connection to the pendant](/docs/reference/how-it-works/pendant-link).
 
 ---
@@ -770,6 +784,8 @@ Code drops a guess for a person who was not offered to the model. A guess can be
 - `apps/server/src/memory/people/voice-naming.ts`: the AI guess
 - `apps/server/src/memory/people/life-named-turns.ts`: "named by Life"
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Transcription and speakers](/docs/voice-and-recordings/transcription-and-speakers#privacy-and-security).
+
 More detail: [Speaker recognition](/docs/reference/how-it-works/speakers).
 
 ---
@@ -819,7 +835,7 @@ A part sent to the cloud goes with up to 100 spelling hints, such as names of pe
 The order is the same, with different rules:
 
 - Android's on-device recognizer writes first. Its words are used if every segment has a confidence of 0.8 or more.
-- Otherwise the paired computer hears the recording. The 4 and 15 second limits do not exist: Android allows 120 seconds for its own recognizer and the computer together. If no computer is paired or it does not answer, Android's own words are used, marked as possibly wrong.
+- Otherwise the paired computer hears the recording. The 4 and 15 second limits do not exist: Android allows 120 seconds for its own recognizer and the computer together. If no computer is paired or it does not answer, any words that Android recognized are used, marked as possibly wrong.
 - While the owner speaks, a paired phone sends the recording to the computer every 4 seconds, whether or not there is doubt.
 
 On both phones a recording ends after 10 minutes. Unfinished sound stays on the phone for a retry. On iPhone, this applies to message fields only.
@@ -831,6 +847,8 @@ On both phones a recording ends after 10 minutes. Unfinished sound stays on the 
 - `apps/voice-server/src/transcribe/field-dictation.ts`: the computer's answer
 - `apps/voice-identity/app.py`: Parakeet and the language of each phrase
 - `apps/android/app/src/main/kotlin/com/ericedouard/life/App.kt`: Android's order
+
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Hey Life and dictation](/docs/ask-life/hey-life-and-dictation#privacy-and-security).
 
 More detail: [Dictation](/docs/reference/how-it-works/dictation).
 
@@ -902,6 +920,8 @@ A message to someone else can go at once when the owner asked for it. The usual 
 - `apps/voice-server/src/naming/hey-life-verified.ts`: the voice check
 - `apps/server/src/agent-service/main-session/thread-entries.ts`: the match by time
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Hey Life and dictation](/docs/ask-life/hey-life-and-dictation#privacy-and-security).
+
 More detail: [Hey Life](/docs/reference/how-it-works/hey-life) and [Speaker recognition](/docs/reference/how-it-works/speakers).
 
 ---
@@ -965,6 +985,8 @@ All in `apps/server/src/agent-service/main-session/`:
 - `main-session-prompt.ts`: the ask itself, the owner's words last
 - `main-session-fresh.ts`: when a session is replaced, and what it is told
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Ask a question](/docs/ask-life/ask-a-question#privacy-and-security).
+
 More detail: [From a question to an answer](/docs/reference/how-it-works/answer).
 
 ---
@@ -1021,6 +1043,8 @@ One kind of wait does use a model: a condition written as a meaning. The same ju
 - `apps/server/src/agent-service/wakes/arrival-route.ts`: whether news reaches an agent
 - `apps/server/src/agent-service/wakes/wake-due.ts`: the last checks before a turn
 - `apps/server/src/host/matters/matter-waits.ts`: waits
+
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Agents](/docs/agents-and-ai/agents#privacy-and-security).
 
 More detail: [How Life decides what to do](/docs/reference/how-it-works/attention), [How Life keeps a matter true](/docs/reference/how-it-works/matters) and [How an agent works and waits](/docs/reference/how-it-works/agent-work).
 
@@ -1087,6 +1111,8 @@ The owner's app approves, or an assistant the owner connected. An explicit reque
 - `apps/server/src/memory/owner-requests/draft-send.ts`: the last checks
 - `apps/server/src/memory/owner-requests/send-outcome.ts`: what an outcome means
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Approve and send a message](/docs/messaging/approve-and-send-a-message#privacy-and-security).
+
 More detail: [Draft, approval and one send](/docs/reference/how-it-works/approved-send) and [What an agent may do](/docs/reference/how-it-works/agent-limits).
 
 ---
@@ -1141,6 +1167,8 @@ If the owner switches back within 24 hours, Life tries to reopen the old session
 - `apps/server/src/agent-service/assignments/agent-packet.ts`: what a new session starts from
 - `apps/server/src/agent-service/contracts/contract.ts`: the `Runtime` interface
 - `apps/server/src/agent-service/runtimes/t3/`: the T3 server and its client
+
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [AI models and spending](/docs/agents-and-ai/ai-models-and-spending#privacy-and-security).
 
 More detail: [How an agent works and waits](/docs/reference/how-it-works/agent-work) and [What an agent may do](/docs/reference/how-it-works/agent-limits).
 
@@ -1204,6 +1232,8 @@ When the owner sends a message in another language, the model gets the owner's w
 - `apps/server/src/host/watcher/style-refresh.ts`: when a style is made
 - `apps/server/src/host/messaging/translate-text.ts`: translation
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Writing style and translation](/docs/messaging/writing-style-and-translation#privacy-and-security).
+
 More detail: [Style and language of a message](/docs/reference/how-it-works/writing-style) and [Draft, approval and one send](/docs/reference/how-it-works/approved-send).
 
 ---
@@ -1265,6 +1295,8 @@ This applies to questions asked with "Hey Life" or typed in the app. Turning off
 - `apps/server/src/core/push-id.ts`: the number
 - `apps/ios/NotificationService/NotificationService.swift`: the iPhone's read
 - `apps/android/app/src/main/kotlin/com/ericedouard/life/push/PushWake.kt`: Android's read
+
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Notifications](/docs/matters-and-plans/notifications#privacy-and-security).
 
 More detail: [Private notifications](/docs/reference/how-it-works/notification-privacy) and [Private connection](/docs/reference/how-it-works/private-connection).
 
@@ -1330,6 +1362,8 @@ When the owner deletes something from Life, the archive also keeps its rows. See
 - `apps/server/src/sources/archive/archive-store.ts`: tables and writes
 - `apps/server/src/sources/archive/archived.ts`: which version is shown
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Deleted and edited messages](/docs/messaging/deleted-and-edited-messages#privacy-and-security).
+
 More detail: [How messages arrive](/docs/reference/how-it-works/messages-in).
 
 ---
@@ -1392,6 +1426,8 @@ Life then reads the affected days again and updates the index. If another proces
 - `apps/server/src/records/correction.ts`: the record
 - `apps/server/src/host/acts/deletion-door.ts`: linked to-do items
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Correct, hide or delete](/docs/memory/correct-hide-or-delete#privacy-and-security).
+
 More detail: [Deletion and correction](/docs/reference/how-it-works/deletion) and [Encrypted backups and restore](/docs/reference/how-it-works/backups).
 
 ---
@@ -1450,6 +1486,8 @@ This file exists only after a first move or a restore. Before that, setup cannot
 - `apps/server/src/host/backups/move.ts` and `move-restore.ts`: stop, resume and restore
 - `apps/server/src/host/backups/move-lease.ts`: which computer is active
 - `apps/server/src/memory/derived-stores.ts`: what is rebuilt
+
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Back up and restore](/docs/maintenance/back-up-and-restore#privacy-and-security).
 
 More detail: [Encrypted backups and restore](/docs/reference/how-it-works/backups). To do it: [Move to a new computer](/docs/maintenance/move-to-a-new-computer).
 
@@ -5295,7 +5333,7 @@ There is nothing to choose. The iPhone is fast, private and works without the co
 
 The words are inserted as the speech model wrote them. No AI model rewrites, shortens or formats them. Life only adds the needed spaces.
 
-These steps describe the iPhone app. The Android app has dictation too, with its own rules: if every part has a confidence of 0.8 or more, its own words are used. Otherwise the paired computer hears the recording. If no computer is paired or it does not answer, the phone's own words go in the field, marked as possibly wrong, and are never sent automatically. Life has no keyboard for other apps and no dictation into apps on the Mac or PC. “Ask Life” through Siri is separate: Apple turns that speech into text and Life receives the question.
+These steps describe the iPhone app. The Android app has dictation too, with its own rules: if every part has a confidence of 0.8 or more, its own words are used. Otherwise the paired computer hears the recording. If no computer is paired or it does not answer, any words the phone recognized go in the field, marked as possibly wrong, and are never sent automatically. Life has no keyboard for other apps and no dictation into apps on the Mac or PC. “Ask Life” through Siri is separate: Apple turns that speech into text and Life receives the question.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Adictation).
 

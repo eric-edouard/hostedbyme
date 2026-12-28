@@ -58,4 +58,6 @@ Life then reads the affected days again and updates the index. If another proces
 - `apps/server/src/records/correction.ts`: the record
 - `apps/server/src/host/acts/deletion-door.ts`: linked to-do items
 
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Correct, hide or delete](/docs/memory/correct-hide-or-delete#privacy-and-security).
+
 More detail: [Deletion and correction](/docs/reference/how-it-works/deletion) and [Encrypted backups and restore](/docs/reference/how-it-works/backups).
