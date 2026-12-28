@@ -1,0 +1,59 @@
+---
+title: Search by words and by meaning
+description: How does Life find a message when the question uses other words?
+---
+
+Life runs two searches over the same texts, one by words and one by meaning, and merges the two result lists by position.
+
+A search for “Friday dinner” over three made-up chat passages. Word search finds the dinner rolls, then the flight message. Meaning search finds the table booking, then the flight message. Merged by position, the flight message comes first.
+
+1. A chat is one long run of messages.
+2. Code cuts it into passages, here after more than 30 minutes of silence.
+3. A model on the computer turns each passage into 768 numbers: a direction.
+4. A question goes to two searches at once.
+5. Word search keeps the passages that hold every word.
+6. The question gets a direction too. The closest passages come first.
+7. The two scores don’t compare, so positions count. Place 2 gives 1/62.
+8. The flight message was second in both lists. Together, that puts it first.
+
+The figure draws directions on a flat page. The real ones have 768 dimensions, and closeness is the cosine of the angle. Below 0.25, the search by meaning drops a text. It can still be found by its words.
+
+## How text is cut
+
+| Text | A new passage starts |
+| --- | --- |
+| Chat | After more than 30 minutes of silence, after 12 messages, or before it would pass 700 characters |
+| Mail, note, photo | For each message, version or photo |
+| Recording | Once the open one spans 30 seconds or holds 1,500 characters. It never grows past 60 seconds, unless one turn is longer |
+
+A single long chat message stays whole. The model reads only the first 2,040 bytes of any text. Facts, units, episodes and conversation summaries are searched too, each as one text.
+
+## Vectors
+
+The model is EmbeddingGemma 300M. A llama.cpp server runs it as its own process and listens on `127.0.0.1` only, so no text leaves the computer to be embedded. The model file is downloaded once, after setup.
+
+Each vector is stored under a hash of the model's name and the text. The same text is embedded once, and rebuilding the index embeds nothing again. After new units are written, and every 10 minutes, the watcher embeds up to 256 missing texts, newest first.
+
+Vectors are stored as 16-bit floats in partitions of 4,096 rows. A search compares the question with every candidate, without an approximate index, and keeps the best 200 for each section.
+
+Recordings have their own store and search in the voice server. With many passages, that search reads only the clusters nearest to the question.
+
+## Merging
+
+A result at place `n` in a list scores `1 / (60 + n)`. Its scores from both lists are added. Each section of the answer, such as facts, chats or mail, is ranked on its own.
+
+Word search needs every word of the question. For recordings, words under 3 letters do not count. Chats and mail that match are ordered newest first, facts and units by SQLite's text rank.
+
+## Without the model
+
+If the embedder is off, down, or takes more than 5 seconds, search uses words only. The first line of the result says so. The search in recordings stops waiting after 2.5 seconds, without saying so.
+
+## In the code
+
+- `apps/server/src/memory/units/passages.ts`: cutting and word matches
+- `apps/server/src/core/embedder.ts`: the model, its address and limits
+- `apps/server/src/memory/search/vectors.ts`: stored vectors and the scan
+- `apps/server/src/core/fusion.ts`: the merge
+- `apps/voice-server/src/search/search.ts`: recordings
+
+More detail: [From a day to cited facts](/docs/reference/how-it-works/facts) and [From a question to an answer](/docs/reference/how-it-works/answer).
