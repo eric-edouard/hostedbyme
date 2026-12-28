@@ -10,6 +10,36 @@
 - [Install on Android](https://hostedbyme.app/docs-preview/get-started/install-on-android.md): How do I install the APK and pair the phone?
 - [Platform differences](https://hostedbyme.app/docs-preview/get-started/platform-differences.md): Which features work on Mac, Windows, iPhone and Android?
 
+## How it’s built
+
+### Memory
+
+- [A day becomes memory](https://hostedbyme.app/docs-preview/how-its-built/memory/a-day-becomes-memory.md): How does Life turn messages, recordings and mail into facts it can prove?
+- [Search by words and by meaning](https://hostedbyme.app/docs-preview/how-its-built/memory/search.md): How does Life find a message when the question uses other words?
+- [Who is who](https://hostedbyme.app/docs-preview/how-its-built/memory/who-is-who.md): How does Life know that a number, a chat name, an address and a voice are one person?
+
+### Voice
+
+- [A recording becomes a transcript](https://hostedbyme.app/docs-preview/how-its-built/voice/recording-to-transcript.md): How does sound from the pendant become words with a speaker and a time?
+- [Voices get names](https://hostedbyme.app/docs-preview/how-its-built/voice/voices-and-names.md): How does Life know who is speaking, and when does it leave a voice unnamed?
+- [Dictation asks for help when unsure](https://hostedbyme.app/docs-preview/how-its-built/voice/dictation.md): How does Life decide whether the phone, the computer or the cloud writes a dictation?
+- [Hey Life](https://hostedbyme.app/docs-preview/how-its-built/voice/hey-life.md): How does Life know who asked, where the request ended and that it was asked once?
+
+### Agents
+
+- [Context on every turn](https://hostedbyme.app/docs-preview/how-its-built/agents/context-every-turn.md): What does Ask Life know when a question arrives, and how does that survive a long conversation?
+- [From a message to work](https://hostedbyme.app/docs-preview/how-its-built/agents/from-message-to-work.md): How does a new message lead to a draft that nobody asked for?
+- [Approve and send](https://hostedbyme.app/docs-preview/how-its-built/agents/approve-and-send.md): How does Life send the text that was approved, and send it only once?
+- [One layer, any provider](https://hostedbyme.app/docs-preview/how-its-built/agents/one-layer-any-provider.md): What happens to an agent's work when its AI provider changes?
+- [Writing style](https://hostedbyme.app/docs-preview/how-its-built/agents/writing-style.md): How does Life learn how the owner writes to one person, without learning from its own drafts?
+
+### Privacy
+
+- [Private notifications](https://hostedbyme.app/docs-preview/how-its-built/privacy/private-notifications.md): Who can read a notification on its way to the phone?
+- [Every version of a message](https://hostedbyme.app/docs-preview/how-its-built/privacy/every-version-of-a-message.md): How does Life keep a message that was edited or deleted?
+- [Deleting a memory](https://hostedbyme.app/docs-preview/how-its-built/privacy/deleting-a-memory.md): What does a deletion change, and which copies remain?
+- [Backup and move](https://hostedbyme.app/docs-preview/how-its-built/privacy/backup-and-move.md): How does an encrypted copy of Life reach another computer when the cloud folder never holds the key?
+
 ## Privacy and security
 
 - [Overview](https://hostedbyme.app/docs-preview/privacy-and-security/overview.md): What does Life protect against, what does it not, and what do I do if I lose a phone or computer?

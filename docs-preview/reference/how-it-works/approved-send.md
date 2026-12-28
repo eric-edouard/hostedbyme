@@ -21,7 +21,7 @@ There is one shorter way. In the Ask Life conversation (or through a connected a
 
    The draft names a person or a chat. Code looks for the matching chat among the last 365 days and fixes the destination before anything is shown. If it finds no chat, or several possible ones, it stores nothing and explains why to the agent.
 
-   A draft can be one text, 2 to 6 separate messages, or files. For a file, Life records the size and a SHA-256 digest, a code computed from the content that changes if the file changes.
+   A draft can be one text, 2 to 6 separate messages, or files. For a file, Life records the size and a SHA-256 digest, a code computed from the content that changes if the file changes. Life also reads the chat's verified formatting capabilities from its bridge or Gmail and stores them on the draft. Agent proposals are normalized for what the chat accepts (native syntax on WhatsApp, Messenger and Instagram; supported Markdown on Telegram and Gmail; plain text on iMessage, LINE and LinkedIn), while text the owner typed, forwarded or edited by hand stays literal.
 
    The “Draft my replies” setting starts reply drafts without a request. Setup turns it on with the default level, “Asks first”. The level “Only when asked” turns it off.
 
@@ -37,7 +37,7 @@ There is one shorter way. In the Ask Life conversation (or through a connected a
 
 3. **Same draft on every screen** (Phone): Shows the one stored draft in the chat, on the matter's page, on Home and in a notification.
 
-   Every place reads the same record. The chat shows the draft below the latest messages, and the notification offers Send, Edit and Later. An answer in one place closes the draft in the others.
+   Every place reads the same record. The chat shows the draft below the latest messages, and the notification offers Send, Edit and Later. An answer in one place closes the draft in the others. iPhone and Android render draft bubbles using the chat's stored formatting capabilities and show link destinations before approval.
 
    If the owner answers directly in the chat, or sends an email in the same thread, code withdraws the draft. It looks for this every 30 seconds. The matter then becomes the owner's to handle. See [Private notifications](/docs-preview/reference/how-it-works/notification-privacy).
 
@@ -55,7 +55,9 @@ There is one shorter way. In the Ask Life conversation (or through a connected a
 
 6. **Last checks before sending** (Computer): Checks that the draft, its files and the chat are still as approved. Any difference stops the send.
 
-   Life compares the version once more. In a chat, it checks that nobody has written since the draft was made, including the owner from another device. If the chat cannot be read, nothing is sent. This check on new messages applies to chats, not to email.
+   Life compares the version once more, then records “send started”. The checks of the chat and the files come after that line, so if the computer stops during them, the result is “may have gone” even though nothing left.
+
+   In a chat, Life checks that nobody has written since the draft was made, including the owner from another device. If the chat cannot be read, nothing is sent. This check applies only to Life's own words sent from outside that chat: not to words the owner wrote, a draft sent from the chat's own page, or email.
 
    Each file is copied to a private folder and its digest is computed again. A file that changed or disappeared stops the send.
 
@@ -71,11 +73,11 @@ There is one shorter way. In the Ask Life conversation (or through a connected a
 
 8. **Bridge, Messages or Gmail** (Outside service): Carries the message through the network of the chat. Each channel has its own proof that it went.
 
-   A bridge is a program that connects one messaging network, such as WhatsApp. The send counts as confirmed when the bridge has recorded it. Life waits 20 seconds, or at least 60 with files.
+   A bridge is a program that connects one messaging network, such as WhatsApp. When both the approved draft and the live room accept formatting, Life sends capability-gated HTML alongside plain text, and never upgrades a plain draft. The send counts as confirmed when the bridge has recorded it. Life waits 20 seconds, or at least 60 with files.
 
-   iMessage goes through the Messages app, on a Mac only. It is confirmed when the message appears in the Messages database, within 20 seconds.
+   iMessage sends plain text through the Messages app, on a Mac only. It is confirmed when the message appears in the Messages database, within 20 seconds.
 
-   Email goes through Gmail with a program called gog, from one of the owner's addresses and in the same thread. Files can total 25 MB. It never replies to everyone and adds no tracking.
+   Email goes through Gmail with a program called gog, sending HTML alongside plain text when formatted, from one of the owner's addresses and in the same thread. Files can total 25 MB. It never replies to everyone and adds no tracking.
 
 9. **Sent, not sent or uncertain** (Stored on your computer): Records one of three results. Only a message that certainly did not leave can be sent again.
 
