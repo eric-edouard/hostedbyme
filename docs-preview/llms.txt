@@ -1,0 +1,114 @@
+# Life docs
+
+## Get started
+
+- [Introduction](https://hostedbyme.app/docs-preview): What is Life, and where do I start?
+- [Requirements and costs](https://hostedbyme.app/docs-preview/get-started/requirements-and-costs): What computer, phone and AI account do I need, and what does it cost?
+- [Install on Mac](https://hostedbyme.app/docs-preview/get-started/install-on-mac): How do I install Life on a Mac, and which permissions does it ask for?
+- [Install on Windows](https://hostedbyme.app/docs-preview/get-started/install-on-windows): How do I install Life on Windows, and what does the unsigned app warning mean?
+- [Install on iPhone](https://hostedbyme.app/docs-preview/get-started/install-on-iphone): How do I install the app with TestFlight and pair it?
+- [Install on Android](https://hostedbyme.app/docs-preview/get-started/install-on-android): How do I install the APK and pair the phone?
+- [Platform differences](https://hostedbyme.app/docs-preview/get-started/platform-differences): Which features work on Mac, Windows, iPhone and Android?
+
+## Privacy and security
+
+- [Overview](https://hostedbyme.app/docs-preview/privacy-and-security/overview): What does Life protect against, what does it not, and what do I do if I lose a phone or computer?
+- [What leaves your computer](https://hostedbyme.app/docs-preview/privacy-and-security/what-leaves-your-computer): Which services receive data, including usage and error reports, and how do I turn each one off?
+- [Storage and encryption](https://hostedbyme.app/docs-preview/privacy-and-security/storage-and-encryption): Where is each kind of data stored, and is it encrypted?
+- [Agent limits and approvals](https://hostedbyme.app/docs-preview/privacy-and-security/agent-limits-and-approvals): What can agents do alone, and what needs my approval?
+- [Remote access and public links](https://hostedbyme.app/docs-preview/privacy-and-security/remote-access-and-public-links): What can a relay, a paired app, another Life or anyone with a link see?
+- [Deletion and retention](https://hostedbyme.app/docs-preview/privacy-and-security/deletion-and-retention): What does deleting remove, and what remains?
+
+## Use Life
+
+### Ask Life
+
+- [Ask a question](https://hostedbyme.app/docs-preview/ask-life/ask-a-question): What can I ask, attach, share and follow up on?
+- [Hey Life and dictation](https://hostedbyme.app/docs-preview/ask-life/hey-life-and-dictation): How do I ask by voice, and whose voice does Life accept?
+- [Siri, widgets and Live Activities](https://hostedbyme.app/docs-preview/ask-life/siri-widgets-and-live-activities): How do I use Life without opening the app?
+
+### Messaging
+
+- [Connect a network](https://hostedbyme.app/docs-preview/messaging/connect-a-network): How do I link WhatsApp, LINE, Instagram, Messenger, LinkedIn or Telegram, and what is the risk to my account?
+- [iMessage](https://hostedbyme.app/docs-preview/messaging/imessage): What can Life read and do in iMessage?
+- [Read and reply](https://hostedbyme.app/docs-preview/messaging/read-and-reply): What can I do in a chat, and what differs by network?
+- [Chat filters](https://hostedbyme.app/docs-preview/messaging/chat-filters): Why is a chat missing from my list, and how do I bring it back?
+- [Approve and send a message](https://hostedbyme.app/docs-preview/messaging/approve-and-send-a-message): What happens between a draft and a sent message?
+- [Writing style and translation](https://hostedbyme.app/docs-preview/messaging/writing-style-and-translation): How does Life write like me, and translate chats?
+- [Deleted and edited messages](https://hostedbyme.app/docs-preview/messaging/deleted-and-edited-messages): Which deleted messages does Life keep, and which does it miss?
+
+### Voice and recordings
+
+- [Set up a pendant](https://hostedbyme.app/docs-preview/voice-and-recordings/set-up-a-pendant): How do I connect a pendant and check that it records?
+- [Record and replay](https://hostedbyme.app/docs-preview/voice-and-recordings/record-and-replay): How do I pause, handle consent and play a recording again?
+- [Transcription and speakers](https://hostedbyme.app/docs-preview/voice-and-recordings/transcription-and-speakers): Where is speech transcribed, and how are speakers recognized?
+
+### Sources
+
+- [Choose sources](https://hostedbyme.app/docs-preview/sources/choose-sources): What can Life read, and how do I turn a source off?
+- [Mail, calendar, notes and calls](https://hostedbyme.app/docs-preview/sources/mail-calendar-notes-and-calls): How does Life read each one, and when do I need my own Google client?
+- [Photos, health and places](https://hostedbyme.app/docs-preview/sources/photos-health-and-places): What does Life read about photos, sleep, workouts and places?
+- [Screen Time and screen words](https://hostedbyme.app/docs-preview/sources/screen-time-and-screen-words): What does Life keep about app use and the words on my screen, and what does it skip?
+- [History and imports](https://hostedbyme.app/docs-preview/sources/history-and-imports): How far back does Life read, how do I import exports, and what does it cost?
+
+### Memory
+
+- [Search](https://hostedbyme.app/docs-preview/memory/search): How do I find something, and does search leave my computer?
+- [People and organizations](https://hostedbyme.app/docs-preview/memory/people-and-organizations): How does Life match one person across apps?
+- [Areas, projects and add-ons](https://hostedbyme.app/docs-preview/memory/areas-projects-and-add-ons): How does Life organize what it knows, and what do the optional add-ons write about people?
+- [Correct, hide or delete](https://hostedbyme.app/docs-preview/memory/correct-hide-or-delete): How do I fix or remove something, and what stays on disk?
+
+### Matters and plans
+
+- [Matters](https://hostedbyme.app/docs-preview/matters-and-plans/matters): How does Life track something until it is finished?
+- [Requests and undo](https://hostedbyme.app/docs-preview/matters-and-plans/requests-and-undo): What does Life ask me to decide, including payments, and what can I undo?
+- [To-dos, reminders and calendar](https://hostedbyme.app/docs-preview/matters-and-plans/to-dos-reminders-and-calendar): Where does Life write to-dos and events?
+- [Notifications](https://hostedbyme.app/docs-preview/matters-and-plans/notifications): When does Life notify me, and who can read the text?
+
+### Agents and AI
+
+- [Automation level](https://hostedbyme.app/docs-preview/agents-and-ai/automation-level): What does Life start by itself, and how do I make it wait until I ask?
+- [Standing instructions](https://hostedbyme.app/docs-preview/agents-and-ai/standing-instructions): Which of my rules does code enforce, and which does the AI follow?
+- [Agents](https://hostedbyme.app/docs-preview/agents-and-ai/agents): How do I give an agent work and stop it, and what can it not be stopped from doing?
+- [AI models and spending](https://hostedbyme.app/docs-preview/agents-and-ai/ai-models-and-spending): Which AI reads my data, and how do I limit spending?
+- [Website sign-in](https://hostedbyme.app/docs-preview/agents-and-ai/website-sign-in): How does an agent use a site without seeing my password?
+- [Publish a web page](https://hostedbyme.app/docs-preview/agents-and-ai/publish-a-web-page): Who can open a page Life publishes, and how do I take it down?
+
+### Control your computer
+
+- [Screen and clipboard](https://hostedbyme.app/docs-preview/control-your-computer/screen-and-clipboard): How do I use my computer from my phone?
+- [Unlock your Mac](https://hostedbyme.app/docs-preview/control-your-computer/unlock-your-mac): How does unlocking from the phone work?
+- [Run as administrator](https://hostedbyme.app/docs-preview/control-your-computer/run-as-administrator): How do I approve one administrator command?
+
+## Run Life
+
+### Devices and connections
+
+- [Pair or remove a device](https://hostedbyme.app/docs-preview/devices-and-connections/pair-or-remove-a-device): How do I add a phone or Mac, or remove one I lost?
+- [Connect ChatGPT or Claude](https://hostedbyme.app/docs-preview/devices-and-connections/connect-chatgpt-or-claude): How do I give another assistant access to Life, and remove it?
+- [Connect another Life](https://hostedbyme.app/docs-preview/devices-and-connections/connect-another-life): How do two people connect their Lives, limit what is shared, and disconnect?
+- [Add a second Mac](https://hostedbyme.app/docs-preview/devices-and-connections/add-a-second-mac): How does a second Mac send its photos and screen words?
+- [Install a plugin](https://hostedbyme.app/docs-preview/devices-and-connections/install-a-plugin): How do I review what a plugin can do, install it and remove it?
+
+### Maintenance
+
+- [Settings](https://hostedbyme.app/docs-preview/maintenance/settings): What does each setting do, including keeping the computer awake?
+- [Updates](https://hostedbyme.app/docs-preview/maintenance/updates): How do updates work, and how do I turn off checks?
+- [Back up and restore](https://hostedbyme.app/docs-preview/maintenance/back-up-and-restore): What is backed up, and what is not?
+- [Move to a new computer](https://hostedbyme.app/docs-preview/maintenance/move-to-a-new-computer): How do I move Life, with or without the old computer?
+- [Troubleshooting](https://hostedbyme.app/docs-preview/maintenance/troubleshooting): Why is Life offline, stuck or missing data?
+
+## Reference
+
+- [How it works and maps](https://hostedbyme.app/docs-preview/reference/how-it-works-and-maps): Where are the interactive maps and the 35 step-by-step mechanism pages? Each one is also linked from the page it explains.
+- [MCP tools](https://hostedbyme.app/docs-preview/reference/mcp-tools): Which tools exist, and which ones can write? Generated from code.
+- [Plugin API](https://hostedbyme.app/docs-preview/reference/plugin-api): How do I build a plugin, and what can it declare and call? Generated from code.
+- [Memory files](https://hostedbyme.app/docs-preview/reference/memory-files): What are the files and their formats?
+- [Architecture](https://hostedbyme.app/docs-preview/reference/architecture): How is the code organized?
+- [Contributing](https://hostedbyme.app/docs-preview/reference/contributing): How do I build, test and submit a change?
+
+## Agent resources
+
+- [llms-full.txt](https://hostedbyme.app/docs-preview/llms-full.txt): The full Markdown of every page in one file.
+- [Page Markdown](https://hostedbyme.app/docs-preview/index.md): Append `.md` to any page URL to fetch that page as raw Markdown.
+- [Sitemap](https://hostedbyme.app/docs-preview/sitemap.xml): Every indexable page URL with its last-modified date.
