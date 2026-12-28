@@ -12,6 +12,12 @@
 
 ## How it’s built
 
+### Devices
+
+- [One Life, many devices](https://hostedbyme.app/docs-preview/how-its-built/devices/one-life-many-devices.md): What does each device store, and what may it do?
+- [Private connection](https://hostedbyme.app/docs-preview/how-its-built/devices/private-connection.md): How does a phone reach the host from any network, and who can see the traffic?
+- [Two Lives](https://hostedbyme.app/docs-preview/how-its-built/devices/two-lives.md): What crosses when one person's Life asks another's?
+
 ### Memory
 
 - [A day becomes memory](https://hostedbyme.app/docs-preview/how-its-built/memory/a-day-becomes-memory.md): How does Life turn messages, recordings and mail into facts it can prove?

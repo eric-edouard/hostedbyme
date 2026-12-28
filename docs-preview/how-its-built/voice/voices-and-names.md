@@ -10,11 +10,11 @@ A recording is split into turns, each clean turn becomes 192 numbers, and voices
 1. One model splits a recording into turns. “Speaker 1” is only a label.
 2. Turns where two people talk, or shorter than 1.5 seconds, are left out.
 3. Each clean turn becomes 192 numbers. Similar voices give similar numbers.
-4. Distance is likeness. Mia and Theo are known. Speaker 1 is near neither.
+4. Closer means more alike. Mia and Theo are known. Speaker 1 is near neither.
 5. Speaker 0 is 0.74 like Mia and far from Theo, so it is named Mia.
 6. Another voice is close to both. The lead is under 0.1, so no name.
 7. Each night, unnamed voices at least 0.68 alike on average join one group.
-8. The owner is asked once and answers: Noor. Only such answers teach a voice.
+8. The owner is asked and answers: Noor. Only the owner’s answers and corrections teach a voice.
 9. A minute later, every stored voice is compared again. Old ones become Noor.
 
 The figure is flat. The real comparison is the cosine between lists of 192 numbers, where 1 is the same direction.
@@ -26,15 +26,16 @@ The figure is flat. The real comparison is the cosine between lists of 192 numbe
 | 8 seconds of clean speech or more | 0.6 | 0.1 |
 | Less than 8 seconds | 0.5 | 0.2 |
 | Nearest person already named in the same conversation | 0.6 | 0.15 over others named there |
+| Very close to a voice already named nearby in the conversation | 0.7 | 0.1 |
 | Joining a group of unnamed voices | 0.68 on average | None |
 
 A person has one average voice per conversation, and a new voice is compared with the two nearest. Only confirmed clips of 3 seconds or more count. An automatic match never teaches a voice.
 
-A voice more like people the owner called strangers gets no name. The owner's own turns are also checked one by one.
+A voice gets no name if it is more than 0.05 closer to people the owner called strangers, and more than 0.6 like them. The owner's own turns are also checked one by one.
 
 ## Where and when it runs
 
-The speech service measures voices and writes nothing to disk. The voice server keeps the numbers and names in its SQLite file. No voice measurement goes to a cloud service.
+The speech service measures voices and saves neither the sound nor the numbers. The voice server keeps the numbers and names in its SQLite file. No voice measurement goes to a cloud service.
 
 - **After each transcript:** measure and compare.
 - **After 03:00, once a day:** compare every stored voice again, then rebuild the groups.

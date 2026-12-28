@@ -30,4 +30,6 @@ Life keeps edited and deleted messages from linked messaging networks once it co
 - Turn it off: Turn off a source in **Settings**, **Privacy**, **Data sources**, or remove the network. Existing archive copies stay on your computer.
 - Limits: Deleting something from memory hides it in Life. It stays in the archive. See [Deletion and retention](/docs-preview/privacy-and-security/deletion-and-retention).
 
+How it works: [Every version of a message](/docs-preview/how-its-built/privacy/every-version-of-a-message).
+
 Next: [Set up a pendant](/docs-preview/voice-and-recordings/set-up-a-pendant).

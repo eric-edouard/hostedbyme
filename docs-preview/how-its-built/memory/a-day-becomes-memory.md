@@ -10,7 +10,7 @@ One day passes through five layers: sources, units, episodes, facts and pages. T
 1. A day arrives from every source: messages, recordings, mail, notes, code.
 2. Code cuts it into units: one chat, talk or email thread, on one day.
 3. Fixed rules drop promotions and login codes before any model runs.
-4. One model call reads the whole day and groups units into episodes.
+4. A model reads the whole day and groups units into episodes.
 5. A model proposes facts from each episode. Each one must quote its source.
 6. Code looks for that quote. If the words are not there, the fact is refused.
 7. At night, changed facts become lines on the pages for people and areas.
@@ -29,14 +29,14 @@ A unit points to the original words and does not copy them. A fact is called an 
 
 ## When it runs
 
-- **Every 30 minutes:** a day pass finds new facts and refreshes the short summaries of what is true now.
+- **Every 30 minutes:** Life checks whether a day pass can run. It needs a nightly run that succeeded and enough AI quota. It finds new facts and refreshes the short summaries of what is true now.
 - **From 05:00, once a day:** the nightly run does the same, then updates pages and writing styles, writes the report and commits the memory to its local Git repository.
 
-Both read the last 7 days, because a recording can arrive late. Units that have not changed are not sent again.
+Both read the last 7 days, because a recording can arrive late. The model that groups a day sees a unit that has not changed as one short line, not its full text.
 
 ## What code refuses
 
-- A quote it cannot find in the source. It ignores accents, capitals, spacing and quotation mark style, and nothing else.
+- A quote it cannot find in the source. It ignores accents, capitals, spacing and the style of quotation marks, dashes, ellipses and joined letters such as æ.
 - A page line that cites no known fact, repeats another line or has more than 45 words.
 - A commit when the memory's repository has a remote.
 

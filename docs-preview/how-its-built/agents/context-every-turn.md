@@ -15,7 +15,7 @@ The model’s context at four moments: the first ask gets the whole picture, lat
 6. Asks, answers and tool results fill the context.
 7. The provider compacts it into a summary. Exact lines can be lost.
 8. Life hears of it and sends the whole picture again, as it is now.
-9. If the session is gone, a new one also gets the last 12 exchanges.
+9. If the session is gone, a new one also gets up to 12 recent exchanges.
 
 ## What one message holds
 
@@ -26,18 +26,18 @@ In this order. What Life read from chats and memory is marked as data.
 | Earlier conversation | Fresh session only | Not sent |
 | The owner's situation | The full page | Changed paragraphs, and ids for the rest |
 | Running matters | The 20 most pressing, one line each | Changed lines, and those no longer running |
-| Latest chats | Up to 10 chats, 3 messages each, 120 characters a message | Chats with a new message |
+| Latest chats | Up to 10 chats, 3 messages each, 120 characters a message | Chats whose latest message changed, was edited or was hidden |
 | Reminders, open questions, learned suggestions | All that apply | Changed or gone |
 | Since the last ask | Cards, replies, reactions and settings changed on the phone | The same, every time |
 | Files, screen, time, then the owner's words | Every time | Every time |
 
-Instructions are not in the message. Life sets the agent's rules and the owner's standing instructions on the thread before each turn. If that fails, no turn starts.
+Standing instructions are not in the message. Life sets the agent's rules and the owner's standing instructions on the thread before each turn. If that fails, no turn starts.
 
 ## How Life knows what was told
 
 Life keeps ids and fingerprints of what it sent in `main-told.json`, not the text. After a restart, the same session gets only changes.
 
-When the provider reports a compaction, Life deletes that file. The next ask then carries everything again. On Claude, compaction starts at 400,000 tokens. Life sets no other size or age limit.
+When the provider reports a compaction, Life deletes that file. The next ask then carries everything again. On Claude, Life asks for compaction at 400,000 tokens. Life sets no other size or age limit.
 
 ## Limits
 
@@ -49,7 +49,7 @@ When the provider reports a compaction, Life deletes that file. The next ask the
 
 A new session starts when there is none, the provider lost it, its context is full, or it may hold words the owner deleted.
 
-It gets the last 12 exchanges with answers cut at 3,000 characters, then up to 4,000 characters of older words from the owner. The total is at most 48,000 characters. It also gets the cards still waiting and the work still owed.
+It gets up to 12 recent exchanges, with answers cut at 3,000 characters, then up to 4,000 characters of older words from the owner. The total is at most 48,000 characters. It also gets the cards still waiting and the work still owed.
 
 ## In the code
 

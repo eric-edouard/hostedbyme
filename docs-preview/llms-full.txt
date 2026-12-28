@@ -281,6 +281,191 @@ Next: [Privacy and security overview](/docs-preview/privacy-and-security/overvie
 
 ---
 
+# One Life, many devices
+Source: https://hostedbyme.app/docs-preview/how-its-built/devices/one-life-many-devices
+
+One computer, the host, holds the memory and does the work. Every other device connects with a token that decides what the host accepts.
+
+One host holds the memory. A second Mac, ChatGPT or Claude, the Mac app and a phone each connect to it, and each opens different doors. The example is one photo of Mia at dinner.
+
+1. One Mac or Windows PC holds the memory and does the work.
+2. A second Mac finds a photo of Mia at dinner and describes it locally.
+3. The host gets text about the photo. The second Mac cannot read the memory.
+4. ChatGPT or Claude can now find that dinner, through the host’s web address.
+5. The Mac app can too. A tap there counts as the owner’s yes.
+6. Only the phone can also unlock the Mac or control the computer.
+7. A token names one kind of device at most. The host refuses two.
+
+## What each device may do
+
+| Device | Token claim | It may | Way in |
+| --- | --- | --- | --- |
+| Phone | `phone` | Use the memory, confirm by tap, unlock a Mac, control the screen, approve an admin command | iroh |
+| Mac app | `macApp` | Use the memory, confirm by tap | iroh |
+| ChatGPT, Claude | none | Use the memory tools on the owner's words | HTTPS |
+| App paired under an agent's name | `agent` | Read within a size limit. Tools reserved for the owner are refused | HTTPS, or loopback on the host |
+| Second Mac | `satellite` | Use the `/satellite/*` routes, and nothing else | HTTPS |
+
+The claims exclude one another. `ownerTokens` refuses a token that carries two. The second Mac gets 403 on `/mcp`, and every other token gets 403 on `/satellite/*`.
+
+The host signs each access token for one hour. A renewal token lasts 90 days from its last use.
+
+## What each device stores
+
+- **Host:** the memory, the archive, the recordings and the keys.
+- **Phone:** its connection key, tokens, a cache of what it showed, and recordings waiting to upload.
+- **Mac app:** its connection key, tokens and a cache.
+- **Second Mac:** its tokens, its photos, and up to 2,000 screen readings or 5 MiB waiting to be sent. When that is full, it drops the oldest.
+- **Assistants:** what they read goes to the company that runs them. What it keeps depends on that company.
+
+## The second Mac
+
+The owner copies a key that starts with `LIFE1-` from the host. It works once, for 5 minutes, and needs a host with an HTTPS address. Only one second Mac is paired at a time: a new one replaces the last.
+
+| Request | Carries |
+| --- | --- |
+| `POST /satellite/photos` | Photo details, such as the date, place, people's names and text in the photo, and descriptions written on that Mac |
+| `POST /satellite/photos/described` | Photo ids. The host answers which of them already have a description, never the text |
+| `POST /satellite/screen-words` | Up to 50 screen readings, as text |
+| `POST /satellite/heartbeat` | Name, state and missing permissions, every 5 minutes |
+| `GET /satellite/config` | The host's name and collection settings |
+
+Photos and screenshots are never sent. A repeated batch of screen text is ignored.
+
+## In the code
+
+- `apps/server/src/host/http/auth.ts`: claims, and who may call each route
+- `apps/server/src/host/connector/oauth.ts`: pairing and tokens
+- `apps/server/src/host/http/satellite-routes.ts`: what the second Mac may post
+- `apps/server/src/host/watcher/satellite-runner.ts`: what the second Mac sends
+
+More detail: [Assistant access](/docs-preview/reference/how-it-works/assistant-access) and [Security and privacy](/docs-preview/reference/how-it-works/security).
+
+---
+
+# Private connection
+Source: https://hostedbyme.app/docs-preview/how-its-built/devices/private-connection
+
+The phone calls the host by its public key, not by an address. The host checks two things in order: is this device paired, and does this request carry a valid token.
+
+A phone pairs once with the host by QR code, then sends every request over an encrypted link, first through a relay, then directly. The example is the question “When is dinner with Mia?”.
+
+1. The QR code holds the host’s key, a relay, a code and a secret.
+2. The phone scans it. It now knows the host’s key and the relay.
+3. The phone sends the code, the secret and its id. It gets tokens.
+4. Later, a request goes to the host’s key, through the relay.
+5. The relay sees who, when and how much. The request itself is encrypted.
+6. When the two devices can reach each other, traffic moves to a direct path.
+7. The host compares the caller’s id with its list. An unknown id is closed unread.
+8. A known id is not enough. It also needs a valid token to read or change anything.
+9. Revoking the phone blocks new requests and closes an open link.
+
+## Pairing
+
+The QR code carries the connector's address, a 6-character code and a secret of 32 random bytes. For a connection through iroh, it also carries the host's public key and the relay's address. The code lasts 5 minutes and stops after 5 wrong tries.
+
+1. The phone opens `life/pair/1` and sends the code, the secret and its ids. The host answers `ok` or `refused`, and lets those ids in for the sign-in.
+2. The phone signs in with the same code and secret. This spends the code and pairs the ids.
+
+An id is the public half of a device's key. iroh proves that the caller holds the other half. An iPhone has two ids, one for the app and one for its notifications. Android has one.
+
+The code alone can approve an ordinary app. Only the secret gives the rights of the owner's phone. Keep the QR code private while the code is valid.
+
+## What the relay sees
+
+| It sees | It cannot see |
+| --- | --- |
+| Both IP addresses and ids | Requests and answers |
+| When the devices connect | Tokens |
+| How much data moves | Files and recordings |
+
+The relay is n0's public iroh relay in Singapore. Its address is fixed in the code. iroh moves to a direct path when it finds one. Otherwise the relay keeps carrying the traffic.
+
+## Each request
+
+| Check | If it fails |
+| --- | --- |
+| The caller's id is paired | The connection closes with code 401. No request is read |
+| The host can read its list of ids | The connection closes with code 0 |
+| The access token is valid | HTTP 401 or 403 |
+
+The phone opens `life/1` and sends each request on its own stream. The host passes the stream to its own local port, where the token is checked.
+
+## Revoking a phone
+
+One write removes the phone's sign-in, renewal token and ids. Its access token is refused at the next request. An open link closes at once, or within about a second if another process made the change. A voice request that the host already accepted can still finish.
+
+## In the code
+
+- `apps/server/src/host/connector/mac-link.ts`: the link and the id check
+- `apps/server/src/host/connector/link-admission.ts`: which ids are let in
+- `apps/server/src/host/connector/oauth.ts`: the code, the secret and the tokens
+- `apps/ios/Kit/Sources/MacLink/MacLinkURLProtocol.swift`: the iPhone's side
+- `apps/android/app/src/main/kotlin/com/ericedouard/life/maclink/MacLink.kt`: the Android side
+
+More detail: [Private connection, step by step](/docs-preview/reference/how-it-works/private-connection).
+
+---
+
+# Two Lives
+Source: https://hostedbyme.app/docs-preview/how-its-built/devices/two-lives
+
+Two people can connect their Lives. One Life can then send the other a question in words. The other Life looks up the answer on its own computer, and its owner's setting decides whether the answer needs approval.
+
+Leo’s Life asks Mia’s Life one question. Only the question and one approved answer cross between their two computers. The example is “Is Mia free for dinner on Friday?”.
+
+1. Leo asks if Mia is free on Friday. Mia has a separate Life.
+2. The question crosses an encrypted link. Leo cannot open Mia’s data.
+3. A read-only agent on Mia’s computer looks it up in Mia’s own data.
+4. It writes one answer. Leo gets no access to what it read.
+5. With “Ask me first”, the answer waits on a card until Mia taps Send answer.
+6. With “Answer directly”, the agent may send it without asking Mia.
+7. Only the text of the answer comes back, into Leo’s conversation.
+
+## What crosses
+
+| Message | Content | Largest, encoded |
+| --- | --- | --- |
+| Pairing | The invite's code and each side's display name | 4 KiB |
+| `ask` | An exchange id and the question | 64 KiB |
+| `reply` | The same exchange id and the answer | 64 KiB |
+
+Each message gets a receipt, or a short error. There is no message to search, list or open anything on the other computer. Both hosts use the iroh link, under `life/peer-pair/1` and `life/peer/1`.
+
+An answer is text written by an AI model. It can mention something it read, which is why **Ask me first** is the default. The owner's AI provider also receives what the model reads.
+
+## Who decides
+
+- **Ask me first:** the exact answer waits on a card until the owner answers. **Send answer** sends that text once. If a delivery fails, Life tells the owner and does not retry.
+- **Answer directly:** the agent sends the answer itself, within the owner's written instructions. It can still choose to ask first. The exchange appears in the owner's conversation.
+
+If the owner picks **Don't share**, nothing is sent. The asking Life is not told.
+
+## Limits
+
+- An invite lasts 5 minutes and allows 5 wrong tries.
+- One Life accepts 10 questions in 10 minutes from each connected Life. At most 50 messages can wait, for all connected Lives together.
+- The agent that answers can only read. It has no shell, files or web, and cannot question another Life.
+- A reply must match an open question sent to that same Life.
+- Life removes card numbers, IBANs, keys and passwords that it recognizes. It can miss some, and does not remove other private text.
+
+An unknown Life is closed with code 401 and a paused one with 403, before a message is read.
+
+## Where it is stored
+
+Each host keeps its own copy in a private `peers` folder, outside backups and exports: `state.json` for connections and settings, `exchanges.jsonl` for the history, `inbox.jsonl` for what is waiting.
+
+## In the code
+
+- `apps/server/src/host/connector/peer-link.ts`: the messages and checks
+- `apps/server/src/host/connector/peer-store.ts`: connections, limits and history
+- `apps/server/src/agent-service/peer-inbox.ts`: questions, replies and approved cards
+- `apps/server/src/agent-service/registered-agent-tools/peer-tools.ts`: asking and answering
+
+More detail: [Private connection](/docs-preview/reference/how-it-works/private-connection) and [Agent limits](/docs-preview/reference/how-it-works/agent-limits).
+
+---
+
 # A day becomes memory
 Source: https://hostedbyme.app/docs-preview/how-its-built/memory/a-day-becomes-memory
 
@@ -291,7 +476,7 @@ One day passes through five layers: sources, units, episodes, facts and pages. T
 1. A day arrives from every source: messages, recordings, mail, notes, code.
 2. Code cuts it into units: one chat, talk or email thread, on one day.
 3. Fixed rules drop promotions and login codes before any model runs.
-4. One model call reads the whole day and groups units into episodes.
+4. A model reads the whole day and groups units into episodes.
 5. A model proposes facts from each episode. Each one must quote its source.
 6. Code looks for that quote. If the words are not there, the fact is refused.
 7. At night, changed facts become lines on the pages for people and areas.
@@ -310,14 +495,14 @@ A unit points to the original words and does not copy them. A fact is called an 
 
 ## When it runs
 
-- **Every 30 minutes:** a day pass finds new facts and refreshes the short summaries of what is true now.
+- **Every 30 minutes:** Life checks whether a day pass can run. It needs a nightly run that succeeded and enough AI quota. It finds new facts and refreshes the short summaries of what is true now.
 - **From 05:00, once a day:** the nightly run does the same, then updates pages and writing styles, writes the report and commits the memory to its local Git repository.
 
-Both read the last 7 days, because a recording can arrive late. Units that have not changed are not sent again.
+Both read the last 7 days, because a recording can arrive late. The model that groups a day sees a unit that has not changed as one short line, not its full text.
 
 ## What code refuses
 
-- A quote it cannot find in the source. It ignores accents, capitals, spacing and quotation mark style, and nothing else.
+- A quote it cannot find in the source. It ignores accents, capitals, spacing and the style of quotation marks, dashes, ellipses and joined letters such as æ.
 - A page line that cites no known fact, repeats another line or has more than 45 words.
 - A commit when the memory's repository has a remote.
 
@@ -341,21 +526,21 @@ Life runs two searches over the same texts, one by words and one by meaning, and
 A search for “Friday dinner” over three made-up chat passages. Word search finds the dinner rolls, then the flight message. Meaning search finds the table booking, then the flight message. Merged by position, the flight message comes first.
 
 1. A chat is one long run of messages.
-2. Code cuts it into passages, here where nobody wrote for 30 minutes.
+2. Code cuts it into passages, here after more than 30 minutes of silence.
 3. A model on the computer turns each passage into 768 numbers: a direction.
 4. A question goes to two searches at once.
 5. Word search keeps the passages that hold every word.
 6. The question gets a direction too. The closest passages come first.
-7. Scores don’t compare, so positions are added. Place 2 counts 1/62.
+7. The two scores don’t compare, so positions count. Place 2 gives 1/62.
 8. The flight message was second in both lists. Together, that puts it first.
 
-The figure draws directions on a flat page. The real ones have 768 dimensions, and closeness is the cosine of the angle. Below 0.25, a text is not a result.
+The figure draws directions on a flat page. The real ones have 768 dimensions, and closeness is the cosine of the angle. Below 0.25, the search by meaning drops a text. It can still be found by its words.
 
 ## How text is cut
 
 | Text | A new passage starts |
 | --- | --- |
-| Chat | After 30 minutes of silence, 12 messages or 700 characters |
+| Chat | After more than 30 minutes of silence, after 12 messages, or before it would pass 700 characters |
 | Mail, note, photo | For each message, version or photo |
 | Recording | Once the open one spans 30 seconds or holds 1,500 characters. It never grows past 60 seconds, unless one turn is longer |
 
@@ -367,17 +552,19 @@ The model is EmbeddingGemma 300M. A llama.cpp server runs it as its own process 
 
 Each vector is stored under a hash of the model's name and the text. The same text is embedded once, and rebuilding the index embeds nothing again. After new units are written, and every 10 minutes, the watcher embeds up to 256 missing texts, newest first.
 
-Vectors are stored as 16-bit floats in partitions of 4,096 rows. A search compares the question with every candidate, without an approximate index, and keeps the best 200 for each section. Recordings have their own store and search in the voice server.
+Vectors are stored as 16-bit floats in partitions of 4,096 rows. A search compares the question with every candidate, without an approximate index, and keeps the best 200 for each section.
+
+Recordings have their own store and search in the voice server. With many passages, that search reads only the clusters nearest to the question.
 
 ## Merging
 
 A result at place `n` in a list scores `1 / (60 + n)`. Its scores from both lists are added. Each section of the answer, such as facts, chats or mail, is ranked on its own.
 
-Word search needs every word of the question. Chats and mail that match are ordered newest first, facts and units by SQLite's text rank.
+Word search needs every word of the question. For recordings, words under 3 letters do not count. Chats and mail that match are ordered newest first, facts and units by SQLite's text rank.
 
 ## Without the model
 
-If the embedder is off, down, or takes more than 5 seconds, search uses words only. The first line of the result says so.
+If the embedder is off, down, or takes more than 5 seconds, search uses words only. The first line of the result says so. The search in recordings stops waiting after 2.5 seconds, without saying so.
 
 ## In the code
 
@@ -425,14 +612,14 @@ A guess is used from confidence 0.5. From 0.85, Life no longer asks about it. A 
 
 - Phones join when the last 9 digits are equal.
 - Email addresses join when they are equal, ignoring capital letters.
-- Any other account id must be exactly equal. A Telegram id never matches a phone number.
+- Any other account id must be equal, ignoring capital letters. A Telegram id never matches a phone number.
 - A contact card also joins the directory by full name, or by first name and birthday together.
 
 If a card's name points to one person and its number to another, it joins neither, and Life asks. A name shared by two people in the directory decides nothing.
 
 ## Same name, nothing shared
 
-A guess below 0.85 can have the same full name as someone else. Life asks about the pair only if a fact or an open matter depends on it. A surer guess stays apart without a question. The answer is one added line:
+A guess below 0.85 can have the same full name as someone else. Life asks about the pair only if a fact or an open matter depends on it. A surer guess stays apart without a question. The answer only adds lines:
 
 | Answer | Line in `corrections.jsonl` |
 | --- | --- |
@@ -460,7 +647,7 @@ More detail: [Who is who](/docs-preview/reference/how-it-works/identity) and [Sp
 # A recording becomes a transcript
 Source: https://hostedbyme.app/docs-preview/how-its-built/voice/recording-to-transcript
 
-Silence is removed before any model listens, so a second in the sound is no longer a second on the clock. Life keeps a map between the two and uses it to put every word back.
+The phone removes long silences before the sound is transcribed, so a second in the sound is no longer a second on the clock. Life keeps a map between the two and uses it to put every word back.
 
 One minute of sound with a long silence is cut to 24 seconds, read by three models on the computer, and put back on the clock. The followed turn is Mia saying “I booked it for eight” in Japanese at 19:02:38. The owner’s setting here is “on this computer and cloud”.
 
@@ -469,9 +656,9 @@ One minute of sound with a long silence is cut to 24 seconds, read by three mode
 3. The phone finds the seconds with speech and leaves out the long silences.
 4. The computer joins what is left into one block. A map keeps the clock times.
 5. One model marks who speaks when.
-6. If the cloud is allowed, a second model names the language of each turn.
+6. If the cloud is allowed, a second model names the language of longer turns.
 7. A third writes the words. It has no Japanese, so one turn is wrong.
-8. Only that turn goes to the cloud. Its words replace the wrong ones.
+8. Only that turn goes to the cloud, with spelling hints. New words replace the wrong ones.
 9. The map turns block seconds back into clock time, and the transcript is stored.
 
 The figure shows the setting "on this computer and cloud", because all three models take part in it.
@@ -483,7 +670,7 @@ The figure shows the setting "on this computer and cloud", because all three mod
 | Pendant | Records Opus sound in numbered pages | Pages, until the phone confirms them |
 | iPhone app | Copies pages, selects speech, uploads pieces | Pages on disk, then speech pieces |
 | Voice server | Joins blocks, routes turns, saves the transcript | One SQLite file and an audio folder |
-| Speech service | Runs the local models | Nothing on disk |
+| Speech service | Runs the local models | No sound and no voice measurement |
 
 With an Android phone, the voice server selects the speech.
 
@@ -494,21 +681,21 @@ The phone confirms only an unbroken run of pages that are on disk, recorded as m
 | Setting | On the computer | In the cloud |
 | --- | --- | --- |
 | This computer (default) | Speakers and words | Nothing |
-| This computer and cloud | Speakers, languages and words | Turns of 1 second or more in another language |
-| Cloud | Nothing | The whole block |
+| This computer and cloud | Speakers, languages and words | Turns of 1 second or more in another language, with up to 100 spelling hints such as names |
+| Cloud | Nothing | The whole block, with the same hints |
 
 English, French, German, Spanish, Italian and Portuguese count as local. By default the language model does not run, and other languages keep Parakeet's words, which can be wrong. Both cloud settings also need the host's permission and an OpenRouter key.
 
 ## Exact limits
 
-- **Speech:** Silero or Apple's sound classifier must hear it. One second is kept on each side, and gaps under 3 seconds stay.
-- **Upload:** a piece ends at a pause, or at the end of a page once it holds 90 seconds of speech.
-- **Block:** it closes at 2 minutes of speech, at a 5-second pause once it holds 1 minute, or 30 seconds after the last speech. Separate pieces of sound are 0.4 seconds apart in it.
+- **Speech:** Silero or Apple's sound classifier must hear it. Sound that neither could check is kept too. One second is kept on each side, and gaps under 3 seconds stay.
+- **Upload:** a piece ends at a pause, at “Hey Life” or a button press, at a quiet second after 60 seconds, or at 90 seconds of speech.
+- **Block:** at 2 minutes of speech, it is split at the widest gap after 90 seconds. It also closes at a 5-second pause once it holds 1 minute, 30 seconds after the last speech, or when a request ends. Separate pieces of sound are 0.4 seconds apart in it.
 - **Conversation:** 5 minutes without speech ends it.
 
 ## When it fails
 
-- A failed block is tried three times, then marked failed. Its sound stays.
+- A failed block is tried three times, then marked failed. Sound that cannot be read fails at once, and a busy service is waited for. The sound stays.
 - A local failure never sends sound to the cloud.
 - A cloud request that may have been billed is never repeated. Its turns can stay without words.
 
@@ -535,11 +722,11 @@ A recording is split into turns, each clean turn becomes 192 numbers, and voices
 1. One model splits a recording into turns. “Speaker 1” is only a label.
 2. Turns where two people talk, or shorter than 1.5 seconds, are left out.
 3. Each clean turn becomes 192 numbers. Similar voices give similar numbers.
-4. Distance is likeness. Mia and Theo are known. Speaker 1 is near neither.
+4. Closer means more alike. Mia and Theo are known. Speaker 1 is near neither.
 5. Speaker 0 is 0.74 like Mia and far from Theo, so it is named Mia.
 6. Another voice is close to both. The lead is under 0.1, so no name.
 7. Each night, unnamed voices at least 0.68 alike on average join one group.
-8. The owner is asked once and answers: Noor. Only such answers teach a voice.
+8. The owner is asked and answers: Noor. Only the owner’s answers and corrections teach a voice.
 9. A minute later, every stored voice is compared again. Old ones become Noor.
 
 The figure is flat. The real comparison is the cosine between lists of 192 numbers, where 1 is the same direction.
@@ -551,15 +738,16 @@ The figure is flat. The real comparison is the cosine between lists of 192 numbe
 | 8 seconds of clean speech or more | 0.6 | 0.1 |
 | Less than 8 seconds | 0.5 | 0.2 |
 | Nearest person already named in the same conversation | 0.6 | 0.15 over others named there |
+| Very close to a voice already named nearby in the conversation | 0.7 | 0.1 |
 | Joining a group of unnamed voices | 0.68 on average | None |
 
 A person has one average voice per conversation, and a new voice is compared with the two nearest. Only confirmed clips of 3 seconds or more count. An automatic match never teaches a voice.
 
-A voice more like people the owner called strangers gets no name. The owner's own turns are also checked one by one.
+A voice gets no name if it is more than 0.05 closer to people the owner called strangers, and more than 0.6 like them. The owner's own turns are also checked one by one.
 
 ## Where and when it runs
 
-The speech service measures voices and writes nothing to disk. The voice server keeps the numbers and names in its SQLite file. No voice measurement goes to a cloud service.
+The speech service measures voices and saves neither the sound nor the numbers. The voice server keeps the numbers and names in its SQLite file. No voice measurement goes to a cloud service.
 
 - **After each transcript:** measure and compare.
 - **After 03:00, once a day:** compare every stored voice again, then rebuild the groups.
@@ -600,10 +788,10 @@ Two dictated messages on an iPhone set to English. The first, all English, stops
 5. The recording goes to the paired computer. Apple’s words wait up to 15 seconds.
 6. Parakeet writes the whole recording.
 7. VoxLingua107 checks each phrase. Japanese is not one of the six local languages.
-8. If the owner allows the cloud, only that turn goes there.
+8. If the owner allows the cloud, only that turn goes, with spelling hints.
 9. The complete text goes into the field.
 
-The figure uses an iPhone set to English and the setting "on this computer and cloud". By default nothing goes to the cloud: the local words are used, marked as possibly wrong.
+The figure uses an iPhone set to English and the setting "on this computer and cloud". By default nothing goes to the cloud. Speech in another language can then give words marked as possibly wrong, or no words.
 
 ## What counts as doubt
 
@@ -614,7 +802,7 @@ Apple's model reports no error for a language it was not asked to hear. It write
 | None | 0.75 or more | 2 seconds or less | Not asked |
 | Mild | Under 0.75 | Over 2 seconds | 4 seconds, or 15 if it has answered a preview |
 | Strong | Under 0.5 | Over 3 seconds | 15 seconds |
-| Apple gave nothing | | | 90 seconds |
+| Apple failed, or heard a voice for 1 second or more but wrote no words | | | 90 seconds |
 
 One of the two values is enough. A word is sure from 0.6. After the wait, Apple's words go into the field, marked as possibly wrong, and are never sent automatically.
 
@@ -622,17 +810,19 @@ One of the two values is enough. A word is sure from 0.6. After the wait, Apple'
 
 While the owner speaks, the iPhone checks the last 4 seconds every 4 seconds. From the first doubtful stretch, it sends the recording so far to `POST /dictation/composer`. These previews never use the cloud and are not shown.
 
-After the stop, the computer hears the whole recording. It keeps the sound in memory only, and a finished text for 10 minutes, so a retry is not paid for twice. If a cloud part returns no words, the whole answer counts as failed.
+After the stop, the computer hears the whole recording if there is still a doubt. It keeps the sound in memory only. It also keeps a finished text in memory for 10 minutes, so a retry is not paid for twice. If a cloud part returns no words, the whole answer counts as failed.
+
+A part sent to the cloud goes with up to 100 spelling hints, such as names of people the owner knows.
 
 ## On Android
 
 The order is the same, with different rules:
 
 - Android's on-device recognizer writes first. Its words are used if every segment has a confidence of 0.8 or more.
-- Otherwise the paired computer hears the recording. The 4 and 15 second limits do not exist: the phone waits up to 120 seconds.
+- Otherwise the paired computer hears the recording. The 4 and 15 second limits do not exist: Android allows 120 seconds for its own recognizer and the computer together.
 - While the owner speaks, a paired phone sends the recording to the computer every 4 seconds, whether or not there is doubt.
 
-On both phones a recording ends after 10 minutes, and unfinished sound stays on the phone for a retry.
+On both phones a recording ends after 10 minutes. Unfinished sound stays on the phone for a retry. On iPhone, this applies to message fields only.
 
 ## In the code
 
@@ -701,7 +891,7 @@ By default, only “Hey Life” must be in the owner's voice. Other people's wor
 
 ## What waits for Send
 
-A message to someone else can go at once when the owner asked for it. It waits for a tap on Send when:
+A message to someone else can go at once when the owner asked for it. The usual approval rules apply: for example, Life asks when it is not sure who the message is for. A spoken request also waits for a tap on Send when:
 
 - the request closed because the owner turned to someone else, so a “no, don't” said next was not heard
 - some words may be another person's
@@ -733,7 +923,7 @@ The model’s context at four moments: the first ask gets the whole picture, lat
 6. Asks, answers and tool results fill the context.
 7. The provider compacts it into a summary. Exact lines can be lost.
 8. Life hears of it and sends the whole picture again, as it is now.
-9. If the session is gone, a new one also gets the last 12 exchanges.
+9. If the session is gone, a new one also gets up to 12 recent exchanges.
 
 ## What one message holds
 
@@ -744,18 +934,18 @@ In this order. What Life read from chats and memory is marked as data.
 | Earlier conversation | Fresh session only | Not sent |
 | The owner's situation | The full page | Changed paragraphs, and ids for the rest |
 | Running matters | The 20 most pressing, one line each | Changed lines, and those no longer running |
-| Latest chats | Up to 10 chats, 3 messages each, 120 characters a message | Chats with a new message |
+| Latest chats | Up to 10 chats, 3 messages each, 120 characters a message | Chats whose latest message changed, was edited or was hidden |
 | Reminders, open questions, learned suggestions | All that apply | Changed or gone |
 | Since the last ask | Cards, replies, reactions and settings changed on the phone | The same, every time |
 | Files, screen, time, then the owner's words | Every time | Every time |
 
-Instructions are not in the message. Life sets the agent's rules and the owner's standing instructions on the thread before each turn. If that fails, no turn starts.
+Standing instructions are not in the message. Life sets the agent's rules and the owner's standing instructions on the thread before each turn. If that fails, no turn starts.
 
 ## How Life knows what was told
 
 Life keeps ids and fingerprints of what it sent in `main-told.json`, not the text. After a restart, the same session gets only changes.
 
-When the provider reports a compaction, Life deletes that file. The next ask then carries everything again. On Claude, compaction starts at 400,000 tokens. Life sets no other size or age limit.
+When the provider reports a compaction, Life deletes that file. The next ask then carries everything again. On Claude, Life asks for compaction at 400,000 tokens. Life sets no other size or age limit.
 
 ## Limits
 
@@ -767,7 +957,7 @@ When the provider reports a compaction, Life deletes that file. The next ask the
 
 A new session starts when there is none, the provider lost it, its context is full, or it may hold words the owner deleted.
 
-It gets the last 12 exchanges with answers cut at 3,000 characters, then up to 4,000 characters of older words from the owner. The total is at most 48,000 characters. It also gets the cards still waiting and the work still owed.
+It gets up to 12 recent exchanges, with answers cut at 3,000 characters, then up to 4,000 characters of older words from the owner. The total is at most 48,000 characters. It also gets the cards still waiting and the work still owed.
 
 ## In the code
 
@@ -784,12 +974,12 @@ More detail: [From a question to an answer](/docs-preview/reference/how-it-works
 # From a message to work
 Source: https://hostedbyme.app/docs-preview/how-its-built/agents/from-message-to-work
 
-A model judges what a message means. Code decides what may happen next. Most messages stop at the first step.
+A model judges what a message means. Code decides what may happen next. A message with nothing to follow stops at the first step.
 
 One new message goes back and forth between a model, which judges, and code, which decides. At each step it can stop. The example is Mia asking which flight the owner is on.
 
-1. A new message is read once its chat has been quiet for 2 minutes.
-2. A model without tools says what it means. Most messages stop here.
+1. Life reads a chat after 2 quiet minutes, or 10 at most.
+2. A model without tools says what it means. With nothing to follow, it stops here.
 3. Code looks for the quoted words in the message itself.
 4. Code opens a matter or updates one, under the project the model named.
 5. Three checks in code decide whether an agent may start.
@@ -806,7 +996,7 @@ One new message goes back and forth between a model, which judges, and code, whi
 | Agent's turn | An agent in the T3 server | Use its tools, with full or read-only access |
 | Wait | Code | Compare events with stored conditions |
 
-The proposal names the project or area. Code checks the sources: each must have been read in this run. A quoted message must contain the quote, and a number of 3 digits or more must be in a source or already in the matter. This shows that the words exist, not that the model understood them.
+The proposal can name projects and areas. Code checks the form of those names, not that they exist. It also checks the sources: each must have been read in this run. A quoted message must contain the quote, and a number of 3 digits or more must be in a source or already in the matter. This shows that the words exist, not that the model understood them.
 
 ## What stops the work
 
@@ -814,7 +1004,7 @@ The proposal names the project or area. Code checks the sources: each must have 
 - **Proof refused:** the model gets the refused parts back once.
 - **Automation level:** at “Only when asked”, news starts no agent, unless the owner gave a standing instruction for it.
 - **Unknown writer:** no agent starts. For a reply, an agent can start with read-only access.
-- **Spending:** the limit exists only with a monthly amount or a budget. At the limit, the next turn asks the owner whether to continue.
+- **Spending:** each piece of work has a limit only when the owner set a monthly amount or a budget. At that limit, Life asks whether to continue. When the month's amount is used up, automatic work is delayed.
 - **The owner has it:** when the owner handles the matter, news starts no turn.
 
 The agent is told who wrote, when and where. It opens the words itself, as data.
@@ -847,13 +1037,13 @@ One stored draft is shown on three screens. An approval names one version of it.
 
 1. An agent’s draft is stored once, for one chat.
 2. Every screen shows the stored draft and names its version.
-3. The owner changes 7 to 8. An open notification still shows 7.
-4. Send on the old notification names the old version. Life refuses it.
+3. The owner changes 7 to 8. Another phone can still show 7.
+4. Send on the other phone names the old version. Life refuses it.
 5. Send in the chat names the stored version. Life records the approval.
 6. Life records that the send has started, before it hands anything over.
 7. Then come the last checks. A failure here is certain: nothing has left.
 8. It is handed over once. Without confirmation, it may have gone.
-9. The network confirms it. Only a certain “not sent” can be sent again.
+9. The network or app confirms it. Only a certain “not sent” can be sent again.
 
 ## The record
 
@@ -879,7 +1069,7 @@ A failure here ends as “not sent”. Two sends to one chat never start togethe
 
 | Outcome | What is known | What the owner can do |
 | --- | --- | --- |
-| Sent | The network confirmed it | Undo, where the network allows it |
+| Sent | The network, or the Messages app for iMessage, confirmed it | Undo, where the network allows it |
 | Not sent | Nothing left the computer | Send again, with a new approval |
 | Uncertain | No confirmation, or Life stopped during the send | Check in the messaging app |
 
@@ -934,7 +1124,7 @@ Life calls every provider through one interface, `Runtime`. If the chosen accoun
 The owner's request becomes one row in the `move` table. It moves a whole agent to another provider, or one matter to another agent. The same two limits apply to both:
 
 - **10 minutes to finish**, counted from the request. A turn still running then is stopped.
-- **30 minutes to begin**, counted from the commit, or from the first assignment opened after it. If the first turn ends before it begins, or does not begin in time, one transaction restores the old provider, model and session.
+- **30 minutes to begin**, counted from the commit, or from the first assignment opened after it. If the first turn fails before it begins, or does not begin in time, one transaction restores the old provider and session, or the matter's old agent. A reopened session that fails is first replaced by a fresh one.
 
 For a whole agent, Life waits until T3 reports the old session as stopped. One agent never has two sessions using its tools.
 
@@ -942,7 +1132,7 @@ The new session receives the matter, the working notes, the current waits, unrea
 
 ## What does not move
 
-The old conversation is not copied. The new session gets a link to it and nothing more. A finding that the agent never saved in its notes, the matter or a file can be lost.
+The old conversation is not copied. The new session gets a link to it, when there is one. A finding that the agent never saved in its notes, the matter or a file can be lost.
 
 If the owner switches back within 24 hours, Life tries to reopen the old session. An agent with no work to run has no 30 minute limit until it has some.
 
@@ -985,7 +1175,7 @@ Each style is one JSON file in `memory/communication-styles/`. It describes how 
 
 ## What the model reads
 
-The sample is the newest 120 chat messages and 30 emails, from both sides, cut at 500 and 800 characters. Calls, reactions, newsletters and deleted messages are left out.
+The sample is the newest 120 chat messages and 30 emails, from both sides, cut at 500 and 800 characters. Calls, reactions, newsletters and messages deleted from Life are left out. A message that its sender deleted can still be in the sample.
 
 A chat message is removed when its text and chat match a draft that Life sent. Parts the owner rewrote by hand stay. Typed text counts too, unless it was translated before sending.
 
@@ -996,7 +1186,7 @@ A sent email draft has no chat to match, so Life does not remove it, and its wor
 - With fewer than 5 messages from the owner, no style is made and no model is called.
 - An example must have at least 8 characters and be found in a chat message by the same writer. Emails give no examples, because they can contain quoted older messages.
 - A description stays even when its examples are dropped.
-- Nothing checks that a draft follows the style. The owner reads it before it is sent.
+- Nothing checks that a draft follows the style. The owner can read a draft before it is sent.
 
 ## When it is made
 
@@ -1044,7 +1234,7 @@ Four parties in a row: the computer, the push relay, Apple or Google, and the ph
 | Apple | The same push, plus a fixed text for its type | The words too |
 | Google | Push token, type, loudness, number | Never sent |
 
-The number is 16 hexadecimal characters of an HMAC-SHA-256 of the request's id. Its key stays on the computer. The schema has no field for a name, title or text, and the relay refuses any other shape.
+The number is 16 hexadecimal characters of an HMAC-SHA-256 of the id of a request or an appointment. A push that removes notifications can carry up to 100 of them, and a fixed notice carries none. Its key stays on the computer. The schema has no field for a name, title or text, and the relay refuses any other shape.
 
 The relay exists because it holds the app's sending keys. It keeps no push. An installation with its own Apple key sends to Apple directly. Android pushes always use the relay.
 
@@ -1061,7 +1251,7 @@ Some types always keep a fixed text, such as an exact alert or an available upda
 
 ## The Live Activity exception
 
-iOS draws a Live Activity directly from the push, so its words must be inside. They pass through the relay and Apple as readable text: the question, Life's current step, the first line of the answer or why it ended, and up to three agents' task titles, steps and providers. Text fields are cut at 300 characters, or 80 for an agent's.
+iOS draws a Live Activity directly from the push, so its words must be inside. They pass through the relay and Apple as readable text: the question, Life's current step, the first line of the answer or why it ended, and up to three agents' task titles, steps and providers. Each text is cut at 300 characters. An agent's title and step are cut at 80, a provider's name at 40.
 
 This applies to questions asked with "Hey Life" or typed in the app. Turning off Live Activities for Life in iOS settings hides them. It is not tested whether Life then also stops sending their text. Android builds its live notification on the phone, so Google never receives those words.
 
@@ -1115,9 +1305,9 @@ This covers WhatsApp, LINE, Instagram, Messenger, Telegram and LinkedIn. Each ha
 | Edit | The new text, under the original message's id |
 | Deletion | An empty text, marked deleted |
 
-Readers take the last row that has text and add the deletion mark. The Messaging page can also list the texts of an edited message.
+Readers take the last version that is not a deletion, with or without text, and add the deletion mark. The Messaging page can also list the texts of an edited message.
 
-## Why nothing is skipped or repeated
+## How copying resumes after a stop
 
 For most networks, one database transaction saves the rows and the new position. After a crash, either both exist or neither does. One pass reads up to 5,000 events, and stops at the last position Synapse has published.
 
@@ -1186,7 +1376,7 @@ A cut applies only while the text at that position still matches its digest.
 ## What each read does
 
 - **Message:** left out, or its cut words blanked.
-- **Fact:** hidden when it cites a deleted line, or was read from a unit listed in `oldHashes`. Other facts from the same unit are hidden too, until a model reads it again.
+- **Fact:** hidden when it cites a deleted line, or was read from a unit listed in `oldHashes`. Other facts from the same unit are hidden too, until a model reads it again. Finished chapters of voice recordings are an exception: their other facts stay visible.
 - **Summary:** hidden until a version newer than the deletion exists.
 
 Life then reads the affected days again and updates the index. If another process holds the memory lock, that work waits for the nightly run. The deletion already applies.
@@ -1211,7 +1401,7 @@ More detail: [Deletion and correction](/docs-preview/reference/how-it-works/dele
 # Backup and move
 Source: https://hostedbyme.app/docs-preview/how-its-built/privacy/backup-and-move
 
-Life encrypts its backup on the computer and writes only encrypted parts to a cloud folder. The key takes another path, through the owner, and the two meet again on the computer that restores.
+Life encrypts its backup on the computer before it writes it to a cloud folder. A move also writes a small readable record of which computer is active, without names or secrets. The key takes another path, through the owner, and the two meet again on the computer that restores.
 
 Two paths from an old computer to a new one. The encrypted copy goes through the cloud folder. The backup key goes through the owner and never enters that folder. The example is one memory, “Dinner with Mia”.
 
@@ -1220,7 +1410,7 @@ Two paths from an old computer to a new one. The encrypted copy goes through the
 3. The key encrypts the copy on the computer, before anything reaches the folder.
 4. The cloud folder receives encrypted parts. The key goes to the owner instead.
 5. Life reads back 5% of the stored data to check it.
-6. For a move, the old computer makes a last backup, then stops.
+6. For a move, the old computer stops writing, then makes a last backup.
 7. On the new computer, the owner supplies the key.
 8. Life decrypts the copy and verifies every file before it moves them into place.
 9. Life rebuilds the indexes, the owner signs in again, and one computer is active.
@@ -1244,7 +1434,7 @@ The key is 32 random bytes in `backup.key`, readable only by the owner's compute
 ## Checks and limits
 
 - The backup runs after the nightly work, or from 09:00, with 3 tries a day.
-- If a file could not be read, the snapshot is not marked `complete`. A restore uses the newest complete snapshot.
+- A project file that cannot be read is skipped and listed. If the backup itself is partial, the snapshot is not marked `complete`. A restore uses the newest complete snapshot.
 - Each complete `life` snapshot is followed by a check of 5% of the repository. The `voice` run does this on Sundays. A failed check is recorded, but the snapshot stays `complete`.
 - Life keeps 14 daily, 8 weekly and 24 monthly `life` snapshots, and the same for `voice`.
 - A restore needs an empty installation, or one that was stopped for a move. One wrong digest or count stops it, and nothing is changed.
@@ -1317,7 +1507,7 @@ Your memory stays on your computer. On by default: GitHub, Hugging Face, PostHog
 | --- | --- | --- | --- |
 | Your AI provider: Claude, ChatGPT, OpenRouter or allmodels.io | Text from your sources, your questions, files, and what agents read | Off until you choose one | Choose another provider, or turn off the feature that uses it |
 | An assistant you connect, such as ChatGPT or Claude | The memory, chats, files and other results it asks for | Off until you connect one | **Revoke** it in **Settings**, **Security**, **Connected apps** |
-| Transcription by Microsoft, through OpenRouter | Recordings, and words that help spell names | Off | Set **Speech to text** to **On your computer**. On iPhone, also set **“Hey Life” questions** |
+| Transcription by Microsoft, through OpenRouter | Recordings, and up to 100 spelling hints: your **Custom words**, then names and nicknames of people Life knows | Off | Set **Speech to text** to **On your computer**. On iPhone, also set **“Hey Life” questions** |
 
 Life removes payment card numbers, IBANs and labelled secrets from the text it prepares for AI. The filter matches known patterns. It can miss a secret written another way. It does not check images, PDFs or files an agent opens.
 
@@ -1606,6 +1796,8 @@ Ask Life needs your computer awake and reachable.
 - Turn it off: Delete turns through Life, or remove a device in **Settings**, **Security**, **Connected apps**.
 - Limits: Life's secret filter does not check attached files. Agents started from Ask Life run programs as your computer user. See [Agent limits and approvals](/docs-preview/privacy-and-security/agent-limits-and-approvals).
 
+How it works: [Context on every turn](/docs-preview/how-its-built/agents/context-every-turn).
+
 Next: [Hey Life and dictation](/docs-preview/ask-life/hey-life-and-dictation).
 
 ---
@@ -1647,10 +1839,12 @@ On iPhone, **“Hey Life” questions** in **Settings**, **Pendant**, **Speech t
 
 - Reads: Microphone audio for dictation and pendant audio for Hey Life.
 - Stored: Unfinished dictation audio stays on your phone up to 7 days, excluded from cloud backup. Pendant recordings stay on your computer.
-- Leaves your computer: No audio leaves for transcription when both **Speech to text** and **“Hey Life” questions** are set to **On your computer**. Cloud transcription sends audio and custom words to Microsoft through OpenRouter. Your AI provider receives the question.
+- Leaves your computer: No audio leaves for transcription when both **Speech to text** and **“Hey Life” questions** are set to **On your computer**. Cloud transcription sends audio and up to 100 spelling hints, including names of people Life knows, to Microsoft through OpenRouter. Your AI provider receives the question.
 - Who approves: Code checks your voiceprint before acting on a question. Outgoing messages wait for **Send** if any word is unconfirmed.
 - Turn it off: Turn off **Hey Life** in **Settings**, **Pendant**, **Hey Life**.
 - Limits: Under **Me saying “Hey Life”**, a few words from someone next to you can become part of your question. They cannot send a message without your **Send**. Your dictation can end up in a pendant recording.
+
+How it works: [Hey Life](/docs-preview/how-its-built/voice/hey-life) and [Dictation asks for help when unsure](/docs-preview/how-its-built/voice/dictation).
 
 Next: [Siri, widgets and Live Activities](/docs-preview/ask-life/siri-widgets-and-live-activities).
 
@@ -1871,6 +2065,8 @@ To stop this, tell Life: "Always ask before sending." An assistant you connected
 - Turn it off: **Draft replies** in **Settings**, **Automation**, **Agents and apps** stops drafts you did not ask for.
 - Limits: An agent with full access runs programs as your computer user. Life does not give it a send tool, but cannot stop it from sending through another app. Life can also miss a message that arrived a few seconds before you tapped Send.
 
+How it works: [Approve and send](/docs-preview/how-its-built/agents/approve-and-send).
+
 Next: [Agent limits and approvals](/docs-preview/privacy-and-security/agent-limits-and-approvals), or [each step of a send](/docs-preview/reference/how-it-works-and-maps).
 
 ---
@@ -1901,6 +2097,8 @@ Turn on automatic reply drafts under **Draft replies** in **Settings**, **Automa
 - Who approves: You confirm outgoing translations on the review screen. Drafts wait for your approval unless you ask Ask Life to send directly.
 - Turn it off: Turn off **Draft replies** in **Settings**, **Automation**, **Agents and apps**, clear reading languages, or toggle translation off in the composer.
 - Limits: Sent email drafts are not excluded from email style samples yet. The AI decides how closely a draft follows your style.
+
+How it works: [Writing style](/docs-preview/how-its-built/agents/writing-style).
 
 Next: [Deleted and edited messages](/docs-preview/messaging/deleted-and-edited-messages).
 
@@ -1935,6 +2133,8 @@ Life keeps edited and deleted messages from linked messaging networks once it co
 - Who approves: You choose which networks and accounts to connect.
 - Turn it off: Turn off a source in **Settings**, **Privacy**, **Data sources**, or remove the network. Existing archive copies stay on your computer.
 - Limits: Deleting something from memory hides it in Life. It stays in the archive. See [Deletion and retention](/docs-preview/privacy-and-security/deletion-and-retention).
+
+How it works: [Every version of a message](/docs-preview/how-its-built/privacy/every-version-of-a-message).
 
 Next: [Set up a pendant](/docs-preview/voice-and-recordings/set-up-a-pendant).
 
@@ -2009,6 +2209,8 @@ While your phone plays a clip out loud, Life marks that time, so the pendant's c
 - Turn it off: Pause recording on the pendant or on its status screen in Life, or unpair the pendant.
 - Limits: Dictation, and some playback, can still end up in a transcript. Deleting a recording from memory hides it; the audio stays on your computer.
 
+How it works: [A day becomes memory](/docs-preview/how-its-built/memory/a-day-becomes-memory).
+
 Next: [Transcription and speakers](/docs-preview/voice-and-recordings/transcription-and-speakers).
 
 ---
@@ -2044,10 +2246,12 @@ Your computer builds local voiceprints to match speakers across recordings. It a
 
 - Reads: Recorded audio from your pendant and voice notes from chats.
 - Stored: Recordings, transcripts and voiceprints stay on your computer, not encrypted by Life. **Practice “Hey Life”** clips save only when you record them.
-- Leaves your computer: No audio leaves for transcription when both **Speech to text** and **“Hey Life” questions** are set to **On your computer**. They are separate settings. Cloud modes send audio and **Custom words** (which may name people) to Microsoft on Azure through OpenRouter with a no-retention request. Voiceprints stay on your computer.
+- Leaves your computer: No audio leaves for transcription when both **Speech to text** and **“Hey Life” questions** are set to **On your computer**. They are separate settings. Cloud modes send audio and up to 100 spelling hints (your **Custom words**, then names and nicknames of people Life knows) to Microsoft on Azure through OpenRouter with a no-retention request. Voiceprints stay on your computer.
 - Who approves: You choose the transcription mode, enroll your voice and confirm suggested speaker names.
 - Turn it off: Set **Speech to text** and **“Hey Life” questions** to **On your computer**.
 - Limits: Speaker recognition can misattribute a turn in noisy rooms or short clips. Voiceprints rely on disk encryption (FileVault or BitLocker).
+
+How it works: [A recording becomes a transcript](/docs-preview/how-its-built/voice/recording-to-transcript) and [Voices get names](/docs-preview/how-its-built/voice/voices-and-names).
 
 Next: [Choose sources](/docs-preview/sources/choose-sources).
 
@@ -2281,6 +2485,8 @@ Turn it on or off in **Settings**, **AI usage**, **Accounts and models**, **Sear
 - Turn it off: **Search by meaning** in **Settings**, **AI usage**, **Accounts and models** turns off meaning search. Hide a source in **Settings**, **Privacy**, **Data sources** to keep it out of search.
 - Limits: Very long texts are cut before indexing for meaning search. Deleted items and hidden sources stay in Life's archive and original apps.
 
+How it works: [Search by words and by meaning](/docs-preview/how-its-built/memory/search).
+
 Next: [People and organizations](/docs-preview/memory/people-and-organizations).
 
 ---
@@ -2321,6 +2527,8 @@ Tell Ask Life to merge duplicates, reassign a handle or dismiss a question about
 - Who approves: You, in Life or through a connected assistant, when editing your directory or correcting matches.
 - Turn it off: Remove Contacts permission on Mac, or turn off Gmail to stop reading Google Contacts.
 - Limits: Life's guesses can split or merge people wrongly until corrected. Third-party spoken claims carry lower confidence.
+
+How it works: [Who is who](/docs-preview/how-its-built/memory/who-is-who).
 
 Next: [Areas, projects and add-ons](/docs-preview/memory/areas-projects-and-add-ons).
 
@@ -2402,6 +2610,8 @@ Deleting from memory does not erase original messages, emails, notes or photos i
 - Turn it off: Unhide sources in **Settings**, **Privacy**, **Data sources**, or unhide items in **Settings**, **Privacy**, **Hidden**.
 - Limits: Deletion hides items rather than erasing them, and search can miss copies worded differently. Hiding a source does not stop capture or archiving.
 
+How it works: [Deleting a memory](/docs-preview/how-its-built/privacy/deleting-a-memory).
+
 Next: [Matters](/docs-preview/matters-and-plans/matters).
 
 ---
@@ -2440,6 +2650,8 @@ You can change a matter in Life, through Ask Life or through an assistant you co
 - Who approves: Life opens and updates matters automatically. You control closing, dropping, reopening and putting a matter on hold.
 - Turn it off: Turn off sources in **Settings**, **Privacy**, **Data sources**, or hide a matter in **Settings**, **Privacy**, **Hidden**.
 - Limits: A stranger's message can open a matter, though unattended agent turns on it stay read-only. Life can still open matters from a source you only hid.
+
+How it works: [From a message to work](/docs-preview/how-its-built/agents/from-message-to-work).
 
 Next: [Requests and undo](/docs-preview/matters-and-plans/requests-and-undo).
 
@@ -2567,6 +2779,8 @@ Choose a level in **Settings**, **Interruptions**:
 - Turn it off: Pick **Only what I ask** in **Settings**, **Interruptions**, disable notifications in OS Settings, or turn off Live Activities for Life in iPhone Settings.
 - Limits: Anyone with your unlocked phone can read shown notifications. On Android, notification-listener apps can read text and tap actions.
 
+How it works: [Private notifications](/docs-preview/how-its-built/privacy/private-notifications).
+
 Next: [Agents](/docs-preview/agents-and-ai/agents).
 
 ---
@@ -2687,6 +2901,8 @@ This check is not a sandbox. An agent with full access runs programs as your com
 - Turn it off: Switch off **Automatic work** in **Settings**, **Automation**, **Agents and apps**, or stop an agent from its page.
 - Limits: Tool checks block Life's built-in actions, not arbitrary programs or scripts run on a full-access turn.
 
+How it works: [From a message to work](/docs-preview/how-its-built/agents/from-message-to-work).
+
 Next: [Automation level](/docs-preview/agents-and-ai/automation-level).
 
 ---
@@ -2729,6 +2945,8 @@ Spending limits apply to pay-per-use accounts such as OpenRouter. Claude and Cha
 - Who approves: You choose providers, set limits and approve continuing past a task stop on a card.
 - Turn it off: Switch providers, lower **Spending limit**, or switch off **Automatic work** in **Settings**, **Automation**, **Agents and apps**.
 - Limits: Redaction strips payment card numbers, IBANs and labelled secrets, not general private text, images, PDFs or files an agent opens. Subscriptions do not count toward **Spending limit**.
+
+How it works: [One layer, any provider](/docs-preview/how-its-built/agents/one-layer-any-provider).
 
 Next: [Website sign-in](/docs-preview/agents-and-ai/website-sign-in).
 
@@ -2967,6 +3185,8 @@ Removing a phone ends its access to Life, including screen control and recording
 - Turn it off: Tap **Revoke** in **Settings**, **Security**, **Connected apps**, or turn off **Other apps can connect** (**App connections** on Android) in **Settings**, **Computer**, **Connection and setup**, **Connection**.
 - Limits: Anyone holding your unlocked paired phone can read chats, approve drafts and control your screen until you revoke it.
 
+How it works: [Private connection](/docs-preview/how-its-built/devices/private-connection).
+
 Next: [Add a second Mac](/docs-preview/devices-and-connections/add-a-second-mac).
 
 ---
@@ -3052,6 +3272,8 @@ Tap **Pause** to stop answering until you tap **Resume**. Tap **Disconnect** and
 - Turn it off: Tap **Pause** or **Disconnect** in **Settings**, **Privacy**, **Connected Lives**.
 - Limits: With **Answer directly**, the AI can share details you did not expect, and filtering can miss secrets written in an unusual way.
 
+How it works: [Two Lives](/docs-preview/how-its-built/devices/two-lives).
+
 Next: [Install a plugin](/docs-preview/devices-and-connections/install-a-plugin).
 
 ---
@@ -3059,7 +3281,7 @@ Next: [Install a plugin](/docs-preview/devices-and-connections/install-a-plugin)
 # Add a second Mac
 Source: https://hostedbyme.app/docs-preview/devices-and-connections/add-a-second-mac
 
-A second Mac runs Life as a helper that sends photo descriptions and on-screen words to your main computer without keeping a second copy of your memory. Your main computer can be Mac or Windows; the second computer must be a Mac.
+A second Mac runs Life as a helper that sends photo details, photo descriptions and on-screen words to your main computer without keeping a second copy of your memory. Your main computer can be Mac or Windows; the second computer must be a Mac.
 
 ## Connect a second Mac
 
@@ -3090,7 +3312,9 @@ Open Life on the second Mac to pause sending, toggle **Photos** or **Remember th
 - Leaves your computer: Sent over an encrypted connection to your main computer's web address. Raw photos and screenshots do not leave the second Mac.
 - Who approves: You, by copying the single-use key on your main computer and pasting it on the second Mac.
 - Turn it off: Toggle the switches off, pause the helper or click **Disconnect** on the second Mac.
-- Limits: The helper can upload screen words, photo descriptions and status, and cannot read your memory or control your main computer.
+- Limits: The helper can upload screen words, photo descriptions, photo details such as date, place and people's names, and status, and cannot read your memory or control your main computer.
+
+How it works: [One Life, many devices](/docs-preview/how-its-built/devices/one-life-many-devices).
 
 Next: [Connect ChatGPT or Claude](/docs-preview/devices-and-connections/connect-chatgpt-or-claude).
 
@@ -3375,6 +3599,8 @@ Install Life, choose your backup folder and enter your recovery key. After resto
 - Turn it off: Turn off backup or delete the backup folder in your cloud storage.
 - Limits: Deleted memory items stay in older backups until those snapshots expire or you delete the folder. Non-`.env` secrets in project work folders are backed up.
 
+How it works: [Backup and move](/docs-preview/how-its-built/privacy/backup-and-move).
+
 Next: [Move to a new computer](/docs-preview/maintenance/move-to-a-new-computer).
 
 ---
@@ -3410,6 +3636,8 @@ The handoff snapshot lets the new computer reclaim your web address, non-phone c
 - Who approves: You start the move on the old computer and enter your recovery key on the new one.
 - Turn it off: Resume the old computer to cancel a planned move, or delete the backup folder after moving.
 - Limits: The encrypted handoff snapshot holds your web address voucher, non-phone assistant tokens and OpenRouter key, and can stay in your backup folder after the move.
+
+How it works: [Backup and move](/docs-preview/how-its-built/privacy/backup-and-move).
 
 Next: [Updates](/docs-preview/maintenance/updates).
 
@@ -5208,7 +5436,7 @@ The work is done every half hour during the day, and in a longer run once a day 
 
 6. **Quote check** (Computer): Code searches for the quote in the source. A fact whose words cannot be found is refused.
 
-   The comparison ignores accents, capital letters, spacing and the style of quotation marks. Nothing else may differ. What Life stores is the source's own text, not the model's copy of it. A quote has at least 8 characters.
+   The comparison ignores accents, capital letters, spacing and the style of quotation marks, dashes, ellipses and joined letters such as æ. Nothing else may differ. What Life stores is the source's own text, not the model's copy of it. A quote has at least 8 characters.
 
    If the model named the wrong conversation, code accepts the quote only when exactly one other conversation in the same call contains it. The speaker, the time and the message are then taken from the line that was found.
 
@@ -6001,7 +6229,7 @@ There is one exception on iPhone: the Live Activity. For a question the owner as
 
    iOS updates a Live Activity directly from the push. No part of the app runs in between that could fetch the words, so they have to be in the push. The owner of Life accepted this for their own questions.
 
-   It contains the question, the latest step, the first line of the answer or the reason it ended, and up to three working agents with task title, step and provider. Each text is cut at 300 characters, or 80 for an agent. Questions from Siri or from other apps are not included.
+   It contains the question, the latest step, the first line of the answer or the reason it ended, and up to three working agents with task title, step and provider. Each text is cut at 300 characters, an agent's title and step at 80, a provider's name at 40. Questions from Siri or from other apps are not included.
 
    Updates are sent on changes and every 5 minutes as a sign of life. After about 11 minutes without news, the phone says “No news from your computer”. Before each push, the voice server checks that the phone is still paired; if it cannot check, it sends nothing. Turning off Live Activities in iOS hides them on the iPhone, though updates may still leave the computer for a while.
 
@@ -6425,7 +6653,7 @@ The link is on by default and starts at the first pairing. It depends on a publi
 
 - **Revocation and off switch** (You): The owner can revoke one phone, or turn off the connector, which cuts off every phone and assistant.
 
-   Revoking a phone removes its sign-in and its ids from the host. Its access tokens are refused from the next call, and its id from the next connection. An open view of the computer’s screen ends within about a second.
+   Revoking a phone removes its sign-in and its ids from the host. Its access tokens are refused from the next call, and an open link closes within about a second. An open view of the computer’s screen ends within about a second.
 
    The Connector switch stops the link, the relay traffic and the web address together. It is on by default. Turning it off from the phone disconnects that phone too, so it can only be turned on again at the computer.
 
@@ -7095,7 +7323,7 @@ Recognition is on by default and runs on the computer. Voice measurements are ne
 
    When the owner turns on voice naming, the model reads the conversation and what surrounds it, and says how sure it is. It runs at night, and by day once an unnamed voice has said 150 words or the conversation has closed. There are at most 40 calls a night and 50 a day.
 
-   A guess stays a guess. It creates no person, changes no transcript and teaches no voice. It can only appear as the first suggestion in the question.
+   A guess stays a guess. It creates no person, changes no transcript and teaches no voice. It can appear as the first suggestion in the question. A sure guess also appears in search and reading as “named by Life”.
 
 Next: [How it works and maps](/docs-preview/reference/how-it-works-and-maps).
 

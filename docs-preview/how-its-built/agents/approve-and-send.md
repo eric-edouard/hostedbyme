@@ -9,13 +9,13 @@ One stored draft is shown on three screens. An approval names one version of it.
 
 1. An agent’s draft is stored once, for one chat.
 2. Every screen shows the stored draft and names its version.
-3. The owner changes 7 to 8. An open notification still shows 7.
-4. Send on the old notification names the old version. Life refuses it.
+3. The owner changes 7 to 8. Another phone can still show 7.
+4. Send on the other phone names the old version. Life refuses it.
 5. Send in the chat names the stored version. Life records the approval.
 6. Life records that the send has started, before it hands anything over.
 7. Then come the last checks. A failure here is certain: nothing has left.
 8. It is handed over once. Without confirmation, it may have gone.
-9. The network confirms it. Only a certain “not sent” can be sent again.
+9. The network or app confirms it. Only a certain “not sent” can be sent again.
 
 ## The record
 
@@ -41,7 +41,7 @@ A failure here ends as “not sent”. Two sends to one chat never start togethe
 
 | Outcome | What is known | What the owner can do |
 | --- | --- | --- |
-| Sent | The network confirmed it | Undo, where the network allows it |
+| Sent | The network, or the Messages app for iMessage, confirmed it | Undo, where the network allows it |
 | Not sent | Nothing left the computer | Send again, with a new approval |
 | Uncertain | No confirmation, or Life stopped during the send | Check in the messaging app |
 

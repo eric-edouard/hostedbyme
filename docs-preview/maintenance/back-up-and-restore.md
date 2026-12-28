@@ -41,4 +41,6 @@ Install Life, choose your backup folder and enter your recovery key. After resto
 - Turn it off: Turn off backup or delete the backup folder in your cloud storage.
 - Limits: Deleted memory items stay in older backups until those snapshots expire or you delete the folder. Non-`.env` secrets in project work folders are backed up.
 
+How it works: [Backup and move](/docs-preview/how-its-built/privacy/backup-and-move).
+
 Next: [Move to a new computer](/docs-preview/maintenance/move-to-a-new-computer).
