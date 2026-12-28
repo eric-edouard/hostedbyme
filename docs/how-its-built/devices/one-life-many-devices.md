@@ -5,15 +5,15 @@ description: What does each device store, and what may it do?
 
 One computer, the host, holds the memory and does the work. Every other device connects with a token that decides what the host accepts.
 
-One host holds the memory. A second Mac, ChatGPT or Claude, the Mac app and a phone each connect to it, and each opens different doors. The example is one photo of Mia at dinner.
+A second Mac sends text about a photo into the host’s memory and cannot read it. Below, each device’s rights as a bar that gets longer: an app paired as an agent reads within a limit, ChatGPT or Claude uses the memory, the Mac app also confirms by tap, and the phone also unlocks a Mac, controls the screen and approves admin commands. The example is one photo of Mia at dinner.
 
-1. One Mac or Windows PC holds the memory and does the work.
-2. A second Mac finds a photo of Mia at dinner and describes it locally.
-3. The host gets text about the photo. The second Mac cannot read the memory.
-4. ChatGPT or Claude can now find that dinner, through the host’s web address.
+1. One Mac or Windows PC, the host, holds the memory and does the work.
+2. A second Mac describes a photo and sends the text. It cannot read the memory.
+3. An app paired under an agent’s name can only read, within a size limit.
+4. ChatGPT or Claude can use the memory tools, on the owner’s words.
 5. The Mac app can too. A tap there counts as the owner’s yes.
-6. Only the phone can also unlock the Mac or control the computer.
-7. A token names one kind of device at most. The host refuses two.
+6. Only the phone can also unlock a Mac, control the screen or approve an admin command.
+7. The claim in the token sets the rights. The host refuses a token that carries two.
 
 ## What each device may do
 

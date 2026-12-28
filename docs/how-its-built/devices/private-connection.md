@@ -7,15 +7,15 @@ The phone calls the host by its public key, not by an address. The host checks t
 
 A phone pairs once with the host by QR code, then sends every request over an encrypted link, first through a relay, then directly. The example is the question “When is dinner with Mia?”.
 
-1. The QR code holds the host’s key, a relay, a code and a secret.
+1. The QR code holds the host’s public key, a relay, a code and a secret.
 2. The phone scans it. It now knows the host’s key and the relay.
-3. The phone sends the code, the secret and its id. It gets tokens.
+3. The phone sends the code, the secret and its id. Then it signs in with them and gets tokens.
 4. Later, a request goes to the host’s key, through the relay.
 5. The relay sees who, when and how much. The request itself is encrypted.
 6. When the two devices can reach each other, traffic moves to a direct path.
 7. The host compares the caller’s id with its list. An unknown id is closed unread.
 8. A known id is not enough. It also needs a valid token to read or change anything.
-9. Revoking the phone blocks new requests and closes an open link.
+9. A revoked phone becomes an unknown caller. Its open link closes too.
 
 ## Pairing
 

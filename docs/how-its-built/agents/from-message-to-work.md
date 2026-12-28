@@ -11,10 +11,10 @@ One new message goes back and forth between a model, which judges, and code, whi
 2. A model without tools says what it means. With nothing to follow, it stops here.
 3. Code looks for the quoted words in the message itself.
 4. Code opens a matter or updates one, under the project the model named.
-5. Three checks in code decide whether an agent may start.
+5. Four checks in code decide whether an agent may start.
 6. An agent takes a turn. It opens the messages and looks for the answer.
 7. It prepares one draft, or asks one question. It sends nothing.
-8. Code waits for the next event. When Mia writes, the agent gets another turn.
+8. Code waits for the next event, without a model. Only a wait written as a meaning uses one.
 
 ## Where a model runs
 

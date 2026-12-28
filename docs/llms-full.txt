@@ -5,7 +5,7 @@ Source: https://hostedbyme.app/docs
 
 Life runs on your Mac or Windows PC. It builds a searchable memory from the messages, mail, notes and recordings you choose, drafts replies, and runs AI agents that work on your tasks. You use it from your computer, iPhone or Android phone.
 
-Messages, mail, notes and recordings go into a searchable memory on your computer. From it, Life drafts replies and runs agents that can work without asking you first. Outside your computer: your phone, and the AI provider you choose, which receives the text it needs.
+Messages, mail, notes and recordings go into a searchable memory on your computer. From it, Life drafts replies and runs agents that can work without asking you first. Outside your computer: your phone, over an encrypted link, and the AI provider you choose, another company that can read the text it needs.
 
 ## Find your page
 
@@ -286,15 +286,15 @@ Source: https://hostedbyme.app/docs/how-its-built/devices/one-life-many-devices
 
 One computer, the host, holds the memory and does the work. Every other device connects with a token that decides what the host accepts.
 
-One host holds the memory. A second Mac, ChatGPT or Claude, the Mac app and a phone each connect to it, and each opens different doors. The example is one photo of Mia at dinner.
+A second Mac sends text about a photo into the host’s memory and cannot read it. Below, each device’s rights as a bar that gets longer: an app paired as an agent reads within a limit, ChatGPT or Claude uses the memory, the Mac app also confirms by tap, and the phone also unlocks a Mac, controls the screen and approves admin commands. The example is one photo of Mia at dinner.
 
-1. One Mac or Windows PC holds the memory and does the work.
-2. A second Mac finds a photo of Mia at dinner and describes it locally.
-3. The host gets text about the photo. The second Mac cannot read the memory.
-4. ChatGPT or Claude can now find that dinner, through the host’s web address.
+1. One Mac or Windows PC, the host, holds the memory and does the work.
+2. A second Mac describes a photo and sends the text. It cannot read the memory.
+3. An app paired under an agent’s name can only read, within a size limit.
+4. ChatGPT or Claude can use the memory tools, on the owner’s words.
 5. The Mac app can too. A tap there counts as the owner’s yes.
-6. Only the phone can also unlock the Mac or control the computer.
-7. A token names one kind of device at most. The host refuses two.
+6. Only the phone can also unlock a Mac, control the screen or approve an admin command.
+7. The claim in the token sets the rights. The host refuses a token that carries two.
 
 ## What each device may do
 
@@ -360,15 +360,15 @@ The phone calls the host by its public key, not by an address. The host checks t
 
 A phone pairs once with the host by QR code, then sends every request over an encrypted link, first through a relay, then directly. The example is the question “When is dinner with Mia?”.
 
-1. The QR code holds the host’s key, a relay, a code and a secret.
+1. The QR code holds the host’s public key, a relay, a code and a secret.
 2. The phone scans it. It now knows the host’s key and the relay.
-3. The phone sends the code, the secret and its id. It gets tokens.
+3. The phone sends the code, the secret and its id. Then it signs in with them and gets tokens.
 4. Later, a request goes to the host’s key, through the relay.
 5. The relay sees who, when and how much. The request itself is encrypted.
 6. When the two devices can reach each other, traffic moves to a direct path.
 7. The host compares the caller’s id with its list. An unknown id is closed unread.
 8. A known id is not enough. It also needs a valid token to read or change anything.
-9. Revoking the phone blocks new requests and closes an open link.
+9. A revoked phone becomes an unknown caller. Its open link closes too.
 
 ## Pairing
 
@@ -611,12 +611,12 @@ Life checks four sources in a fixed order, and the first one that knows a name d
 A chat name, a voice, a phone number and an email address each go down the same four sources until one knows them: the owner’s word, the directory, contact cards, a model’s guess. All four read as Mia Moreau. A second account with the same name stays apart until the owner answers.
 
 1. One person reaches Life under four different names.
-2. The owner’s word is checked first. It already says who Mimi is.
+2. The owner’s word is checked first. It knows Mimi, so nothing else is asked about that name.
 3. Next, the directory, the owner’s list of people. It knows the voice.
 4. Next, contact cards. One holds this number, written another way.
 5. Last, a model’s guess. It counts only with a quote found in the messages.
-6. The card and the directory share an address, so all four are one Mia.
-7. Another account shares only the name. Life keeps it apart and asks.
+6. The card and the directory share an address, so they are one Mia. The other names lead to her too.
+7. Another account shares only the name, and its guess is weak. A fact depends on it, so Life asks.
 8. The owner answers. One added line joins the two.
 9. No old fact is rewritten. Each is matched to its person when it is read.
 
@@ -810,7 +810,7 @@ Source: https://hostedbyme.app/docs/how-its-built/voice/dictation
 
 The iPhone writes every dictation itself first. The sound goes further only when Apple's result is doubtful, and each step has a time limit.
 
-Two dictated messages on an iPhone set to English. The first, all English, stops on the iPhone. The second ends with “I’ll wait in front of the station” in Japanese and climbs to the paired computer, then to the cloud, because the owner’s setting is “on this computer and cloud”.
+Two dictated messages on an iPhone set to English, read from top to bottom. The first, all English, goes straight from the iPhone into the field. The second ends with “I’ll wait in front of the station” in Japanese. It goes to the paired computer, then its Japanese part to the cloud, because the owner’s setting is “on this computer and cloud”.
 
 1. The owner dictates two messages. The second one ends in Japanese.
 2. Apple’s model hears both on the iPhone, and leaves the Japanese out.
@@ -819,7 +819,7 @@ Two dictated messages on an iPhone set to English. The first, all English, stops
 5. The recording goes to the paired computer. Apple’s words wait up to 15 seconds.
 6. Parakeet writes the whole recording.
 7. VoxLingua107 checks each phrase. Japanese is not one of the six local languages.
-8. If the owner allows the cloud, only that turn goes, with spelling hints.
+8. This owner allows the cloud, so only that part goes there, with spelling hints.
 9. The complete text goes into the field.
 
 The figure uses an iPhone set to English and the setting "on this computer and cloud". By default nothing goes to the cloud. Speech in another language can then give words marked as possibly wrong, or no words.
@@ -874,17 +874,14 @@ Source: https://hostedbyme.app/docs/how-its-built/voice/hey-life
 
 Two paths carry the same words. The live path sends them seconds after the owner stops. The recording path is slower and covers what the live path missed. Life matches them by time, never by text.
 
-One spoken request on a clock that runs down, in seconds. The live path sends it at 4.8 seconds. The recording brings the same words at about 13 seconds and opens nothing new. The example is “Hey Life, when is dinner with Mia?”.
+One spoken request and its two paths, with time running down. The live path sends it at 4.8 seconds and adds a follow-up. The recording brings the same words at about 13 seconds. Both start at second 0, so there is one request. The example is “Hey Life, when is dinner with Mia?”.
 
 1. The phone stores the pendant’s sound and listens to a copy.
-2. A small model on the phone scores each piece. 0.94 opens a request.
-3. The computer writes live words, again each time new sound arrives.
-4. A fast model names the last line still meant for Life.
-5. After 1.2 seconds without a voice, the request ends.
-6. The computer checks whose voice it was. The phone sends without a tap.
-7. For 15 seconds the owner can go on. The new words join the work.
-8. The recording’s words come later. Their start matches, so nothing opens twice.
-9. When two answers in a row name line 1, the request closes there.
+2. A small model on the phone scores “Hey Life”. By default, 0.94 opens a request.
+3. The computer writes the words live. 1.2 seconds without a voice end the request.
+4. The computer checks whose voice it was. The phone sends without a tap.
+5. For 15 seconds the owner can go on. The new words join the same request.
+6. The recording’s words arrive later. They start at the same second, so nothing opens twice.
 
 The times after the request ends are an example. They depend on the network and the computer.
 
@@ -907,6 +904,10 @@ The times after the request ends are an example. They depend on the network and 
 | Follow-up | 15 s after the last voice, and 120 s after the first wake at most |
 
 The fast model reads only the first request, never a follow-up. After a close, nothing joins without a new “Hey Life”.
+
+## When the owner turns to someone else
+
+The owner can start talking to another person without a pause. The fast model therefore names the last line that is still meant for Life. When two answers in a row name the same line, with speech after it, the request closes there and the later lines are left out. For example, “when is dinner with Mia” is sent, and “Sam, did you feed the cat” is not.
 
 ## When the voice is not confirmed
 
@@ -946,17 +947,16 @@ Source: https://hostedbyme.app/docs/how-its-built/agents/context-every-turn
 
 Ask Life is one long session with an AI provider. Life adds the current picture to each message, so the model does not have to look it up or remember it.
 
-The model’s context at four moments: the first ask gets the whole picture, later asks only what changed, compaction leaves a summary, and the next ask gets the whole picture again. The example is dinner with Mia, which moves from 7 to 8.
+What the model has at four moments, with what the session already holds apart from what Life sends now. The first ask gets the whole picture, later asks only what changed. After a compaction, or in a new session, Life sends the whole picture again. The example is dinner with Mia, which moves from 7 to 8.
 
 1. The first ask of a session carries the whole picture, as data.
 2. Instructions take another way: Life sets them on the thread before every turn.
 3. The owner’s words always come last in the message.
 4. The session still holds that picture, so the next ask carries only changes.
 5. Each ask also says what happened since the last one.
-6. Asks, answers and tool results fill the context.
-7. The provider compacts it into a summary. Exact lines can be lost.
-8. Life hears of it and sends the whole picture again, as it is now.
-9. If the session is gone, a new one also gets up to 12 recent exchanges.
+6. When the context is long, the provider compacts it into a summary. Exact lines can be lost.
+7. With the next ask, Life sends the whole picture again, as it is now.
+8. If the session is replaced, the new one also gets up to 12 recent exchanges.
 
 ## What one message holds
 
@@ -1017,10 +1017,10 @@ One new message goes back and forth between a model, which judges, and code, whi
 2. A model without tools says what it means. With nothing to follow, it stops here.
 3. Code looks for the quoted words in the message itself.
 4. Code opens a matter or updates one, under the project the model named.
-5. Three checks in code decide whether an agent may start.
+5. Four checks in code decide whether an agent may start.
 6. An agent takes a turn. It opens the messages and looks for the answer.
 7. It prepares one draft, or asks one question. It sends nothing.
-8. Code waits for the next event. When Mia writes, the agent gets another turn.
+8. Code waits for the next event, without a model. Only a wait written as a meaning uses one.
 
 ## Where a model runs
 
@@ -1144,8 +1144,8 @@ Life stores the work. The embedded T3 server runs one session for it, and a swit
 3. The owner asks for Codex. A running turn has 10 minutes to finish.
 4. One transaction changes the provider. No session runs at that moment.
 5. Codex starts from the matter, the notes and the files.
-6. Claude’s conversation is not copied. What was only said there stays behind.
-7. If Codex has not begun after 30 minutes, the change is undone.
+6. Claude’s conversation is not copied. What was only said there can be lost.
+7. If there is work and Codex has not begun it after 30 minutes, the change is undone.
 
 ## Who holds what
 
@@ -1393,9 +1393,9 @@ Three columns: lines stored on the computer, the corrections log, and what a rea
 1. Life stores Mia’s message, then a fact and a summary made from it.
 2. The owner asks to delete the message. Life first lists what that reaches.
 3. The list has a code. If the list changes, the code changes too.
-4. Confirming with that code adds one record: ids and a time, no words.
+4. Confirming with that code adds one record: ids, hashes and a time, no words.
 5. Every read applies the record. All three texts are hidden.
-6. Later, a model writes a new summary without the deleted words.
+6. Life reads that day again. A model writes a new summary without the deleted words.
 7. This is not an erasure. The words remain in these places.
 
 ## Preview and confirmation
@@ -1452,17 +1452,17 @@ Source: https://hostedbyme.app/docs/how-its-built/privacy/backup-and-move
 
 Life encrypts its backup on the computer before it writes it to a cloud folder. A move also writes a small readable record of which computer is active, without names or secrets. The key takes another path, through the owner, and the two meet again on the computer that restores.
 
-Two paths from an old computer to a new one. The encrypted copy goes through the cloud folder. The backup key goes through the owner and never enters that folder. The example is one memory, “Dinner with Mia”.
+Two paths from an old computer to a new one. Every day, encrypted copies go into the cloud folder. The backup key goes through the owner and never enters that folder. For a move, one more record goes along, the old computer stops and the new one becomes active. The example is one memory, “Dinner with Mia”.
 
 1. Once a day, Life copies the memory, chats, settings, agent work and recordings.
-2. Search indexes, sign-ins and the backup key stay out of the copy.
+2. Search indexes, most sign-ins and the backup key stay out of the copy.
 3. The key encrypts the copy on the computer, before anything reaches the folder.
 4. The cloud folder receives encrypted parts. The key goes to the owner instead.
-5. Life reads back 5% of the stored data to check it.
-6. For a move, the old computer stops writing, then makes a last backup.
+5. Life reads back 5% of the folder after each memory backup, and on Sundays after recordings.
+6. For a move, the old computer stops, then makes a last backup with a handoff record.
 7. On the new computer, the owner supplies the key.
 8. Life decrypts the copy and verifies every file before it moves them into place.
-9. Life rebuilds the indexes, the owner signs in again, and one computer is active.
+9. Life rebuilds the indexes, and the owner signs in again. A small readable file in the folder names the active computer.
 
 ## What is written
 
@@ -1550,7 +1550,7 @@ Source: https://hostedbyme.app/docs/privacy-and-security/what-leaves-your-comput
 
 Your memory stays on your computer. Life sends parts of it to the services below. Each table says what a service receives and how to stop it.
 
-Your memory stays on your computer. On by default: GitHub, Hugging Face, PostHog (EU) and Google Fonts. Off until chosen or used: AI provider, Microsoft transcription through OpenRouter, messaging networks, Google, 1Password, Astral, PyPI, npm, Anthropic, Resend and cloud backups. On iPhone, Siri is on and Apple Maps is on with location recording. iroh, Life’s web relay, Let’s Encrypt, public certificate logs, Life’s DNS provider and the notification relays cannot read your content. Life’s push relay and Apple can read Live Activities.
+What leaves your computer, and who gets it. Your memory stays. Can read what they receive: your AI provider, an assistant you connect, Microsoft through OpenRouter for transcription, messaging networks, Google, which also carries your nightly report if you want it by email, and 1Password, all off until you use them; and, for Live Activities on iPhone, Life’s push relay and Apple. Cannot read your content: iroh, Life’s web relay, your cloud storage, and for notifications Life’s push relay, Apple and Google. Get no personal text, though most see your IP address: GitHub for updates, Hugging Face for search, PostHog in the EU, and Google Fonts, on by default; Hugging Face for photo models, only if Photos is a source; Hugging Face and GitHub for speech models, on if your Mac can run them, else when you set up speech; Astral, PyPI, npm, Anthropic and GitHub for installs; Let’s Encrypt, public certificate logs and Life’s DNS provider for your web address name; Cloudflare, Google and Quad9 for lookups. From your iPhone, Siri gets questions and answers, and Apple Maps gets coordinates. Agents, plugins and websites can contact others.
 
 ## AI and speech
 
@@ -1605,7 +1605,7 @@ Read receipts and typing indicators are off for each network until you turn them
 | GitHub, for iMessage reactions, edits and unsends | Your IP address, when the tool is downloaded | Off | Do not [unlock those actions](/docs/messaging/imessage) |
 | Astral, PyPI, npm and Anthropic | Your IP address, when speech or agent programs are installed | Off until you use them | Do not install those features |
 | PostHog, in the EU | Your IP address, platform, errors, feature counts and setup steps, under random IDs | On | **Usage and diagnostics** in **Settings**, **Privacy**, **People and services**, or on the first setup screen |
-| Resend | Your email address and Life's full alert or report | Off | **Computer alerts** in **Settings**, **Interruptions**, **Alerts and wording** |
+| Google, for the nightly report by email | The full report, from your own Google account to itself | Off | **Computer alerts** in **Settings**, **Interruptions**, **Alerts and wording** |
 | Your cloud storage | Encrypted backup files | Off | **Backup** in **Settings**, **Computer** |
 | Google Fonts | Your IP address, when you open the page that connects an assistant | On | No setting |
 
@@ -2656,7 +2656,7 @@ Deleting from memory does not erase original messages, emails, notes or photos i
 
 - Reads: Records you ask to correct or delete, plus linked summaries and to-dos.
 - Stored: Corrections and deletion markers stay on your computer. Phrase cuts store positions and a hash, not the removed words.
-- Leaves your computer: Life may ask your task app to remove linked to-dos. If one cannot be removed and **Computer alerts** are on, the email names it. Asking through Ask Life or a connected assistant sends your request to that AI provider.
+- Leaves your computer: Life may ask your task app to remove linked to-dos. If one cannot be removed, a notification on your computer says how many are left, and the report it saves names them. If you removed a saved line on your phone, your phone says so too. Asking through Ask Life or a connected assistant sends your request to that AI provider.
 - Who approves: You. You confirm a deletion in Life or through Ask Life. An assistant you connected can also correct memory, and preview and confirm a deletion in your name.
 - Turn it off: Unhide sources in **Settings**, **Privacy**, **Data sources**, or unhide items in **Settings**, **Privacy**, **Hidden**.
 - Limits: Deletion hides items rather than erasing them, and search can miss copies worded differently. Hiding a source does not stop capture or archiving.
@@ -2813,7 +2813,8 @@ Choose a level in **Settings**, **Interruptions**:
 - The deadline margin defaults to 3 hours. Change it in **Settings**, **Interruptions**, **Alerts and wording**, **Deadline margin**.
 - Sensitive subjects and expired deadlines stay silent. So do items you marked not useful and news Ask Life already gave you, unless you added a rule to be interrupted.
 - Customize preview text in **Settings**, **Interruptions**, **Alerts and wording**, **Notification wording**.
-- Computer issue emails are controlled in **Settings**, **Interruptions**, **Alerts and wording**, **Computer alerts**.
+- When something in Life breaks and Life cannot fix it, you get one notification on your phone. If your phone cannot be reached, it shows on your computer. No email account is needed.
+- The nightly report can also come by email, from your own Google account to itself. Turn it on in **Settings**, **Interruptions**, **Alerts and wording**, **Computer alerts**.
 
 ## Who can read the text
 
@@ -2825,7 +2826,7 @@ Choose a level in **Settings**, **Interruptions**:
 
 - Reads: Open cards, deadlines, standing instructions, calendar and Focus state.
 - Stored: Preferences and delivery records stay on your computer. Shown notifications stay on your phone until cleared.
-- Leaves your computer: Tokens, types, priorities and IDs go to Life's push relay, Apple and Google. iPhone Live Activities leave in plain text. Computer alerts leave through Resend if enabled. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
+- Leaves your computer: Tokens, types, priorities and IDs go to Life's push relay, Apple and Google. iPhone Live Activities leave in plain text. The nightly report goes through your own Google account if you turned its email on. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
 - Who approves: You choose the interruption level and OS permissions. Code enforces delivery rules; the AI suggests urgency.
 - Turn it off: Pick **Only what I ask** in **Settings**, **Interruptions**, disable notifications in OS Settings, or turn off Live Activities for Life in iPhone Settings.
 - Limits: Anyone with your unlocked phone can read shown notifications. On Android, notification-listener apps can read text and tap actions.
@@ -3486,7 +3487,7 @@ More controls live under **Alerts and wording**.
 | **Full storage alert** | Pendant storage percentage that triggers a warning |
 | **Upload reminder** | Minutes before reminding you to open Life to upload (not used on Android yet) |
 | **Deadline margin** | Hours before a deadline that a card alerts you |
-| **Computer alerts** | Email address for nightly reports and computer alerts |
+| **Computer alerts** | Shows how Life tells you when something breaks, and sends the nightly report by email from your own Google account |
 | **Notification wording** | Controls how much detail appears in notifications |
 
 ## Automation
@@ -3668,7 +3669,8 @@ Move Life between Macs, between Windows PCs, or from one to the other using your
 3. Life stops messaging bridges and background work, runs a fresh memory and voice backup, writes an encrypted handoff snapshot, and parks the old computer so two copies do not run at once.
 4. Wait for your cloud folder to finish syncing to the new computer.
 5. Install Life on the new computer, restore from your backup folder, and enter your recovery key.
-6. Re-pair your phone and sign back in to per-computer services (messaging networks, Google, 1Password, Claude or ChatGPT logins and Mac permissions).
+6. Life then lists what is left to reconnect: only what you used, such as your phone, messaging networks, Google, 1Password, your AI account and Mac permissions. Most lines have a button that opens the right page. 1Password and connected Lives are reconnected in **Settings** on your phone, and plugin keys are added again in Terminal with `bun life plugin secret set`. A line gets a tick once it is connected here. For 1Password and plugins, that means a sign-in is saved here: Life does not test it. If something did not come over, or Life cannot tell, the line says so.
+7. Click **Finish later** to stop. The list stays under **Finish setup** until everything is connected.
 
 The handoff snapshot lets the new computer reclaim your web address, non-phone connected assistants and OpenRouter key. If you cancel, you can resume Life on the old computer.
 
@@ -3681,12 +3683,12 @@ The handoff snapshot lets the new computer reclaim your web address, non-phone c
 
 ## Privacy and security
 
-- Reads: Memory, archive, voice data, settings, and (during a planned move) your web address transfer voucher, non-phone assistant tokens and OpenRouter key.
+- Reads: Memory, archive, voice data, settings, and (during a planned move) your web address transfer voucher, non-phone assistant tokens, OpenRouter key, and which services you used.
 - Stored: Encrypted backup and move-handoff snapshots in your cloud folder.
 - Leaves your computer: Encrypted backup blocks go to your cloud storage provider; only your recovery key opens them.
 - Who approves: You start the move on the old computer and enter your recovery key on the new one.
 - Turn it off: Resume the old computer to cancel a planned move, or delete the backup folder after moving.
-- Limits: The encrypted handoff snapshot holds your web address voucher, non-phone assistant tokens and OpenRouter key, and can stay in your backup folder after the move.
+- Limits: The encrypted handoff snapshot holds your web address voucher, non-phone assistant tokens, OpenRouter key and the names of services you used, and can stay in your backup folder after the move.
 
 How it works: [Backup and move](/docs/how-its-built/privacy/backup-and-move).
 
@@ -5309,7 +5311,7 @@ Nothing is deleted without a preview first. The owner or a connected assistant c
 
    If the line contained the deleted words, the deletion itself would keep them in memory. The fingerprint is enough to check later that the text at that position is still the same.
 
-   Asking twice for the same deletion adds nothing. Right after the line is written, open owner requests about the content are withdrawn, and Life tries to remove linked to-do items. A to-do can remain, and an enabled computer alert may email its title.
+   Asking twice for the same deletion adds nothing. Right after the line is written, open owner requests about the content are withdrawn, and Life tries to remove linked to-do items. A to-do can remain. A notification on the computer then says how many are left, and a saved report names them. If a saved line was removed on the phone, the phone says so too.
 
 5. **Applied at every reading** (Computer): Readers apply the deletion record to hide deleted items and blank cut words; generated files may be rebuilt.
 
@@ -5993,7 +5995,7 @@ The desktop app is the program that watches the others. It opens at login by def
 
    The Mac app has no such separate watcher.
 
-- **Sleep prevented** (Computer): “Never sleep” is on by default. It ends at 10% battery, or when a Mac is too hot.
+- **Sleep prevented** (Computer): Keep awake is off after a fresh desktop setup. It ends at 10% battery, or when a Mac is too hot.
 
    The phone can reach Life only while the computer is awake. The watcher compares the setting with the state of the computer every minute. On a Mac, staying awake with a closed lid needs the owner's password once, for a rule that allows exactly two commands: sleep prevented, and sleep allowed. Without it, Life can only prevent sleep while the Mac is open and connected to power.
 
@@ -6001,11 +6003,11 @@ The desktop app is the program that watches the others. It opens at login by def
 
    On battery, sleep is allowed at 10% and prevented again only above 20% or on power, so that it does not switch back and forth. The heat check exists on the Mac only. If the owner puts the Mac to sleep from the phone, Life leaves it asleep until somebody uses it. Quitting Life ends its hold. A setting made by the owner or another program is not touched.
 
-- **Problem shown to the owner** (You): The menu bar or tray names the problem and offers “Try again”. A red status is also reported once a day.
+- **Problem shown to the owner** (You): The menu bar or tray names the problem and offers “Try again”. A lasting problem is also sent to the phone once.
 
-   The report is checked at each half-hourly run. It covers what Life cannot run or read: a crash loop, a job that failed 3 times or takes too long, a source that cannot be read. A source that is only quiet is not a red problem.
+   Life looks for problems every 5 minutes. It looks for what Life cannot run or read: a crash loop, a job that failed 3 times or takes too long, a source that cannot be read. A source that is only quiet is not a red problem.
 
-   Each problem is reported at most once a day, by email if the owner set an address, otherwise on the computer. Without internet, the report waits.
+   Each lasting problem is told once, by a notification on the phone. If no phone is paired or the notification cannot be sent, it shows once on the computer, and Life tries the phone again at the next look.
 
    The computer cannot report that it is switched off itself. The phone does that. See [Private connection](/docs/reference/how-it-works/private-connection).
 

@@ -5,7 +5,7 @@ description: How does Life decide whether the phone, the computer or the cloud w
 
 The iPhone writes every dictation itself first. The sound goes further only when Apple's result is doubtful, and each step has a time limit.
 
-Two dictated messages on an iPhone set to English. The first, all English, stops on the iPhone. The second ends with “I’ll wait in front of the station” in Japanese and climbs to the paired computer, then to the cloud, because the owner’s setting is “on this computer and cloud”.
+Two dictated messages on an iPhone set to English, read from top to bottom. The first, all English, goes straight from the iPhone into the field. The second ends with “I’ll wait in front of the station” in Japanese. It goes to the paired computer, then its Japanese part to the cloud, because the owner’s setting is “on this computer and cloud”.
 
 1. The owner dictates two messages. The second one ends in Japanese.
 2. Apple’s model hears both on the iPhone, and leaves the Japanese out.
@@ -14,7 +14,7 @@ Two dictated messages on an iPhone set to English. The first, all English, stops
 5. The recording goes to the paired computer. Apple’s words wait up to 15 seconds.
 6. Parakeet writes the whole recording.
 7. VoxLingua107 checks each phrase. Japanese is not one of the six local languages.
-8. If the owner allows the cloud, only that turn goes, with spelling hints.
+8. This owner allows the cloud, so only that part goes there, with spelling hints.
 9. The complete text goes into the field.
 
 The figure uses an iPhone set to English and the setting "on this computer and cloud". By default nothing goes to the cloud. Speech in another language can then give words marked as possibly wrong, or no words.

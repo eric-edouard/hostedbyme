@@ -5,17 +5,17 @@ description: How does an encrypted copy of Life reach another computer when the 
 
 Life encrypts its backup on the computer before it writes it to a cloud folder. A move also writes a small readable record of which computer is active, without names or secrets. The key takes another path, through the owner, and the two meet again on the computer that restores.
 
-Two paths from an old computer to a new one. The encrypted copy goes through the cloud folder. The backup key goes through the owner and never enters that folder. The example is one memory, “Dinner with Mia”.
+Two paths from an old computer to a new one. Every day, encrypted copies go into the cloud folder. The backup key goes through the owner and never enters that folder. For a move, one more record goes along, the old computer stops and the new one becomes active. The example is one memory, “Dinner with Mia”.
 
 1. Once a day, Life copies the memory, chats, settings, agent work and recordings.
-2. Search indexes, sign-ins and the backup key stay out of the copy.
+2. Search indexes, most sign-ins and the backup key stay out of the copy.
 3. The key encrypts the copy on the computer, before anything reaches the folder.
 4. The cloud folder receives encrypted parts. The key goes to the owner instead.
-5. Life reads back 5% of the stored data to check it.
-6. For a move, the old computer stops writing, then makes a last backup.
+5. Life reads back 5% of the folder after each memory backup, and on Sundays after recordings.
+6. For a move, the old computer stops, then makes a last backup with a handoff record.
 7. On the new computer, the owner supplies the key.
 8. Life decrypts the copy and verifies every file before it moves them into place.
-9. Life rebuilds the indexes, the owner signs in again, and one computer is active.
+9. Life rebuilds the indexes, and the owner signs in again. A small readable file in the folder names the active computer.
 
 ## What is written
 

@@ -5,17 +5,14 @@ description: How does Life know who asked, where the request ended and that it w
 
 Two paths carry the same words. The live path sends them seconds after the owner stops. The recording path is slower and covers what the live path missed. Life matches them by time, never by text.
 
-One spoken request on a clock that runs down, in seconds. The live path sends it at 4.8 seconds. The recording brings the same words at about 13 seconds and opens nothing new. The example is “Hey Life, when is dinner with Mia?”.
+One spoken request and its two paths, with time running down. The live path sends it at 4.8 seconds and adds a follow-up. The recording brings the same words at about 13 seconds. Both start at second 0, so there is one request. The example is “Hey Life, when is dinner with Mia?”.
 
 1. The phone stores the pendant’s sound and listens to a copy.
-2. A small model on the phone scores each piece. 0.94 opens a request.
-3. The computer writes live words, again each time new sound arrives.
-4. A fast model names the last line still meant for Life.
-5. After 1.2 seconds without a voice, the request ends.
-6. The computer checks whose voice it was. The phone sends without a tap.
-7. For 15 seconds the owner can go on. The new words join the work.
-8. The recording’s words come later. Their start matches, so nothing opens twice.
-9. When two answers in a row name line 1, the request closes there.
+2. A small model on the phone scores “Hey Life”. By default, 0.94 opens a request.
+3. The computer writes the words live. 1.2 seconds without a voice end the request.
+4. The computer checks whose voice it was. The phone sends without a tap.
+5. For 15 seconds the owner can go on. The new words join the same request.
+6. The recording’s words arrive later. They start at the same second, so nothing opens twice.
 
 The times after the request ends are an example. They depend on the network and the computer.
 
@@ -38,6 +35,10 @@ The times after the request ends are an example. They depend on the network and 
 | Follow-up | 15 s after the last voice, and 120 s after the first wake at most |
 
 The fast model reads only the first request, never a follow-up. After a close, nothing joins without a new “Hey Life”.
+
+## When the owner turns to someone else
+
+The owner can start talking to another person without a pause. The fast model therefore names the last line that is still meant for Life. When two answers in a row name the same line, with speech after it, the request closes there and the later lines are left out. For example, “when is dinner with Mia” is sent, and “Sam, did you feed the cat” is not.
 
 ## When the voice is not confirmed
 

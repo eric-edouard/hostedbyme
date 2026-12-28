@@ -5,7 +5,7 @@ description: What is Life, and where do I start?
 
 Life runs on your Mac or Windows PC. It builds a searchable memory from the messages, mail, notes and recordings you choose, drafts replies, and runs AI agents that work on your tasks. You use it from your computer, iPhone or Android phone.
 
-Messages, mail, notes and recordings go into a searchable memory on your computer. From it, Life drafts replies and runs agents that can work without asking you first. Outside your computer: your phone, and the AI provider you choose, which receives the text it needs.
+Messages, mail, notes and recordings go into a searchable memory on your computer. From it, Life drafts replies and runs agents that can work without asking you first. Outside your computer: your phone, over an encrypted link, and the AI provider you choose, another company that can read the text it needs.
 
 ## Find your page
 

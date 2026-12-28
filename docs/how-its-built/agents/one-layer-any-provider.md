@@ -12,8 +12,8 @@ Life stores the work. The embedded T3 server runs one session for it, and a swit
 3. The owner asks for Codex. A running turn has 10 minutes to finish.
 4. One transaction changes the provider. No session runs at that moment.
 5. Codex starts from the matter, the notes and the files.
-6. Claude’s conversation is not copied. What was only said there stays behind.
-7. If Codex has not begun after 30 minutes, the change is undone.
+6. Claude’s conversation is not copied. What was only said there can be lost.
+7. If there is work and Codex has not begun it after 30 minutes, the change is undone.
 
 ## Who holds what
 

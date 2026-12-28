@@ -10,9 +10,9 @@ Three columns: lines stored on the computer, the corrections log, and what a rea
 1. Life stores Mia’s message, then a fact and a summary made from it.
 2. The owner asks to delete the message. Life first lists what that reaches.
 3. The list has a code. If the list changes, the code changes too.
-4. Confirming with that code adds one record: ids and a time, no words.
+4. Confirming with that code adds one record: ids, hashes and a time, no words.
 5. Every read applies the record. All three texts are hidden.
-6. Later, a model writes a new summary without the deleted words.
+6. Life reads that day again. A model writes a new summary without the deleted words.
 7. This is not an erasure. The words remain in these places.
 
 ## Preview and confirmation

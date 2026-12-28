@@ -5,17 +5,16 @@ description: What does Ask Life know when a question arrives, and how does that 
 
 Ask Life is one long session with an AI provider. Life adds the current picture to each message, so the model does not have to look it up or remember it.
 
-The model’s context at four moments: the first ask gets the whole picture, later asks only what changed, compaction leaves a summary, and the next ask gets the whole picture again. The example is dinner with Mia, which moves from 7 to 8.
+What the model has at four moments, with what the session already holds apart from what Life sends now. The first ask gets the whole picture, later asks only what changed. After a compaction, or in a new session, Life sends the whole picture again. The example is dinner with Mia, which moves from 7 to 8.
 
 1. The first ask of a session carries the whole picture, as data.
 2. Instructions take another way: Life sets them on the thread before every turn.
 3. The owner’s words always come last in the message.
 4. The session still holds that picture, so the next ask carries only changes.
 5. Each ask also says what happened since the last one.
-6. Asks, answers and tool results fill the context.
-7. The provider compacts it into a summary. Exact lines can be lost.
-8. Life hears of it and sends the whole picture again, as it is now.
-9. If the session is gone, a new one also gets up to 12 recent exchanges.
+6. When the context is long, the provider compacts it into a summary. Exact lines can be lost.
+7. With the next ask, Life sends the whole picture again, as it is now.
+8. If the session is replaced, the new one also gets up to 12 recent exchanges.
 
 ## What one message holds
 

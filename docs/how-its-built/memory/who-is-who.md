@@ -8,12 +8,12 @@ Life checks four sources in a fixed order, and the first one that knows a name d
 A chat name, a voice, a phone number and an email address each go down the same four sources until one knows them: the owner’s word, the directory, contact cards, a model’s guess. All four read as Mia Moreau. A second account with the same name stays apart until the owner answers.
 
 1. One person reaches Life under four different names.
-2. The owner’s word is checked first. It already says who Mimi is.
+2. The owner’s word is checked first. It knows Mimi, so nothing else is asked about that name.
 3. Next, the directory, the owner’s list of people. It knows the voice.
 4. Next, contact cards. One holds this number, written another way.
 5. Last, a model’s guess. It counts only with a quote found in the messages.
-6. The card and the directory share an address, so all four are one Mia.
-7. Another account shares only the name. Life keeps it apart and asks.
+6. The card and the directory share an address, so they are one Mia. The other names lead to her too.
+7. Another account shares only the name, and its guess is weak. A fact depends on it, so Life asks.
 8. The owner answers. One added line joins the two.
 9. No old fact is rewritten. Each is matched to its person when it is read.
 
