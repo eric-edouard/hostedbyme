@@ -1550,7 +1550,7 @@ Source: https://hostedbyme.app/docs/privacy-and-security/what-leaves-your-comput
 
 Your memory stays on your computer. Life sends parts of it to the services below. Each table says what a service receives and how to stop it.
 
-What leaves your computer, and who gets it. Your memory stays. Can read what they receive: your AI provider, an assistant you connect, Microsoft through OpenRouter for transcription, messaging networks, Google, 1Password and Resend, all off until you use them; and, for Live Activities on iPhone, Life’s push relay and Apple. Cannot read your content: iroh, Life’s web relay, your cloud storage, and for notifications Life’s push relay, Apple and Google. Get no personal text, though most see your IP address: GitHub for updates, Hugging Face for search, PostHog in the EU, and Google Fonts, on by default; Hugging Face for photo models, only if Photos is a source; Hugging Face and GitHub for speech models, on if your Mac can run them, else when you set up speech; Astral, PyPI, npm, Anthropic and GitHub for installs; Let’s Encrypt, public certificate logs and Life’s DNS provider for your web address name; Cloudflare, Google and Quad9 for lookups. From your iPhone, Siri gets questions and answers, and Apple Maps gets coordinates. Agents, plugins and websites can contact others.
+What leaves your computer, and who gets it. Your memory stays. Can read what they receive: your AI provider, an assistant you connect, Microsoft through OpenRouter for transcription, messaging networks, Google, which also carries your nightly report if you want it by email, and 1Password, all off until you use them; and, for Live Activities on iPhone, Life’s push relay and Apple. Cannot read your content: iroh, Life’s web relay, your cloud storage, and for notifications Life’s push relay, Apple and Google. Get no personal text, though most see your IP address: GitHub for updates, Hugging Face for search, PostHog in the EU, and Google Fonts, on by default; Hugging Face for photo models, only if Photos is a source; Hugging Face and GitHub for speech models, on if your Mac can run them, else when you set up speech; Astral, PyPI, npm, Anthropic and GitHub for installs; Let’s Encrypt, public certificate logs and Life’s DNS provider for your web address name; Cloudflare, Google and Quad9 for lookups. From your iPhone, Siri gets questions and answers, and Apple Maps gets coordinates. Agents, plugins and websites can contact others.
 
 ## AI and speech
 
@@ -1605,7 +1605,7 @@ Read receipts and typing indicators are off for each network until you turn them
 | GitHub, for iMessage reactions, edits and unsends | Your IP address, when the tool is downloaded | Off | Do not [unlock those actions](/docs/messaging/imessage) |
 | Astral, PyPI, npm and Anthropic | Your IP address, when speech or agent programs are installed | Off until you use them | Do not install those features |
 | PostHog, in the EU | Your IP address, platform, errors, feature counts and setup steps, under random IDs | On | **Usage and diagnostics** in **Settings**, **Privacy**, **People and services**, or on the first setup screen |
-| Resend | Your email address and Life's full alert or report | Off | **Computer alerts** in **Settings**, **Interruptions**, **Alerts and wording** |
+| Google, for the nightly report by email | The full report, from your own Google account to itself | Off | **Computer alerts** in **Settings**, **Interruptions**, **Alerts and wording** |
 | Your cloud storage | Encrypted backup files | Off | **Backup** in **Settings**, **Computer** |
 | Google Fonts | Your IP address, when you open the page that connects an assistant | On | No setting |
 
@@ -2656,7 +2656,7 @@ Deleting from memory does not erase original messages, emails, notes or photos i
 
 - Reads: Records you ask to correct or delete, plus linked summaries and to-dos.
 - Stored: Corrections and deletion markers stay on your computer. Phrase cuts store positions and a hash, not the removed words.
-- Leaves your computer: Life may ask your task app to remove linked to-dos. If one cannot be removed and **Computer alerts** are on, the email names it. Asking through Ask Life or a connected assistant sends your request to that AI provider.
+- Leaves your computer: Life may ask your task app to remove linked to-dos. If one cannot be removed, a notification on your computer says how many are left, and the report it saves names them. If you removed a saved line on your phone, your phone says so too. Asking through Ask Life or a connected assistant sends your request to that AI provider.
 - Who approves: You. You confirm a deletion in Life or through Ask Life. An assistant you connected can also correct memory, and preview and confirm a deletion in your name.
 - Turn it off: Unhide sources in **Settings**, **Privacy**, **Data sources**, or unhide items in **Settings**, **Privacy**, **Hidden**.
 - Limits: Deletion hides items rather than erasing them, and search can miss copies worded differently. Hiding a source does not stop capture or archiving.
@@ -2813,7 +2813,8 @@ Choose a level in **Settings**, **Interruptions**:
 - The deadline margin defaults to 3 hours. Change it in **Settings**, **Interruptions**, **Alerts and wording**, **Deadline margin**.
 - Sensitive subjects and expired deadlines stay silent. So do items you marked not useful and news Ask Life already gave you, unless you added a rule to be interrupted.
 - Customize preview text in **Settings**, **Interruptions**, **Alerts and wording**, **Notification wording**.
-- Computer issue emails are controlled in **Settings**, **Interruptions**, **Alerts and wording**, **Computer alerts**.
+- When something in Life breaks and Life cannot fix it, you get one notification on your phone. If your phone cannot be reached, it shows on your computer. No email account is needed.
+- The nightly report can also come by email, from your own Google account to itself. Turn it on in **Settings**, **Interruptions**, **Alerts and wording**, **Computer alerts**.
 
 ## Who can read the text
 
@@ -2825,7 +2826,7 @@ Choose a level in **Settings**, **Interruptions**:
 
 - Reads: Open cards, deadlines, standing instructions, calendar and Focus state.
 - Stored: Preferences and delivery records stay on your computer. Shown notifications stay on your phone until cleared.
-- Leaves your computer: Tokens, types, priorities and IDs go to Life's push relay, Apple and Google. iPhone Live Activities leave in plain text. Computer alerts leave through Resend if enabled. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
+- Leaves your computer: Tokens, types, priorities and IDs go to Life's push relay, Apple and Google. iPhone Live Activities leave in plain text. The nightly report goes through your own Google account if you turned its email on. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
 - Who approves: You choose the interruption level and OS permissions. Code enforces delivery rules; the AI suggests urgency.
 - Turn it off: Pick **Only what I ask** in **Settings**, **Interruptions**, disable notifications in OS Settings, or turn off Live Activities for Life in iPhone Settings.
 - Limits: Anyone with your unlocked phone can read shown notifications. On Android, notification-listener apps can read text and tap actions.
@@ -3486,7 +3487,7 @@ More controls live under **Alerts and wording**.
 | **Full storage alert** | Pendant storage percentage that triggers a warning |
 | **Upload reminder** | Minutes before reminding you to open Life to upload (not used on Android yet) |
 | **Deadline margin** | Hours before a deadline that a card alerts you |
-| **Computer alerts** | Email address for nightly reports and computer alerts |
+| **Computer alerts** | Shows how Life tells you when something breaks, and sends the nightly report by email from your own Google account |
 | **Notification wording** | Controls how much detail appears in notifications |
 
 ## Automation
@@ -3668,7 +3669,8 @@ Move Life between Macs, between Windows PCs, or from one to the other using your
 3. Life stops messaging bridges and background work, runs a fresh memory and voice backup, writes an encrypted handoff snapshot, and parks the old computer so two copies do not run at once.
 4. Wait for your cloud folder to finish syncing to the new computer.
 5. Install Life on the new computer, restore from your backup folder, and enter your recovery key.
-6. Re-pair your phone and sign back in to per-computer services (messaging networks, Google, 1Password, Claude or ChatGPT logins and Mac permissions).
+6. Life then lists what is left to reconnect: only what you used, such as your phone, messaging networks, Google, 1Password, your AI account and Mac permissions. Most lines have a button that opens the right page. 1Password and connected Lives are reconnected in **Settings** on your phone, and plugin keys are added again in Terminal with `bun life plugin secret set`. A line gets a tick once it is connected here. For 1Password and plugins, that means a sign-in is saved here: Life does not test it. If something did not come over, or Life cannot tell, the line says so.
+7. Click **Finish later** to stop. The list stays under **Finish setup** until everything Life knows you used is connected and you click **Done**.
 
 The handoff snapshot lets the new computer reclaim your web address, non-phone connected assistants and OpenRouter key. If you cancel, you can resume Life on the old computer.
 
@@ -3681,12 +3683,12 @@ The handoff snapshot lets the new computer reclaim your web address, non-phone c
 
 ## Privacy and security
 
-- Reads: Memory, archive, voice data, settings, and (during a planned move) your web address transfer voucher, non-phone assistant tokens and OpenRouter key.
+- Reads: Memory, archive, voice data, settings, and (during a planned move) your web address transfer voucher, non-phone assistant tokens, OpenRouter key, and which services you used.
 - Stored: Encrypted backup and move-handoff snapshots in your cloud folder.
 - Leaves your computer: Encrypted backup blocks go to your cloud storage provider; only your recovery key opens them.
 - Who approves: You start the move on the old computer and enter your recovery key on the new one.
 - Turn it off: Resume the old computer to cancel a planned move, or delete the backup folder after moving.
-- Limits: The encrypted handoff snapshot holds your web address voucher, non-phone assistant tokens and OpenRouter key, and can stay in your backup folder after the move.
+- Limits: The encrypted handoff snapshot holds your web address voucher, non-phone assistant tokens, OpenRouter key and the names of services you used, and can stay in your backup folder after the move.
 
 How it works: [Backup and move](/docs/how-its-built/privacy/backup-and-move).
 
@@ -5309,7 +5311,7 @@ Nothing is deleted without a preview first. The owner or a connected assistant c
 
    If the line contained the deleted words, the deletion itself would keep them in memory. The fingerprint is enough to check later that the text at that position is still the same.
 
-   Asking twice for the same deletion adds nothing. Right after the line is written, open owner requests about the content are withdrawn, and Life tries to remove linked to-do items. A to-do can remain, and an enabled computer alert may email its title.
+   Asking twice for the same deletion adds nothing. Right after the line is written, open owner requests about the content are withdrawn, and Life tries to remove linked to-do items. A to-do can remain. A notification on the computer then says how many are left, and a saved report names them. If a saved line was removed on the phone, the phone says so too.
 
 5. **Applied at every reading** (Computer): Readers apply the deletion record to hide deleted items and blank cut words; generated files may be rebuilt.
 
@@ -6001,11 +6003,11 @@ The desktop app is the program that watches the others. It opens at login by def
 
    On battery, sleep is allowed at 10% and prevented again only above 20% or on power, so that it does not switch back and forth. The heat check exists on the Mac only. If the owner puts the Mac to sleep from the phone, Life leaves it asleep until somebody uses it. Quitting Life ends its hold. A setting made by the owner or another program is not touched.
 
-- **Problem shown to the owner** (You): The menu bar or tray names the problem and offers “Try again”. A red status is also reported once a day.
+- **Problem shown to the owner** (You): The menu bar or tray names the problem and offers “Try again”. A lasting problem is also sent to the phone once.
 
-   The report is checked at each half-hourly run. It covers what Life cannot run or read: a crash loop, a job that failed 3 times or takes too long, a source that cannot be read. A source that is only quiet is not a red problem.
+   Life looks for problems every 5 minutes. It looks for what Life cannot run or read: a crash loop, a job that failed 3 times or takes too long, a source that cannot be read. A source that is only quiet is not a red problem.
 
-   Each problem is reported at most once a day, by email if the owner set an address, otherwise on the computer. Without internet, the report waits.
+   Each lasting problem is told once, by a notification on the phone. If no phone is paired or the notification cannot be sent, it shows once on the computer, and Life tries the phone again at the next look.
 
    The computer cannot report that it is switched off itself. The phone does that. See [Private connection](/docs/reference/how-it-works/private-connection).
 
