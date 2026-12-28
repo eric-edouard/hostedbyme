@@ -1331,7 +1331,7 @@ One line of time with three rows: the chat app, the local Matrix server and Life
 5. The edit is a new event, so the archive adds a second version.
 6. Mia deletes the message. The chat app drops its text.
 7. The archive adds an empty version. Both earlier texts stay.
-8. Life shows the last text and says that it was deleted.
+8. Life shows the last text and says that it deleted.
 9. A message deleted before the computer received it is never archived.
 
 ## The path of one message
