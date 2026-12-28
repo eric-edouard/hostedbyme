@@ -15,10 +15,10 @@ Every plugin declares `id` (matching its folder name), `name` (1 to 80 character
 | `name` | Yes | Display name (1 to 80 characters). |
 | `entry` | One of `entry` or `command` | Relative path to an in-process ES module exporting `default` or `plugin`. |
 | `command` | One of `entry` or `command` | Command argv for a stdio JSON-RPC 2.0 subprocess, such as `["bun", "server.ts"]`. |
-| `capabilities` | No | Up to 10 declared capabilities from the table below. |
+| `capabilities` | No | Up to 10 declared capabilities. If present, Life checks registrations against it; omitting it does not restrict file or network access. |
 | `events` | No | Up to 4 subscribed domain events: `day.closed`, `draft.created`, `exchange.settled`, `message.received`. |
 | `permissions` | No | Object with optional `dataDir` (boolean), `memoryRead` (up to 10 scopes), `network` (informational host list, not OS-enforced), and `secrets` (up to 20 uppercase env var names). |
-| `settings` | No | Up to 20 declarative fields (`key`, `label`, `type` in `boolean`, `choice`, `number`, `string`, optional `caption`, `choices`, `default`). |
+| `settings` | No | Up to 20 declarative fields (`key`, `label`, `type` in `boolean`, `choice`, `number`, `string`, optional `caption`, `choices`, `default`). Choice fields need at least one choice, keys must be unique, and defaults must match their type. |
 | `timeoutMs` | No | Subprocess per-call timeout in milliseconds (500 to 60000, default 10000). |
 
 ## Capabilities and scopes
@@ -30,8 +30,8 @@ Every plugin declares `id` (matching its folder name), `name` (1 to 80 character
 | `events` | Receive domain notifications (`events.notify` or `onEvent`). |
 | `payments` | Supply a payments backend (`payments.between`, `payments.readSync`). |
 | `source` | Ingest records as a data source (`source.sync`, `source.newest`, `read`). |
-| `todoList` | Supply a to-do list backend. |
-| `tools` | Expose read-only MCP tools prefixed `<plugin_id>_` (`tools.call`). |
+| `todoList` | Accepted in the manifest, but does not register a to-do list backend yet. |
+| `tools` | Expose read-only MCP tools prefixed `<plugin_id>_` (hyphens become underscores) (`tools.call`). |
 
 - **Memory read scopes (`permissions.memoryRead`):** `chat`, `day`, `matters`, `messages`, `observations`, `people`, `places`.
 - **Source kinds (`source.kind`):** `chat`, `mail`, `own_writing`, `photos`.
@@ -85,7 +85,7 @@ rl.on("line", (line) => {
     const result = {
       id: "hello-example",
       name: "Hello example",
-      tools: [{ name: "ping", description: "Return a greeting." }],
+      tools: [{ name: "ping", description: "Return an OK status." }],
     };
     process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: req.id, result }) + "\n");
     return;
@@ -101,8 +101,8 @@ rl.on("line", (line) => {
 - Reads: Only memory scopes declared in `permissions.memoryRead`, plus any files the plugin process reads as your user.
 - Stored: Plugin code lives in `$LIFE_STATE_DIR/plugins/<id>/`; plugin data, settings and annotations live in `$LIFE_STATE_DIR/plugin-data/<id>/`.
 - Leaves your computer: Whatever the plugin sends over the network. `permissions.network` is informational metadata and is not enforced by the OS.
-- Who approves: You approve each plugin before it runs, on its card or with `--yes`, and each `actions.execute` card once. A connected assistant can answer these cards in your name.
+- Who approves: The install command asks for approval unless you pass `--yes`, though a valid folder placed directly in `$LIFE_STATE_DIR/plugins/` can run at the next startup without a card. You approve each `actions.execute` card once, and a connected assistant can answer these cards in your name.
 - Turn it off: Run `bun life plugin disable <id>` or remove it with `bun life plugin remove <id> --purge-data`.
-- Limits: Plugins run as your computer user with no OS sandbox. Built-in sources and built-in MCP tools cannot be overwritten.
+- Limits: Plugins run as your computer user with no OS sandbox, including tools declared as reads. Built-in sources and built-in MCP tools cannot be overwritten.
 
 Next: [Memory files](/docs-preview/reference/memory-files).

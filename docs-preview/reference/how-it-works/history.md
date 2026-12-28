@@ -41,7 +41,7 @@ Exports from ChatGPT, Claude, WhatsApp and Instagram can be added too. They rema
 
    A week that fails 3 times is skipped and shown as skipped. One damaged week therefore does not block years of others.
 
-5. **Material of the week** (Computer): Cuts the week into days and makes it searchable. No model is needed, except a local one that hears voice notes.
+5. **Material of the week** (Computer): Cuts the week into days and makes it searchable. Chat voice notes follow the Speech to text setting and can use the cloud.
 
    The owner may have been in another country. Life finds the time zone of each past day from sent emails and photos. A day whose zone cannot be determined is left out, so that nothing is filed under a guessed date.
 

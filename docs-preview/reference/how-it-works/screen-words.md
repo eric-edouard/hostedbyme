@@ -87,7 +87,7 @@ It is off until the owner turns it on, and it works on a Mac and on a Windows PC
 
    Code looks for words such as “password”, “PIN” or “API key”, in English and partly in French. It also looks for the shapes of card numbers, IBANs, key blocks and Amazon access keys. A single word below a label such as “Password” is hidden too. The stored lines and the backup keep the original.
 
-   Both systems draw the text of a password field as dots, so it is never read from the screen.
+   Life skips password fields it recognises. A password shown as ordinary text can still be captured and stored.
 
    This filter works with patterns and can miss a secret. Examples are a token without a name beside it, or a recovery phrase of several words below its label.
 

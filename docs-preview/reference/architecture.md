@@ -3,7 +3,7 @@ title: Architecture
 description: How is the code organized?
 ---
 
-Life runs on your Mac or Windows PC as a local server paired with your phone apps. The repository is a Bun workspace split by runtime: the main server, the separate voice server, the phone and Mac apps, and two relays that carry encrypted traffic.
+Life runs on your Mac or Windows PC as a local server paired with your phone apps. The repository is a Bun workspace split by runtime: the main server, the separate voice server, the phone and Mac apps, and two relays (a TLS passthrough web relay and a push relay).
 
 ## Programs in `apps/` and `packages/`
 
@@ -18,7 +18,7 @@ Life runs on your Mac or Windows PC as a local server paired with your phone app
 | `apps/mac/` | Swift | The macOS launcher and menu-bar host that supervises local processes and updates. |
 | `apps/windows-screen/` | Windows | Windows host helper for screen and desktop features. |
 | `apps/web-relay/` | TypeScript | Passes TLS traffic to a host's public address without decrypting it; TLS ends on your computer. |
-| `apps/push-relay/` | TypeScript | Delivers encrypted push notifications to paired phones. |
+| `apps/push-relay/` | TypeScript | Delivers push tokens, types, priorities and IDs to Apple and Google (plus readable Live Activity text on iPhone). |
 
 ## Server layers (`apps/server/src/`)
 

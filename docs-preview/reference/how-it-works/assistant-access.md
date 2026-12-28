@@ -7,7 +7,7 @@ Claude, ChatGPT and other assistants reach the owner’s computer at a public ad
 
 The owner can connect Life to an assistant such as Claude or ChatGPT. The assistant can then search the owner’s memory and act in Life on the owner’s words.
 
-These assistants call from their makers’ servers, so they need a public web address. Life gives the computer one, such as name.hostedbyme.app. A web relay passes the traffic on without opening it: the encryption ends on the owner’s computer, which alone holds the certificate’s key.
+These assistants call from their makers’ servers, so they need a public web address. Life gives the computer an address under hostedbyme.app. A web relay passes the traffic on without opening it: the encryption ends on the owner’s computer, which alone holds the certificate’s key.
 
 A public address can be found by anyone, so the address gives no access. Each assistant must be approved with a code that lasts 5 minutes and works once, and the owner can revoke it at any time.
 
@@ -25,7 +25,7 @@ The address is created after a phone (iPhone or Android) is paired. New addresse
 
 2. **Name of the address** (Outside service): The web relay checks the proof and reserves a name: a random one, or one the owner chose.
 
-   Life’s developer runs the web relay, on Fly. It refuses names that look like a sign-in page or another company. A name is never given to a second computer. It allows 10 new names a week in total, and its operator can retire one.
+   Life’s developer runs the web relay, on Fly. It refuses names that look like a sign-in page or another company. A name stays reserved for its owner, who can move it to a new computer during a planned move. It allows 10 new names a week in total, and its operator can retire one.
 
    The relay writes a DNS record that lets only this computer’s Let’s Encrypt account obtain a certificate for the name. It stores the name, the computer’s id, that account and dates, never an IP address.
 

@@ -3,13 +3,13 @@ title: Memory files
 description: What are the files and their formats?
 ---
 
-Life separates your durable data from rebuildable host state. Your data lives in a local Git repository (`OWNER_DATA_DIR`, by default `~/Life` in a checkout or inside the app's data folder) with no remote; rebuildable indexes, caches and logs live in `LIFE_STATE_DIR`.
+Life separates your durable data from host state. `LIFE_OWNER_DATA_DIR` chooses the data folder (in a checkout it defaults to a folder named `Life` in your home directory), kept in a local Git repository with no remote. Host state lives in `LIFE_STATE_DIR`.
 
-Every stored record is UTF-8 plain text (JSON Lines, YAML or Markdown) validated by a Zod schema in `apps/server/src/records/`. Times are ISO 8601 with an offset, and local dates follow your time-zone log (`memory/zones.jsonl`).
+The directory and memory include Markdown, YAML, JSON and JSON Lines validated by Zod schemas in `apps/server/src/records/`. Logs grow by appending records, while generated files can be replaced. Times are ISO 8601 with an offset, and local dates follow your time-zone log (`memory/zones.jsonl`).
 
 ## Directory files (`truth/`)
 
-Only you write `truth/`, either directly or through `change_directory_entry`.
+You can change the directory directly or through `change_directory_entry`. A connected assistant can also use that tool in your name.
 
 | Path | Format | What it holds |
 | --- | --- | --- |
@@ -19,17 +19,18 @@ Only you write `truth/`, either directly or through `change_directory_entry`.
 | `truth/areas.yaml` | YAML | Your life areas and their ids. |
 | `truth/projects/<id>.md` | Markdown with frontmatter | Each project's status, area, people, chats, repos and notes. |
 
-## Append-only memory (`memory/`)
+## Memory logs and generated pages (`memory/`)
 
-Life treats `memory/` as append-only. Deletions and corrections append a record to `memory/corrections.jsonl` and are applied at read time; existing lines are not rewritten.
+Memory logs grow by appending records, while generated files (pages, situations, communication styles and appointments) can be replaced as Life rebuilds them. Deletions and corrections append a record to `memory/corrections.jsonl` and are applied at read time.
 
 | Path | Format | What it holds |
 | --- | --- | --- |
 | `memory/units/YYYY-MM-DD.jsonl` | JSONL | Deterministic daily units from chats, mail, notes, voice and other sources. |
 | `memory/episodes/YYYY-MM-DD.jsonl` | JSONL | Daily episodes produced from units. |
-| `memory/observations/YYYY-MM-DD.jsonl` | JSONL | Extracted facts, to-dos, promises and quotes linked to sources. |
+| `memory/observations/YYYY-MM.jsonl` | JSONL | The month's extracted facts, to-dos, promises and quotes linked to sources. |
 | `memory/pages/people/<slug>.md`, `memory/pages/areas/<slug>.md` | Markdown | Cited summary pages for people and areas. |
 | `memory/situations/<slug>.json` | JSON | Current situation summaries for people and organizations. |
+| `memory/project-situations/<id>.json` | JSON | Current summary for a project. |
 | `memory/communication-styles/` | JSON | Per-person and per-chat writing style profiles. |
 | `memory/matter-log.jsonl` | JSONL | Event log for matters and their working notes. |
 | `memory/requests-for-owner.jsonl` | JSONL | Cards waiting on your decision and their answers. |
@@ -43,9 +44,9 @@ Life treats `memory/` as append-only. Deletions and corrections append a record 
 
 Raw imported assistant exports (Claude and ChatGPT) are kept untouched in `imports/<source>/` beside `memory/`.
 
-## Rebuildable host state (`LIFE_STATE_DIR`)
+## Host state (`LIFE_STATE_DIR`)
 
-Files under `LIFE_STATE_DIR` are local to the host and are not committed to your data repository.
+Host state is local to the computer and is not committed to your data repository. It includes rebuildable indexes as well as agent records and installed plugins; keep it when moving Life.
 
 | Path | Format | What it holds |
 | --- | --- | --- |

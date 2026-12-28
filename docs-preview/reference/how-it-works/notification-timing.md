@@ -1,11 +1,11 @@
 ---
 title: "When a request notifies the owner"
-description: "Every request is in the app at once. Fixed rules decide whether the phone also notifies, and when."
+description: "Most requests appear in the app once Life checks them. Fixed rules decide whether the phone also notifies, and when."
 ---
 
-Every request is in the app at once. Fixed rules decide whether the phone also notifies, and when.
+Most requests appear in the app once Life checks them. Fixed rules decide whether the phone also notifies, and when.
 
-An agent that needs the owner writes a request. The request always appears in the app. This page is about the notification: now, later, or never.
+An agent that needs the owner writes a request. Most requests appear in the app as soon as Life checks them, even if the notification waits; if the check cannot run, a request can take ten minutes to appear, and an inline Face ID check already on screen can stay out of the list. This page is about the notification: now, later, or never.
 
 An agent cannot know that the owner is in a meeting, and it may think its own question is urgent. So the agent only states a wish, and fixed rules decide. No model takes part. The same facts always give the same result, each decision is stored with its reason, and yesterday can be replayed under another setting.
 
@@ -79,7 +79,7 @@ The default level is “Life decides”. A busy moment delays a notification by 
 
 ## Other paths
 
-- **Request in the app** (Phone): Shows the request as soon as the rules have looked at it once, whatever they decide about the notification.
+- **Request in the app** (Phone): Shows most requests once the rules check them (or after 10 minutes if the check cannot run); inline Face ID holds stay hidden.
 
    A hold delays only the notification. The owner who opens the app sees everything that waits.
 

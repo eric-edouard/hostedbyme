@@ -1,15 +1,15 @@
 ---
 title: "Private notifications"
-description: "Apple and the push relay carry only a type and a random-looking number. The iPhone fetches the real words from the owner's computer."
+description: "Ordinary notifications send ids, not words; the phone fetches the text over an encrypted link. iPhone Live Activities send readable text."
 ---
 
-Apple and the push relay carry only a type and a random-looking number. The iPhone fetches the real words from the owner's computer.
+Ordinary notifications send ids, not words; the phone fetches the text over an encrypted link. iPhone Live Activities send readable text.
 
-A useful notification shows the real question or the whole draft. But on an iPhone every notification from outside passes through Apple, and most installations of Life also use a small shared service, the push relay.
+A useful notification shows the real question or the whole draft. On both iPhone and Android, remote pushes pass through Apple or Google and usually Life's push relay.
 
-So Life sends no words. The push carries a type, a loudness and a number that means nothing outside the owner's computer. The iPhone starts a small part of the Life app, which connects to the computer over the encrypted link, asks for the request with that number, and writes the text on the phone. If the computer cannot be reached in time, a general text is shown.
+So ordinary pushes carry no words: only the phone token, a type, a priority level and an id that means nothing outside the owner's computer. The phone connects to the computer over the encrypted link, fetches the request with that id, and writes the text locally. If the computer cannot be reached in time, a general text is shown.
 
-There is one exception, chosen for its usefulness: the Live Activity. For a question the owner asked by “Hey Life” or typed in the app, its current state passes the relay and Apple as readable text. It can be turned off in iOS. This page describes the iPhone: the Android app creates its notifications on the phone, from what it reads from the computer, without a push service.
+There is one exception on iPhone: the Live Activity. For a question the owner asked by “Hey Life” or typed in the app, its current state passes the relay and Apple as readable text, including working agents' titles, steps and providers. Turning off Live Activities hides them on the iPhone, though updates may still leave the computer for a while.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Anotification-privacy).
 
@@ -81,6 +81,6 @@ There is one exception, chosen for its usefulness: the Live Activity. For a ques
 
    It contains the question, the latest step, the first line of the answer or the reason it ended, and up to three working agents with task title, step and provider. Each text is cut at 300 characters, or 80 for an agent. Questions from Siri or from other apps are not included.
 
-   Updates are sent on changes and every 5 minutes as a sign of life. After about 11 minutes without news, the phone says “No news from your computer”. Before each push, the voice server checks that the phone is still paired; if it cannot check, it sends nothing. The iOS switch for Life's Live Activities stops these texts.
+   Updates are sent on changes and every 5 minutes as a sign of life. After about 11 minutes without news, the phone says “No news from your computer”. Before each push, the voice server checks that the phone is still paired; if it cannot check, it sends nothing. Turning off Live Activities in iOS hides them on the iPhone, though updates may still leave the computer for a while.
 
 Next: [How it works and maps](/docs-preview/reference/how-it-works-and-maps).

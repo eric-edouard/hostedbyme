@@ -31,7 +31,7 @@ Tap the microphone in Ask Life or a chat composer. Your phone transcribes on the
 
 A pendant that is recording can also record and transcribe what you dictate. Pause it before you dictate something private. Unfinished dictation audio stays on your phone for up to 7 days.
 
-On iPhone, **“Hey Life” questions** in **Settings**, **Pendant**, **Speech to text** chooses whether your computer or the cloud transcribes these questions. Android lists the setting, but does not use it yet.
+On iPhone, **“Hey Life” questions** in **Settings**, **Pendant**, **Speech to text** chooses whether your computer or the cloud transcribes these questions. The default is your computer. Android lists the setting, but does not use it yet.
 
 ## Privacy and security
 

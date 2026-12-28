@@ -19,7 +19,7 @@ By default, Life reads the last 7 days of your enabled sources into memory. You 
 
 Conversations about your life become memory. Opening a matched conversation still shows the full thread, including assistant replies.
 
-Chat attachments also enter memory: documents and PDFs extract text locally, while chat photos and the first 4 pages of scanned PDFs are described once by your fast AI model.
+Chat attachments also enter memory: documents and PDFs extract text locally, chat photos and the first 4 pages of scanned PDFs are described once by your fast AI model, and chat voice notes follow **Speech to text**, so some or all of their audio can go to the cloud.
 
 ## What history and imports cost
 
@@ -33,7 +33,7 @@ Reading months or years of history uses significant AI quota.
 
 - Reads: Enabled sources back to your **History** date, imported ChatGPT and Claude exports, and chat attachments.
 - Stored: Imported exports stay on your computer and are not rewritten or deleted without your approval. Original `.zip` files stay where you saved them.
-- Leaves your computer: History and import text goes to your chosen **History AI** or **Memory AI** provider. Chat photos and the first 4 pages of scanned PDFs go once to your AI provider.
+- Leaves your computer: History and import text goes to your chosen **History AI** or **Memory AI** provider. Chat photos and the first 4 pages of scanned PDFs go once to your AI provider. Chat voice notes follow **Speech to text**, so some or all of their audio can go to the cloud.
 - Who approves: You confirm **History** date changes and run imports yourself.
 - Turn it off: Move **History** forward, lower **Spending limit**, or turn off the source in **Settings**, **Privacy**, **Data sources**.
 - Limits: Life's secret filter does not inspect images or scanned PDF pages sent for description.

@@ -2,151 +2,150 @@
 
 ## Get started
 
-- [Introduction](https://hostedbyme.app/docs-preview): What is Life, and where do I start?
-- [Requirements and costs](https://hostedbyme.app/docs-preview/get-started/requirements-and-costs): What computer, phone and AI account do I need, and what does it cost?
-- [Install on Mac](https://hostedbyme.app/docs-preview/get-started/install-on-mac): How do I install Life on a Mac, and which permissions does it ask for?
-- [Install on Windows](https://hostedbyme.app/docs-preview/get-started/install-on-windows): How do I install Life on Windows, and what does the unsigned app warning mean?
-- [Install on iPhone](https://hostedbyme.app/docs-preview/get-started/install-on-iphone): How do I install the app with TestFlight and pair it?
-- [Install on Android](https://hostedbyme.app/docs-preview/get-started/install-on-android): How do I install the APK and pair the phone?
-- [Platform differences](https://hostedbyme.app/docs-preview/get-started/platform-differences): Which features work on Mac, Windows, iPhone and Android?
+- [Introduction](https://hostedbyme.app/docs-preview/index.md): What is Life, and where do I start?
+- [Requirements and costs](https://hostedbyme.app/docs-preview/get-started/requirements-and-costs.md): What computer, phone and AI account do I need, and what does it cost?
+- [Install on Mac](https://hostedbyme.app/docs-preview/get-started/install-on-mac.md): How do I install Life on a Mac, and which permissions does it ask for?
+- [Install on Windows](https://hostedbyme.app/docs-preview/get-started/install-on-windows.md): How do I install Life on Windows, and what does the unsigned app warning mean?
+- [Install on iPhone](https://hostedbyme.app/docs-preview/get-started/install-on-iphone.md): How do I install the app with TestFlight and pair it?
+- [Install on Android](https://hostedbyme.app/docs-preview/get-started/install-on-android.md): How do I install the APK and pair the phone?
+- [Platform differences](https://hostedbyme.app/docs-preview/get-started/platform-differences.md): Which features work on Mac, Windows, iPhone and Android?
 
 ## Privacy and security
 
-- [Overview](https://hostedbyme.app/docs-preview/privacy-and-security/overview): What does Life protect against, what does it not, and what do I do if I lose a phone or computer?
-- [What leaves your computer](https://hostedbyme.app/docs-preview/privacy-and-security/what-leaves-your-computer): Which services receive data, including usage and error reports, and how do I turn each one off?
-- [Storage and encryption](https://hostedbyme.app/docs-preview/privacy-and-security/storage-and-encryption): Where is each kind of data stored, and is it encrypted?
-- [Agent limits and approvals](https://hostedbyme.app/docs-preview/privacy-and-security/agent-limits-and-approvals): What can agents do alone, and what needs my approval?
-- [Remote access and public links](https://hostedbyme.app/docs-preview/privacy-and-security/remote-access-and-public-links): What can a relay, a paired app, another Life or anyone with a link see?
-- [Deletion and retention](https://hostedbyme.app/docs-preview/privacy-and-security/deletion-and-retention): What does deleting remove, and what remains?
+- [Overview](https://hostedbyme.app/docs-preview/privacy-and-security/overview.md): What does Life protect against, what does it not, and what do I do if I lose a phone or computer?
+- [What leaves your computer](https://hostedbyme.app/docs-preview/privacy-and-security/what-leaves-your-computer.md): Which services receive data, including usage and error reports, and how do I turn each one off?
+- [Storage and encryption](https://hostedbyme.app/docs-preview/privacy-and-security/storage-and-encryption.md): Where is each kind of data stored, and is it encrypted?
+- [Agent limits and approvals](https://hostedbyme.app/docs-preview/privacy-and-security/agent-limits-and-approvals.md): What can agents do alone, and what needs my approval?
+- [Remote access and public links](https://hostedbyme.app/docs-preview/privacy-and-security/remote-access-and-public-links.md): What can a relay, a paired app, another Life or anyone with a link see?
+- [Deletion and retention](https://hostedbyme.app/docs-preview/privacy-and-security/deletion-and-retention.md): What does deleting remove, and what remains?
 
 ## Use Life
 
 ### Ask Life
 
-- [Ask a question](https://hostedbyme.app/docs-preview/ask-life/ask-a-question): What can I ask, attach, share and follow up on?
-- [Hey Life and dictation](https://hostedbyme.app/docs-preview/ask-life/hey-life-and-dictation): How do I ask by voice, and whose voice does Life accept?
-- [Siri, widgets and Live Activities](https://hostedbyme.app/docs-preview/ask-life/siri-widgets-and-live-activities): How do I use Life without opening the app?
+- [Ask a question](https://hostedbyme.app/docs-preview/ask-life/ask-a-question.md): What can I ask, attach, share and follow up on?
+- [Hey Life and dictation](https://hostedbyme.app/docs-preview/ask-life/hey-life-and-dictation.md): How do I ask by voice, and whose voice does Life accept?
+- [Siri, widgets and Live Activities](https://hostedbyme.app/docs-preview/ask-life/siri-widgets-and-live-activities.md): How do I use Life without opening the app?
 
 ### Messaging
 
-- [Connect a network](https://hostedbyme.app/docs-preview/messaging/connect-a-network): How do I link WhatsApp, LINE, Instagram, Messenger, LinkedIn or Telegram, and what is the risk to my account?
-- [iMessage](https://hostedbyme.app/docs-preview/messaging/imessage): What can Life read and do in iMessage?
-- [Read and reply](https://hostedbyme.app/docs-preview/messaging/read-and-reply): What can I do in a chat, and what differs by network?
-- [Chat filters](https://hostedbyme.app/docs-preview/messaging/chat-filters): Why is a chat missing from my list, and how do I bring it back?
-- [Approve and send a message](https://hostedbyme.app/docs-preview/messaging/approve-and-send-a-message): What happens between a draft and a sent message?
-- [Writing style and translation](https://hostedbyme.app/docs-preview/messaging/writing-style-and-translation): How does Life write like me, and translate chats?
-- [Deleted and edited messages](https://hostedbyme.app/docs-preview/messaging/deleted-and-edited-messages): Which deleted messages does Life keep, and which does it miss?
+- [Connect a network](https://hostedbyme.app/docs-preview/messaging/connect-a-network.md): How do I link WhatsApp, LINE, Instagram, Messenger, LinkedIn or Telegram, and what is the risk to my account?
+- [iMessage](https://hostedbyme.app/docs-preview/messaging/imessage.md): What can Life read and do in iMessage?
+- [Read and reply](https://hostedbyme.app/docs-preview/messaging/read-and-reply.md): What can I do in a chat, and what differs by network?
+- [Chat filters](https://hostedbyme.app/docs-preview/messaging/chat-filters.md): Why is a chat missing from my list, and how do I bring it back?
+- [Approve and send a message](https://hostedbyme.app/docs-preview/messaging/approve-and-send-a-message.md): What happens between a draft and a sent message?
+- [Writing style and translation](https://hostedbyme.app/docs-preview/messaging/writing-style-and-translation.md): How does Life write like me, and translate chats?
+- [Deleted and edited messages](https://hostedbyme.app/docs-preview/messaging/deleted-and-edited-messages.md): Which deleted messages does Life keep, and which does it miss?
 
 ### Voice and recordings
 
-- [Set up a pendant](https://hostedbyme.app/docs-preview/voice-and-recordings/set-up-a-pendant): How do I connect a pendant and check that it records?
-- [Record and replay](https://hostedbyme.app/docs-preview/voice-and-recordings/record-and-replay): How do I pause, handle consent and play a recording again?
-- [Transcription and speakers](https://hostedbyme.app/docs-preview/voice-and-recordings/transcription-and-speakers): Where is speech transcribed, and how are speakers recognized?
+- [Set up a pendant](https://hostedbyme.app/docs-preview/voice-and-recordings/set-up-a-pendant.md): How do I connect a pendant and check that it records?
+- [Record and replay](https://hostedbyme.app/docs-preview/voice-and-recordings/record-and-replay.md): How do I pause, handle consent and play a recording again?
+- [Transcription and speakers](https://hostedbyme.app/docs-preview/voice-and-recordings/transcription-and-speakers.md): Where is speech transcribed, and how are speakers recognized?
 
 ### Sources
 
-- [Choose sources](https://hostedbyme.app/docs-preview/sources/choose-sources): What can Life read, and how do I turn a source off?
-- [Mail, calendar, notes and calls](https://hostedbyme.app/docs-preview/sources/mail-calendar-notes-and-calls): How does Life read each one, and when do I need my own Google client?
-- [Photos, health and places](https://hostedbyme.app/docs-preview/sources/photos-health-and-places): What does Life read about photos, sleep, workouts and places?
-- [Screen Time and screen words](https://hostedbyme.app/docs-preview/sources/screen-time-and-screen-words): What does Life keep about app use and the words on my screen, and what does it skip?
-- [History and imports](https://hostedbyme.app/docs-preview/sources/history-and-imports): How far back does Life read, how do I import exports, and what does it cost?
+- [Choose sources](https://hostedbyme.app/docs-preview/sources/choose-sources.md): What can Life read, and how do I turn a source off?
+- [Mail, calendar, notes and calls](https://hostedbyme.app/docs-preview/sources/mail-calendar-notes-and-calls.md): How does Life read each one, and when do I need my own Google client?
+- [Photos, health and places](https://hostedbyme.app/docs-preview/sources/photos-health-and-places.md): What does Life read about photos, sleep, workouts and places?
+- [Screen Time and screen words](https://hostedbyme.app/docs-preview/sources/screen-time-and-screen-words.md): What does Life keep about app use and the words on my screen, and what does it skip?
+- [History and imports](https://hostedbyme.app/docs-preview/sources/history-and-imports.md): How far back does Life read, how do I import exports, and what does it cost?
 
 ### Memory
 
-- [Search](https://hostedbyme.app/docs-preview/memory/search): How do I find something, and does search leave my computer?
-- [People and organizations](https://hostedbyme.app/docs-preview/memory/people-and-organizations): How does Life match one person across apps?
-- [Areas, projects and add-ons](https://hostedbyme.app/docs-preview/memory/areas-projects-and-add-ons): How does Life organize what it knows, and what do the optional add-ons write about people?
-- [Correct, hide or delete](https://hostedbyme.app/docs-preview/memory/correct-hide-or-delete): How do I fix or remove something, and what stays on disk?
+- [Search](https://hostedbyme.app/docs-preview/memory/search.md): How do I find something, and does search leave my computer?
+- [People and organizations](https://hostedbyme.app/docs-preview/memory/people-and-organizations.md): How does Life match one person across apps?
+- [Areas, projects and add-ons](https://hostedbyme.app/docs-preview/memory/areas-projects-and-add-ons.md): How does Life organize what it knows, and what do the optional add-ons write about people?
+- [Correct, hide or delete](https://hostedbyme.app/docs-preview/memory/correct-hide-or-delete.md): How do I fix or remove something, and what stays on disk?
 
 ### Matters and plans
 
-- [Matters](https://hostedbyme.app/docs-preview/matters-and-plans/matters): How does Life track something until it is finished?
-- [Requests and undo](https://hostedbyme.app/docs-preview/matters-and-plans/requests-and-undo): What does Life ask me to decide, including payments, and what can I undo?
-- [To-dos, reminders and calendar](https://hostedbyme.app/docs-preview/matters-and-plans/to-dos-reminders-and-calendar): Where does Life write to-dos and events?
-- [Notifications](https://hostedbyme.app/docs-preview/matters-and-plans/notifications): When does Life notify me, and who can read the text?
+- [Matters](https://hostedbyme.app/docs-preview/matters-and-plans/matters.md): How does Life track something until it is finished?
+- [Requests and undo](https://hostedbyme.app/docs-preview/matters-and-plans/requests-and-undo.md): What does Life ask me to decide, including payments, and what can I undo?
+- [To-dos, reminders and calendar](https://hostedbyme.app/docs-preview/matters-and-plans/to-dos-reminders-and-calendar.md): Where does Life write to-dos and events?
+- [Notifications](https://hostedbyme.app/docs-preview/matters-and-plans/notifications.md): When does Life notify me, and who can read the text?
 
 ### Agents and AI
 
-- [Automation level](https://hostedbyme.app/docs-preview/agents-and-ai/automation-level): What does Life start by itself, and how do I make it wait until I ask?
-- [Standing instructions](https://hostedbyme.app/docs-preview/agents-and-ai/standing-instructions): Which of my rules does code enforce, and which does the AI follow?
-- [Agents](https://hostedbyme.app/docs-preview/agents-and-ai/agents): How do I give an agent work and stop it, and what can it not be stopped from doing?
-- [AI models and spending](https://hostedbyme.app/docs-preview/agents-and-ai/ai-models-and-spending): Which AI reads my data, and how do I limit spending?
-- [Website sign-in](https://hostedbyme.app/docs-preview/agents-and-ai/website-sign-in): How does an agent use a site without seeing my password?
-- [Publish a web page](https://hostedbyme.app/docs-preview/agents-and-ai/publish-a-web-page): Who can open a page Life publishes, and how do I take it down?
+- [Automation level](https://hostedbyme.app/docs-preview/agents-and-ai/automation-level.md): What does Life start by itself, and how do I make it wait until I ask?
+- [Standing instructions](https://hostedbyme.app/docs-preview/agents-and-ai/standing-instructions.md): Which of my rules does code enforce, and which does the AI follow?
+- [Agents](https://hostedbyme.app/docs-preview/agents-and-ai/agents.md): How do I give an agent work and stop it, and what can it not be stopped from doing?
+- [AI models and spending](https://hostedbyme.app/docs-preview/agents-and-ai/ai-models-and-spending.md): Which AI reads my data, and how do I limit spending?
+- [Website sign-in](https://hostedbyme.app/docs-preview/agents-and-ai/website-sign-in.md): How does an agent use a site without seeing my password?
+- [Publish a web page](https://hostedbyme.app/docs-preview/agents-and-ai/publish-a-web-page.md): Who can open a page Life publishes, and how do I take it down?
 
 ### Control your computer
 
-- [Screen and clipboard](https://hostedbyme.app/docs-preview/control-your-computer/screen-and-clipboard): How do I use my computer from my phone?
-- [Unlock your Mac](https://hostedbyme.app/docs-preview/control-your-computer/unlock-your-mac): How does unlocking from the phone work?
-- [Run as administrator](https://hostedbyme.app/docs-preview/control-your-computer/run-as-administrator): How do I approve one administrator command?
+- [Screen and clipboard](https://hostedbyme.app/docs-preview/control-your-computer/screen-and-clipboard.md): How do I use my computer from my phone?
+- [Unlock your Mac](https://hostedbyme.app/docs-preview/control-your-computer/unlock-your-mac.md): How does unlocking from the phone work?
+- [Run as administrator](https://hostedbyme.app/docs-preview/control-your-computer/run-as-administrator.md): How do I approve one administrator command?
 
 ## Run Life
 
 ### Devices and connections
 
-- [Pair or remove a device](https://hostedbyme.app/docs-preview/devices-and-connections/pair-or-remove-a-device): How do I add a phone or Mac, or remove one I lost?
-- [Connect ChatGPT or Claude](https://hostedbyme.app/docs-preview/devices-and-connections/connect-chatgpt-or-claude): How do I give another assistant access to Life, and remove it?
-- [Connect another Life](https://hostedbyme.app/docs-preview/devices-and-connections/connect-another-life): How do two people connect their Lives, limit what is shared, and disconnect?
-- [Add a second Mac](https://hostedbyme.app/docs-preview/devices-and-connections/add-a-second-mac): How does a second Mac send its photos and screen words?
-- [Install a plugin](https://hostedbyme.app/docs-preview/devices-and-connections/install-a-plugin): How do I review what a plugin can do, install it and remove it?
+- [Pair or remove a device](https://hostedbyme.app/docs-preview/devices-and-connections/pair-or-remove-a-device.md): How do I add a phone or Mac, or remove one I lost?
+- [Connect ChatGPT or Claude](https://hostedbyme.app/docs-preview/devices-and-connections/connect-chatgpt-or-claude.md): How do I give another assistant access to Life, and remove it?
+- [Connect another Life](https://hostedbyme.app/docs-preview/devices-and-connections/connect-another-life.md): How do two people connect their Lives, limit what is shared, and disconnect?
+- [Add a second Mac](https://hostedbyme.app/docs-preview/devices-and-connections/add-a-second-mac.md): How does a second Mac send its photos and screen words?
+- [Install a plugin](https://hostedbyme.app/docs-preview/devices-and-connections/install-a-plugin.md): How do I review what a plugin can do, install it and remove it?
 
 ### Maintenance
 
-- [Settings](https://hostedbyme.app/docs-preview/maintenance/settings): What does each setting do, including keeping the computer awake?
-- [Updates](https://hostedbyme.app/docs-preview/maintenance/updates): How do updates work, and how do I turn off checks?
-- [Back up and restore](https://hostedbyme.app/docs-preview/maintenance/back-up-and-restore): What is backed up, and what is not?
-- [Move to a new computer](https://hostedbyme.app/docs-preview/maintenance/move-to-a-new-computer): How do I move Life, with or without the old computer?
-- [Troubleshooting](https://hostedbyme.app/docs-preview/maintenance/troubleshooting): Why is Life offline, stuck or missing data?
+- [Settings](https://hostedbyme.app/docs-preview/maintenance/settings.md): What does each setting do, including keeping the computer awake?
+- [Updates](https://hostedbyme.app/docs-preview/maintenance/updates.md): How do updates work, and how do I turn off checks?
+- [Back up and restore](https://hostedbyme.app/docs-preview/maintenance/back-up-and-restore.md): What is backed up, and what is not?
+- [Move to a new computer](https://hostedbyme.app/docs-preview/maintenance/move-to-a-new-computer.md): How do I move Life, with or without the old computer?
+- [Troubleshooting](https://hostedbyme.app/docs-preview/maintenance/troubleshooting.md): Why is Life offline, stuck or missing data?
 
 ## Reference
 
-- [How it works and maps](https://hostedbyme.app/docs-preview/reference/how-it-works-and-maps): Where are the interactive maps and the 35 step-by-step mechanism pages? Each one is also linked from the page it explains.
-- [MCP tools](https://hostedbyme.app/docs-preview/reference/mcp-tools): Which tools exist, and which ones can write? Generated from code.
-- [Plugin API](https://hostedbyme.app/docs-preview/reference/plugin-api): How do I build a plugin, and what can it declare and call? Generated from code.
-- [Memory files](https://hostedbyme.app/docs-preview/reference/memory-files): What are the files and their formats?
-- [Architecture](https://hostedbyme.app/docs-preview/reference/architecture): How is the code organized?
-- [Contributing](https://hostedbyme.app/docs-preview/reference/contributing): How do I build, test and submit a change?
+- [How it works and maps](https://hostedbyme.app/docs-preview/reference/how-it-works-and-maps.md): Where are the interactive maps and the 35 step-by-step mechanism pages? Each one is also linked from the page it explains.
+- [MCP tools](https://hostedbyme.app/docs-preview/reference/mcp-tools.md): Which tools exist, and which ones can write? Generated from code.
+- [Plugin API](https://hostedbyme.app/docs-preview/reference/plugin-api.md): How do I build a plugin, and what can it declare and call? Generated from code.
+- [Memory files](https://hostedbyme.app/docs-preview/reference/memory-files.md): What are the files and their formats?
+- [Architecture](https://hostedbyme.app/docs-preview/reference/architecture.md): How is the code organized?
+- [Contributing](https://hostedbyme.app/docs-preview/reference/contributing.md): How do I build, test and submit a change?
 
 ## Other
 
-- [What an agent may do](https://hostedbyme.app/docs-preview/reference/how-it-works/agent-limits): Gives each turn full or read-only access, keeps agents from writing as the owner to Life, and states what it cannot prevent.
-- [How an agent works and waits](https://hostedbyme.app/docs-preview/reference/how-it-works/agent-work): An agent works in separate runs, called turns. Between them no model runs: code waits for an event, a date or the owner.
-- [AI accounts and models](https://hostedbyme.app/docs-preview/reference/how-it-works/ai-models): Which AI company reads what, on whose account, and what happens at a limit or a failure.
-- [From a question to an answer](https://hostedbyme.app/docs-preview/reference/how-it-works/answer): A question typed or spoken on the phone becomes an answer with checked parts and links to its sources.
-- [Draft, approval and one send](https://hostedbyme.app/docs-preview/reference/how-it-works/approved-send): Sends one draft into one chat after the owner approves the exact version shown, once, and never repeats it.
-- [Assistant access](https://hostedbyme.app/docs-preview/reference/how-it-works/assistant-access): Claude, ChatGPT and other assistants reach the owner’s computer at a public address, after the owner approves each one.
-- [How Life decides what to do](https://hostedbyme.app/docs-preview/reference/how-it-works/attention): A model judges what a message or recording means for the owner. Code decides what may start, with which access and at what cost.
-- [Encrypted backups and restore](https://hostedbyme.app/docs-preview/reference/how-it-works/backups): Encrypts a daily copy of Life on the computer, stores it in a folder the owner chose, and restores it elsewhere.
-- [From a plan to the calendar](https://hostedbyme.app/docs-preview/reference/how-it-works/calendar-plans): A plan agreed in a chat or email becomes one event in the owner's Google calendar, and an event the owner deletes stays deleted.
-- [Photos, documents and voice notes](https://hostedbyme.app/docs-preview/reference/how-it-works/chat-files): How the content of a photo, a document or a voice note in a chat becomes words that Life can search and use.
-- [Deletion and correction](https://hostedbyme.app/docs-preview/reference/how-it-works/deletion): Hides what the owner deletes everywhere in Life, by adding one record. The original words stay in the source app, archive and backups.
-- [Dictation](https://hostedbyme.app/docs-preview/reference/how-it-works/dictation): Speech becomes text in a field of the iPhone app: the iPhone hears it, and the paired computer helps when the iPhone is unsure.
-- [From a day to cited facts](https://hostedbyme.app/docs-preview/reference/how-it-works/facts): Reads the day's conversations with a model and stores short facts. Code keeps a fact only if its quote is found in the source.
-- [Hey Life](https://hostedbyme.app/docs-preview/reference/how-it-works/hey-life): From “Hey Life” said near the pendant to one checked request and its answer, by a fast path and a slower one.
-- [Reading past months](https://hostedbyme.app/docs-preview/reference/how-it-works/history): Reads the owner's older messages and imported archives a week at a time, the newest month first, within the limits the owner set.
-- [Who is who](https://hostedbyme.app/docs-preview/reference/how-it-works/identity): How Life decides that a number, a chat name, a mail address and a voice belong to one person, and who is close to the owner.
-- [How Life keeps running](https://hostedbyme.app/docs-preview/reference/how-it-works/keep-running): What happens when a program of Life crashes, the computer sleeps or the internet is gone.
-- [How Life keeps a matter true](https://hostedbyme.app/docs-preview/reference/how-it-works/matters): Records what is open for the owner, from the words that prove it, and corrects it until it ends.
-- [How messages arrive](https://hostedbyme.app/docs-preview/reference/how-it-works/messages-in): How messages from WhatsApp, LINE, iMessage, Gmail and others reach Life, and why a message its sender deleted can still be read.
-- [Private notifications](https://hostedbyme.app/docs-preview/reference/how-it-works/notification-privacy): Apple and the push relay carry only a type and a random-looking number. The iPhone fetches the real words from the owner's computer.
-- [When a request notifies the owner](https://hostedbyme.app/docs-preview/reference/how-it-works/notification-timing): Every request is in the app at once. Fixed rules decide whether the phone also notifies, and when.
-- [Pages and situations](https://hostedbyme.app/docs-preview/reference/how-it-works/pages): Writes lasting pages and short current summaries from stored facts. Every sentence must name the fact or event it comes from.
-- [Connection to the pendant](https://hostedbyme.app/docs-preview/reference/how-it-works/pendant-link): How the iPhone finds the pendant, connects again without a tap, and repairs a connection that stopped working.
-- [Private connection](https://hostedbyme.app/docs-preview/reference/how-it-works/private-connection): The phone reaches the owner’s computer from any network over an encrypted link that only a paired phone can open.
-- [Published pages](https://hostedbyme.app/docs-preview/reference/how-it-works/published-pages): An agent makes a web page, the owner asks to publish it, and the owner's own computer serves it at a stable link.
-- [Signed, verifiable releases](https://hostedbyme.app/docs-preview/reference/how-it-works/releases): How a merged change becomes a tested, signed release, and how a user or the app can check it.
-- [Computer control](https://hostedbyme.app/docs-preview/reference/how-it-works/screen-control): The owner sees and controls their Mac or PC from their phone, over the private link, while a sign on it says so.
-- [Words on the screen](https://hostedbyme.app/docs-preview/reference/how-it-works/screen-words): What Life keeps from the computer's screen, what it leaves out, and who can read it. Off by default.
-- [Security and privacy](https://hostedbyme.app/docs-preview/reference/how-it-works/security): Where the owner's data is stored, every kind of path out of the computer, and the protection on each path.
-- [Speaker recognition](https://hostedbyme.app/docs-preview/reference/how-it-works/speakers): How Life separates the voices in a recording, recognizes known people, and asks the owner about the rest.
-- [The to-do list](https://hostedbyme.app/docs-preview/reference/how-it-works/to-do-list): Life and the owner change the same list in Apple Reminders or Google Tasks, and Life can tell whose change it was.
-- [Transcription](https://hostedbyme.app/docs-preview/reference/how-it-works/transcription): How sound recorded by the pendant becomes a stored conversation with words, times and speakers.
-- [Updates without losing data](https://hostedbyme.app/docs-preview/reference/how-it-works/updates): Installs a new version, copies each store before converting it, and never puts an old app back on converted data.
-- [Website sign-in](https://hostedbyme.app/docs-preview/reference/how-it-works/website-sign-in): The owner signs in to a website for one task. The agent can then read that site and is never given the password.
-- [Style and language of a message](https://hostedbyme.app/docs-preview/reference/how-it-works/writing-style): Drafts follow the way the owner writes to that person, and the phone translates the owner's words into the language of the chat.
+- [What an agent may do](https://hostedbyme.app/docs-preview/reference/how-it-works/agent-limits.md): Gives each turn full or read-only access, keeps agents from writing as the owner to Life, and states what it cannot prevent.
+- [How an agent works and waits](https://hostedbyme.app/docs-preview/reference/how-it-works/agent-work.md): An agent works in separate runs, called turns. Between them no model runs: code waits for an event, a date or the owner.
+- [AI accounts and models](https://hostedbyme.app/docs-preview/reference/how-it-works/ai-models.md): Which AI company reads what, on whose account, and what happens at a limit or a failure.
+- [From a question to an answer](https://hostedbyme.app/docs-preview/reference/how-it-works/answer.md): A question typed or spoken on the phone becomes an answer with checked parts and links to its sources.
+- [Draft, approval and one send](https://hostedbyme.app/docs-preview/reference/how-it-works/approved-send.md): Sends one draft into one chat after the owner or a connected assistant approves the exact version shown, once, and never repeats it.
+- [Assistant access](https://hostedbyme.app/docs-preview/reference/how-it-works/assistant-access.md): Claude, ChatGPT and other assistants reach the owner’s computer at a public address, after the owner approves each one.
+- [How Life decides what to do](https://hostedbyme.app/docs-preview/reference/how-it-works/attention.md): A model judges what a message or recording means for the owner. Code decides what may start, with which access and at what cost.
+- [Encrypted backups and restore](https://hostedbyme.app/docs-preview/reference/how-it-works/backups.md): Encrypts a daily copy of Life on the computer, stores it in a folder the owner chose, and restores it elsewhere.
+- [From a plan to the calendar](https://hostedbyme.app/docs-preview/reference/how-it-works/calendar-plans.md): A plan agreed in a chat or email becomes one event in the owner's Google calendar, and an event the owner deletes stays deleted.
+- [Photos, documents and voice notes](https://hostedbyme.app/docs-preview/reference/how-it-works/chat-files.md): How the content of a photo, a document or a voice note in a chat becomes words that Life can search and use.
+- [Deletion and correction](https://hostedbyme.app/docs-preview/reference/how-it-works/deletion.md): Hides what the owner deletes everywhere in Life, by adding one record. The original words stay in the source app, archive and backups.
+- [Dictation](https://hostedbyme.app/docs-preview/reference/how-it-works/dictation.md): Speech becomes text in a field of the iPhone app: the iPhone hears it, and the paired computer helps when the iPhone is unsure.
+- [From a day to cited facts](https://hostedbyme.app/docs-preview/reference/how-it-works/facts.md): Reads the day's conversations with a model and stores short facts. Code keeps a fact only if its quote is found in the source.
+- [Hey Life](https://hostedbyme.app/docs-preview/reference/how-it-works/hey-life.md): From “Hey Life” said near the pendant to one checked request and its answer, by a fast path and a slower one.
+- [Reading past months](https://hostedbyme.app/docs-preview/reference/how-it-works/history.md): Reads the owner's older messages and imported archives a week at a time, the newest month first, within the limits the owner set.
+- [Who is who](https://hostedbyme.app/docs-preview/reference/how-it-works/identity.md): How Life decides that a number, a chat name, a mail address and a voice belong to one person, and who is close to the owner.
+- [How Life keeps running](https://hostedbyme.app/docs-preview/reference/how-it-works/keep-running.md): What happens when a program of Life crashes, the computer sleeps or the internet is gone.
+- [How Life keeps a matter true](https://hostedbyme.app/docs-preview/reference/how-it-works/matters.md): Records what is open for the owner, from the words that prove it, and corrects it until it ends.
+- [How messages arrive](https://hostedbyme.app/docs-preview/reference/how-it-works/messages-in.md): How messages from WhatsApp, LINE, iMessage, Gmail and others reach Life, and why a message its sender deleted can still be read.
+- [Private notifications](https://hostedbyme.app/docs-preview/reference/how-it-works/notification-privacy.md): Ordinary notifications send ids, not words; the phone fetches the text over an encrypted link. iPhone Live Activities send readable text.
+- [When a request notifies the owner](https://hostedbyme.app/docs-preview/reference/how-it-works/notification-timing.md): Most requests appear in the app once Life checks them. Fixed rules decide whether the phone also notifies, and when.
+- [Pages and situations](https://hostedbyme.app/docs-preview/reference/how-it-works/pages.md): Writes lasting pages and short current summaries from stored facts. Code checks the sources for each generated line or section.
+- [Connection to the pendant](https://hostedbyme.app/docs-preview/reference/how-it-works/pendant-link.md): How the iPhone finds the pendant, connects again without a tap, and repairs a connection that stopped working.
+- [Private connection](https://hostedbyme.app/docs-preview/reference/how-it-works/private-connection.md): The phone reaches the owner’s computer from any network over an encrypted link that only a paired phone can open.
+- [Published pages](https://hostedbyme.app/docs-preview/reference/how-it-works/published-pages.md): An agent makes a web page, the owner asks to publish it, and the owner's own computer serves it at a stable link.
+- [Signed, verifiable releases](https://hostedbyme.app/docs-preview/reference/how-it-works/releases.md): How a merged change becomes a tested, signed release, and how a user or the app can check it.
+- [Computer control](https://hostedbyme.app/docs-preview/reference/how-it-works/screen-control.md): The owner sees and controls their Mac or PC from their phone, over the private link, while a sign on it says so.
+- [Words on the screen](https://hostedbyme.app/docs-preview/reference/how-it-works/screen-words.md): What Life keeps from the computer's screen, what it leaves out, and who can read it. Off by default.
+- [Security and privacy](https://hostedbyme.app/docs-preview/reference/how-it-works/security.md): Where the owner's data is stored, every kind of path out of the computer, and the protection on each path.
+- [Speaker recognition](https://hostedbyme.app/docs-preview/reference/how-it-works/speakers.md): How Life separates the voices in a recording, recognizes known people, and asks the owner about the rest.
+- [The to-do list](https://hostedbyme.app/docs-preview/reference/how-it-works/to-do-list.md): Life and the owner change the same list in Apple Reminders or Google Tasks, and Life can tell whose change it was.
+- [Transcription](https://hostedbyme.app/docs-preview/reference/how-it-works/transcription.md): How sound recorded by the pendant becomes a stored conversation with words, times and speakers.
+- [Updates without losing data](https://hostedbyme.app/docs-preview/reference/how-it-works/updates.md): Installs a new version, copies each store before converting it, and never puts an old app back on converted data.
+- [Website sign-in](https://hostedbyme.app/docs-preview/reference/how-it-works/website-sign-in.md): The owner signs in to a website for one task. The agent can then read that site and is never given the password.
+- [Style and language of a message](https://hostedbyme.app/docs-preview/reference/how-it-works/writing-style.md): Drafts follow the way the owner writes to that person, and the phone translates the owner's words into the language of the chat.
 
 ## Agent resources
 
 - [llms-full.txt](https://hostedbyme.app/docs-preview/llms-full.txt): The full Markdown of every page in one file.
-- [Page Markdown](https://hostedbyme.app/docs-preview/index.md): Append `.md` to any page URL to fetch that page as raw Markdown.
 - [Sitemap](https://hostedbyme.app/docs-preview/sitemap.xml): Every indexable page URL with its last-modified date.

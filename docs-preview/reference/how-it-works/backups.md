@@ -5,9 +5,9 @@ description: "Encrypts a daily copy of Life on the computer, stores it in a fold
 
 Encrypts a daily copy of Life on the computer, stores it in a folder the owner chose, and restores it elsewhere.
 
-The backup is optional and off until the owner chooses a folder during setup. The folder usually belongs to a cloud drive, such as iCloud Drive. Life encrypts everything before writing it there, so the cloud company stores files it cannot read.
+The backup is optional and off until the owner chooses a folder during setup or starts a backup from an iPhone. The folder usually belongs to a cloud drive, such as iCloud Drive. Life encrypts everything before writing it there, so the cloud company stores files it cannot read.
 
-The key is made on the computer and shown to the owner during setup. Life keeps a copy on that computer, and does not put it in the backup. If the computer is lost and the owner did not save the key, nobody can open the backup.
+The key is made on the computer and shown to the owner during setup. Life keeps a copy on that computer, and does not put it in the backup. An iPhone keeps its recovery key in Keychain and can sync it through iCloud Keychain; the owner can show it again after authenticating. Without a saved copy of the key, nobody can open the backup.
 
 The memory and the voice recordings are saved by two separate runs into the same encrypted backup. The daily backup leaves out sign-in keys, so a restored computer must sign in and pair again.
 
@@ -17,7 +17,7 @@ The same backup moves Life to another computer. “Move to another computer…�
 
 ## Steps
 
-1. **Folder choice** (You): Chooses a cloud folder during setup. Without a choice, there is no backup outside this computer.
+1. **Folder choice** (You): Chooses a cloud folder during setup or starts backup from an iPhone. Without a choice, there is no outside backup.
 
    On a Mac, setup offers iCloud Drive, Google Drive and OneDrive when they are installed. On Windows, it offers OneDrive and Google Drive. The first one found is preselected. Another folder can be chosen with a command.
 
@@ -27,7 +27,7 @@ The same backup moves Life to another computer. “Move to another computer…�
 
    The key is made from 32 random bytes. Life stores it in a file that only the owner's computer account may read, because the daily run needs it.
 
-   Setup shows the key until the owner chooses “I saved it”, then no longer shows it. The key is not in the backup itself, and the developer has no copy. It should be saved somewhere other than this computer.
+   Setup shows the key until the owner chooses “I saved it”. An iPhone keeps its recovery key in Keychain (with optional iCloud Keychain sync) and can show it again after authenticating. The key is not in the backup itself, and the developer has no copy.
 
 3. **Daily copy of the memory** (Computer): Copies the memory, settings, agent work and saved chats to a temporary folder, once a day.
 

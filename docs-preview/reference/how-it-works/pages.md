@@ -1,13 +1,13 @@
 ---
 title: "Pages and situations"
-description: "Writes lasting pages and short current summaries from stored facts. Every sentence must name the fact or event it comes from."
+description: "Writes lasting pages and short current summaries from stored facts. Code checks the sources for each generated line or section."
 ---
 
-Writes lasting pages and short current summaries from stored facts. Every sentence must name the fact or event it comes from.
+Writes lasting pages and short current summaries from stored facts. Code checks the sources for each generated line or section.
 
-The owner gets a page about each important person and each area of life, and a short text about the current state of a person, an organization or a project. Any sentence can be traced to the facts behind it, and from there to the original words.
+The owner gets a page about each important person and each area of life, and a short text about the current state of a person, an organization or a project. Each generated line or section cites the facts or events behind it.
 
-A summary that is rewritten again and again slowly moves away from the truth. Life prevents this in two ways. A page keeps its existing lines word for word, and the model may only propose changes for new facts. A situation is written again from the evidence, and never from its previous version. In both cases, code removes a sentence that names no valid source.
+A summary that is rewritten again and again slowly moves away from the truth. Life prevents this in two ways. A page keeps its existing lines word for word, and the model may only propose changes for new facts. A situation is written from current evidence; for the owner's own summary, Life can show earlier wording from today and keep parts whose evidence still holds. In both cases, code drops any line or section that names no valid source.
 
 Pages are written only in the nightly run. Situations are updated every half hour. When nothing changed, no model is called. When the AI subscription's allowance is nearly used, the pages wait.
 
@@ -59,9 +59,9 @@ The personal add-ons (views and health, relationships, personas, histories) are 
 
    Code makes a fingerprint of the evidence. If it is the same as last time, the present text stays and no model is called. Facts that the owner called wrong are included with the owner's words, so that the mistake is not repeated.
 
-8. **Text of the situation** (Outside service): A model writes what is true now, from the evidence only. It does not see its previous text.
+8. **Text of the situation** (Outside service): Writes what is true now from current evidence. For the owner's summary, it can keep earlier parts from today.
 
-   Starting again each time prevents an old mistake from being copied into the next version. The model names a source for each part, and can link to the people and matters it was shown.
+   Starting from current evidence prevents old mistakes from being copied forward. For the owner's own summary, Life can show earlier wording from today and keep parts whose evidence still holds. The model names a source for each part, and can link to the people and matters it was shown.
 
 9. **Check of each part** (Computer): Removes a part without a valid source, with a quote that cannot be found, or with a number its source does not contain.
 

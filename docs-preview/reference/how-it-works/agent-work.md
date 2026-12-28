@@ -17,7 +17,7 @@ Life does not run the models itself. It includes its own copy of the T3 server, 
 
 1. **Ask Life session** (Computer): Answers the owner in one continuing conversation, and gives longer work to a registered agent.
 
-   This session starts a turn only on the owner's words. After a turn that ended well, it stays loaded for 20 minutes, so that the next question starts faster. It stays loaded only if nothing in it could still act by itself. Later, the same conversation is loaded again, which takes longer.
+   This session starts a turn on the owner's words, or on a request passed to Ask Life by a connected assistant in the owner's name. After a turn that ended well, it stays loaded for 20 minutes, so that the next question starts faster. It stays loaded only if nothing in it could still act by itself. Later, the same conversation is loaded again, which takes longer.
 
    A new session starts when the old one is lost, full, or may contain words the owner deleted. It then receives the last 12 exchanges and the open work.
 
@@ -65,7 +65,7 @@ Life does not run the models itself. It includes its own copy of the T3 server, 
 
    The owner's answer, words or requested change make a turn due immediately. For other events, code waits until nothing new came for 60 seconds, 10 minutes at most, and normally leaves 10 minutes after the last turn. Several messages then cause one turn.
 
-   If the owner is handling the matter, only the owner's words start a turn.
+   If the owner is handling the matter, only the owner's words (or a request passed by a connected assistant) start a turn.
 
 ## Other paths
 

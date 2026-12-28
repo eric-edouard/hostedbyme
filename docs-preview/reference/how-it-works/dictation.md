@@ -21,11 +21,11 @@ This exists in the iPhone app only. The Android app has no microphone in its fie
 
    Two kinds of field exist. The large message fields, for Ask Life, chats and drafts, also keep a saved copy of the sound after a failure. Other fields, such as goals, instructions and searches, do not.
 
-   A press shorter than 0.3 seconds starts a recording that goes on until the next tap. A longer press records while the button is held. Sliding up 56 points while holding sends the text once the words arrive. Password fields have no microphone, so a secret is never spoken.
+   A press shorter than 0.3 seconds starts a recording that goes on until the next tap. A longer press records while the button is held. Sliding up 56 points while holding sends the text once the words arrive. Password fields have no microphone; take care with secrets spoken into other fields.
 
-2. **Recording** (Phone): The iPhone records up to 10 minutes, and excludes the same speech from the pendant's transcription.
+2. **Recording** (Phone): The iPhone records up to 10 minutes, and leaves marked dictation out of its pendant speech upload.
 
-   The pendant hears the owner dictate too. Before the microphone opens, the iPhone stores this time range, with 2 seconds added on each side, and leaves it out of the pendant speech it uploads. “Hey Life” is ignored during that time. The pendant's untouched backup still keeps the sound.
+   The pendant hears the owner dictate too. Before the microphone opens, the iPhone stores this time range, with 2 seconds added on each side, and leaves it out of the pendant speech it uploads. “Hey Life” is ignored during that time. The raw recording still keeps the sound, and the voice server does not exclude phone dictation again if speech gets through.
 
    In the message fields the sound is also written to a file on the iPhone while the owner speaks. It is deleted when the words are in the field, when the owner discards it, or after 7 days. A crash or a lost connection therefore does not lose the speech. The file is not part of the iCloud backup.
 

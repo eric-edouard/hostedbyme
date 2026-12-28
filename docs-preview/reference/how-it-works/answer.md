@@ -43,7 +43,7 @@ This page describes the iPhone app.
 
    After an answer, the session can stay ready for 20 minutes, so that the next question starts faster. It is kept only when nothing in it can still act by itself.
 
-   Life does not prescribe the steps. The instructions ask for the answer first, for links to the evidence, and for a clear statement of what is unknown. The session can also change things in Life, but only on the owner's words.
+   Life does not prescribe the steps. The instructions ask for the answer first, for links to the evidence, and for a clear statement of what is unknown. The session can also change things in Life on the owner's words, or on a request passed by a connected assistant in the owner's name.
 
 5. **Memory search and reads** (Computer): Searches facts, recordings, chats, mail and notes by words and by meaning. Each result has an id that opens it.
 

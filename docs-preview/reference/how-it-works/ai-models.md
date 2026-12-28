@@ -43,7 +43,7 @@ The default is Claude at the lightest level. Memory work on a subscription adds 
 
    On a subscription, one setting covers almost all memory work. “Economy” is the default: Haiku with Claude, or GPT-6.1 Sol at low effort with Codex. “Balanced” means Sonnet or medium effort, “High” means Opus or high effort.
 
-   On OpenRouter, DeepSeek V4.1 Flash is the default zero-data-retention model, and the owner can pick another zero-data-retention model from the catalog, excluding Anthropic and OpenAI. Only the amount of reasoning changes by step: facts and episodes use little, because a test found about as many correct facts and only about half as many wrong ones as with much reasoning, and pages use much.1 Flash that is changed to refuse less.
+   On OpenRouter, DeepSeek V4.1 Flash is the default zero-data-retention model. The owner can pick another model from the catalog, excluding Anthropic and OpenAI; models marked “May keep a copy” or “Couldn’t check” may allow their hosts to retain what they receive. Only the amount of reasoning changes by step: facts and episodes use little, because a test found about as many correct facts and only about half as many wrong ones as with much reasoning, and pages use much.1 Flash that is changed to refuse less.
 
    One task cannot wait: finding the end of a “Hey Life” request. It always uses the fastest level. The model that grades Life's tests has its own fixed level, so that results stay comparable.
 
@@ -63,11 +63,11 @@ The default is Claude at the lightest level. Memory work on a subscription adds 
 
    The next host always belongs to the same service.
 
-7. **OpenRouter** (Outside service): openrouter.ai passes the call to DeepInfra, or to Morph if that fails, with the demand to keep nothing.
+7. **OpenRouter** (Outside service): openrouter.ai routes each call to a model host; by default Life asks for hosts that keep nothing.
 
-   OpenRouter receives the instructions, the text and the images, and passes them to the host. Every request demands zero data retention and refuses the collection of data. Only hosts that OpenRouter lists as keeping no data are used. Life relies on that list; it cannot look inside a host.
+   OpenRouter receives the instructions, the text and the images, and passes them to a host. Life normally asks OpenRouter to use hosts that keep nothing. If the owner picks a model marked “May keep a copy” or “Couldn’t check”, its host may keep what it receives. Life relies on OpenRouter's list; it cannot look inside a host.
 
-   DeepInfra and Morph are the built-in choice. If the owner chooses a routing preference such as “Fastest”, Life reads OpenRouter's public list, at most once an hour, and picks other hosts for the same model. Without the list, “Fastest” uses Modal and Fireworks first. Reading the list sends no key and no personal data.
+   The hosts depend on the model and routing choice. DeepInfra and Morph are the built-in default for Flash; if the owner picks another model or routing preference such as “Fastest”, Life reads OpenRouter's public list, at most once an hour, and selects matching hosts. Reading the list sends no key and no personal data.
 
 8. **Check of the reply** (Computer): A reply must be complete, readable data. With a key, it must also come from the host that was asked.
 

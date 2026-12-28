@@ -7,11 +7,11 @@ Hides what the owner deletes everywhere in Life, by adding one record. The origi
 
 The owner can remove a message, a whole conversation, a fact or a few words from what Life knows. Life then stops showing it, searching it and using it. The owner can also correct a fact, or hide a whole source.
 
-Life's memory files are only added to, never rewritten. One deletion can also concern many other records: the message, the facts taken from it, a matter, a to-do item, a summary. Editing them one by one could miss some. Life therefore adds a single record that says what is deleted, and every part of Life that reads memory applies it.
+Life's memory logs are append-only, though generated files can be replaced as they are rebuilt. One deletion can also concern many other records: the message, the facts taken from it, a matter, a to-do item, a summary. Editing them one by one could miss some. Life therefore adds a single record that says what is deleted, and every part of Life that reads memory applies it.
 
 This is not an erasure of the original. The words remain in the app they came from, in Life's message archive, in the recordings, and in the history and backups of the data folder. No part of Life removes them there.
 
-Nothing is deleted without a preview first. Only the owner can delete: a request from an agent is refused.
+Nothing is deleted without a preview first. The owner or a connected assistant can preview and confirm an ordinary deletion; only the owner's phone can remove a line saved directly, and a request from a paired agent is refused.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Adeletion).
 
@@ -35,13 +35,13 @@ Nothing is deleted without a preview first. Only the owner can delete: a request
 
    If the line contained the deleted words, the deletion itself would keep them in memory. The fingerprint is enough to check later that the text at that position is still the same.
 
-   Asking twice for the same deletion adds nothing. Right after the line is written, open owner requests about the content are withdrawn, and its to-do items are removed from the owner's list.
+   Asking twice for the same deletion adds nothing. Right after the line is written, open owner requests about the content are withdrawn, and Life tries to remove linked to-do items. A to-do can remain, and an enabled computer alert may email its title.
 
-5. **Applied at every reading** (Computer): Each part of Life that shows, searches or uses memory leaves out what is deleted and blanks the words that were cut.
+5. **Applied at every reading** (Computer): Readers apply the deletion record to hide deleted items and blank cut words; generated files may be rebuilt.
 
-   Because the rule is applied when something is read, it works at once and for every screen, tool and agent. No file has to be rewritten first.
+   Because the rule is applied when something is read, it takes effect across screens, tools and agents without editing logs, and generated files are replaced as Life rebuilds them.
 
-   Words are blanked only if the text at that position still matches the fingerprint. A phone without a connection learns about the deletion the next time it refreshes.
+   Words are blanked only if the text at that position still matches the fingerprint. An offline phone learns about the deletion when it reconnects.
 
 6. **Texts made from it** (Computer): Hides summaries that were written from the deleted words, until a new version is written without them.
 

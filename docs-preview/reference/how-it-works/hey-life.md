@@ -9,9 +9,9 @@ The owner says “Hey Life” and a request near the pendant. The phone shows th
 
 The hard part is a microphone that stays on among other people. Life must know that it was called, who spoke, where the request ends and what was said to somebody else. No single test decides all of this. A small model detects the phrase, a voice detector finds silence, a fast AI model reads the meaning, and a speaker check compares the voice.
 
-Two paths carry the same words. The fast path starts verifying the live sound during the quiet confirmation pause and sends as soon as the pause completes. The slower path uses the complete recording. With any doubt the fast path sends nothing and the recording decides. The start time of “Hey Life” lets Life recognise both as one request.
+Two paths carry the same words. The fast path starts verifying the live sound during the quiet confirmation pause and sends as soon as the pause completes. The slower path uses the complete recording. If the wake phrase itself is not confirmed as the owner's voice, the fast path sends nothing and the recording decides. The start time of “Hey Life” lets Life recognise both as one request.
 
-Instant detection is off by default and needs an iPhone or Android phone with a Limitless pendant, or an Omi that streams live. It listens to the pendant, not to the phone's own microphone. Without it, Life still finds “Hey Life” in the recording, later. In both paths only the owner's recognised voice counts, so the owner must first teach Life that voice.
+Instant detection is off by default and needs an iPhone or Android phone with a Limitless pendant, or an Omi that streams live. It listens to the pendant, not to the phone's own microphone. Without it, Life still finds “Hey Life” in the recording, later. By default Life checks that the owner said “Hey Life” and keeps uncertain words after it (holding any outgoing message for Send); “Only my voice, every word” enforces the stricter check.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Ahey-life).
 
@@ -65,15 +65,15 @@ Instant detection is off by default and needs an iPhone or Android phone with a 
 
    A turn is the owner's when the owner is the nearest known person with a likeness of 0.6 or more. For turns under 6 seconds 0.5 is enough, if the next known person is at least 0.1 behind. A turn needs about 1.5 seconds of clean speech. A voice that is more like known strangers is refused.
 
-   From the first “Hey Life”, words that are clearly somebody else's are cut out. One uncertain part refuses the whole request, because it could contain a “don't”. A “Hey Life” by a guest starts nothing. So do missing sound, a language the local model does not know, or no taught voice.
+   By default, Life checks that the owner said “Hey Life” and cuts out words clearly spoken by somebody else, while uncertain words can remain and mark the request partly unconfirmed (an outgoing message then waits for Send). Choosing “Only my voice, every word” refuses the whole request on any uncertain part. A “Hey Life” by a guest starts nothing. So do missing sound, a language the local model does not know, or no taught voice.
 
    The phone waits at most 4 seconds for the answer. A refusal is not an error: the recording still follows. When all transcription is set to the cloud, this check is not available and the recording always decides. See [Speaker recognition](/docs-preview/reference/how-it-works/speakers).
 
-7. **Automatic send** (Phone): The phone sends the verified words with the time of “Hey Life”. In doubt it sends nothing.
+7. **Automatic send** (Phone): The phone sends the checked words with the time of “Hey Life”, marking whether any part stayed unconfirmed.
 
    Only the words returned by the voice check are sent, not the live words on the screen. If the owner started to speak again during the check, the phone drops the result, listens on and checks the longer request at its new end.
 
-   The message carries the start of “Hey Life”, the start and end of the sound, and a mark if the AI model closed the request. These times are how the computer later recognises the same words in the recording.
+   The message carries the start of “Hey Life”, the start and end of the sound, whether the AI model closed the request, and whether uncertain words remained (which keeps any outgoing message as a draft). These times are how the computer later recognises the same words in the recording.
 
    A tap on Send skips the voice check: the tap itself is the approval of the visible words. The × before that cancels the whole request, on the computer too. Once a request was sent, × only drops the words said after it.
 

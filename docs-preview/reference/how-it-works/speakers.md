@@ -9,7 +9,7 @@ Transcripts show names instead of “speaker 1”, and a name given once is used
 
 A voice sounds different in another room, on a phone or in a short sentence, and a wrong name is worse than none. So a name needs two things: enough likeness, and a clear lead over the next person. Everything else stays unnamed or becomes a question for the owner.
 
-Only the owner's answers teach a voice. An automatic match never does, so one mistake cannot strengthen itself.
+Only answers from the owner or a connected assistant teach a voice. An automatic match never does, so one mistake cannot strengthen itself.
 
 Recognition is on by default and runs on the computer. Voice measurements are never sent to a cloud service. On a Mac it needs Apple silicon and macOS 14. The AI guesses are a separate setting, off by default.
 

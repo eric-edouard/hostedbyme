@@ -45,7 +45,7 @@ These limits apply to this route. An agent with full access can also use other p
 
 6. **Exact address check** (Computer): Just before typing, code checks that the page is on the card's exact address and the right field is selected.
 
-   Scheme, host and port must all match. A similar name or another subdomain is not enough. For the whole life of the browser, Life also stops every page of another address and every HTTP request that would send data there. Pictures and scripts from other secure sites may still load.
+   Scheme, host and port must all match. A similar name or another subdomain is not enough. For the whole life of the browser, Life blocks pages and form submissions to other sites. Scripts on the signed-in site can still send information through some HTTPS GET or HEAD background requests, and pictures and scripts from other secure sites may still load.
 
    This has a cost: a site that signs in through a second address, such as a separate login service, does not work. WebSocket connections are outside this guard, as SECURITY.md states: only the site's own scripts can open one.
 

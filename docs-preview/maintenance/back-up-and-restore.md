@@ -24,6 +24,10 @@ Without the recovery key, a backup cannot be opened.
 
 Life keeps 14 daily, 8 weekly and 24 monthly complete snapshots and checks 5% of the stored data after each complete backup. Backups of original voice recordings are kept without a time limit.
 
+## Export
+
+Life has no export to other apps. Your memory is stored as text files on your computer, which you can copy. See [Memory files](/docs-preview/reference/memory-files).
+
 ## Restore
 
 Install Life, choose your backup folder and enter your recovery key. After restoring, sign back in to your AI provider, messaging networks, Google, 1Password and paired devices. To move to a new computer, see [Move to a new computer](/docs-preview/maintenance/move-to-a-new-computer).

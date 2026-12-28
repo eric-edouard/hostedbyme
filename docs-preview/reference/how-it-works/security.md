@@ -17,7 +17,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
 ## Steps
 
-1. **Messaging networks** (Outside service): Deliver messages from other people, and receive only the drafts that the owner approved.
+1. **Messaging networks** (Outside service): Deliver messages and receive approved sends, chat actions and any read receipts or typing signals the owner enabled.
 
    WhatsApp, iMessage, mail and the other networks hold their own copy of each message and apply their own rules. Life reads the networks that the owner connected.
 
@@ -37,7 +37,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
 4. **Keys and sign-ins** (Stored on your computer): Store the computer's secrets in private files outside backups, and the iPhone's secrets in its Keychain.
 
-   On the computer, one list in the code names every secret file and folder: the sign-in keys, the phone connection key, the web address keys and the backup password. On a Mac each file is readable only by the owner's account. Exports and backups leave them out.
+   On the computer, one list in the code names every secret file and folder: the sign-in keys, the phone connection key, the web address keys and the backup password. On a Mac each file is readable only by the owner's account. Daily backups leave them out. A planned move creates a separate encrypted copy carrying the address transfer, non-phone assistant grants and OpenRouter key.
 
    On the iPhone, the pairing secret and saved website logins are in the Keychain. When the owner keeps the computer's password on the iPhone, it is in the Keychain too. Each read needs Face ID or Touch ID, it is never synced, and changing the enrolled faces or fingers makes it unreadable.
 
@@ -47,7 +47,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    Before a memory call, Life removes lines that look like passwords and codes, key blocks, bank account numbers and card numbers. The filter works by pattern and can miss a secret. The model gets no tools, and code checks the quotes in its reply against the source.
 
-   With OpenRouter, Life uses only hosts that OpenRouter lists as keeping no data. See [AI accounts and models](/docs-preview/reference/how-it-works/ai-models).
+   With OpenRouter, Life normally asks for hosts that keep nothing. If the owner picks a model marked “May keep a copy” or “Couldn’t check”, its host may keep what it receives. See [AI accounts and models](/docs-preview/reference/how-it-works/ai-models).
 
 6. **Check of the work's origin** (Computer): Treats messages as data. Work started only by an unknown person's words runs read-only.
 
@@ -65,15 +65,15 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
 8. **The owner's approval** (You): Allows one exact draft to go to one chat, once. Silence never sends.
 
-   The owner sees the recipient and the exact text, then chooses Send. Life checks that the draft is still the same just before sending. If a send ends without a clear result, Life says that it may have gone and does not send again.
+   The owner sees the recipient and the exact text, then chooses Send. Life checks that the draft is still the same just before sending. If a send ends without a clear result, Life says that it may have gone and does not send again. Life can also accept a connected assistant's answer to an ordinary draft.
 
-   There is one shorter form. When the owner explicitly asks Life to send something, that request can count as the approval, unless the owner set Life to always ask or the recipient is not certain. See [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send).
+   There is one shorter form. When the owner explicitly asks Life (or passes the request through a connected assistant to Ask Life) to send something, that request can count as the approval, unless the owner set Life to always ask or the recipient is not certain. See [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send).
 
-9. **Push relay and Apple** (Outside service): Carry a notification's type and id, without its content. The live activity is the one exception.
+9. **Push relay and Apple** (Outside service): Carry a notification's token, type, priority and id to iPhone or Android. iPhone Live Activities also carry readable text.
 
-   A normal notification contains a type from a fixed list, an importance level and a coded id. The iPhone then reads the real text from the computer and writes the notification itself. If it cannot, the owner sees fixed words such as "Life needs your answer".
+   A normal notification carries the phone token, a type from a fixed list, a priority level and a coded id through the relay and Apple or Google. The phone then fetches the real text from the computer over an encrypted connection. If it cannot, the owner sees fixed words such as "Life needs your answer".
 
-   The live activity shows a request's progress on the Lock Screen. It carries the request, the current step, the first line of the answer and the titles and steps of working agents. The push relay and Apple can read these words. The relay keeps none of them. Turning off Live Activities for Life in iOS stops them. See [Private notifications](/docs-preview/reference/how-it-works/notification-privacy).
+   On iPhone, a Live Activity shows a request's progress on the Lock Screen. It carries the request, the current step, the first line of the answer and the titles, steps and providers of working agents. The push relay and Apple can read these words. Turning off Live Activities hides them on the iPhone, though updates may still leave the computer for a while. See [Private notifications](/docs-preview/reference/how-it-works/notification-privacy).
 
 10. **The owner's iPhone** (Phone): Reads from the owner's computer and sends the owner's answers to it, after pairing by QR code.
 
@@ -81,7 +81,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    The chat list's first page is stored encrypted on the iPhone. Removing a lost phone in Settings ends its access to the computer. See [Private connection](/docs-preview/reference/how-it-works/private-connection).
 
-11. **Encrypted iPhone connection** (Outside service): Joins iPhone and computer directly or through a public relay, which cannot read the content.
+11. **Encrypted phone connection** (Outside service): Joins phone and computer directly or through a public relay, which cannot read the content.
 
    The two devices encrypt the traffic with their own keys. When they cannot reach each other directly, a public relay passes on the encrypted bytes.
 
@@ -91,7 +91,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    The computer gets a web address. The web relay reads only which address was requested and passes the encrypted bytes on. The computer alone holds the key that opens them.
 
-   An assistant can read only after the owner pairs it. What it reads then goes to that assistant's company. A web page that the owner asked Life to publish is served at the same address, to anyone who has its link. See [Assistant access](/docs-preview/reference/how-it-works/assistant-access).
+   An assistant can read and report the owner's answers only after the owner pairs it. What it reads then goes to that assistant's company. A web page that the owner asked Life to publish is served at the same address, to anyone who has its link. See [Assistant access](/docs-preview/reference/how-it-works/assistant-access).
 
 13. **Encrypted backup** (Outside service): Stores an encrypted copy in a cloud folder the owner picks. Off until the owner picks one.
 

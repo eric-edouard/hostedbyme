@@ -43,17 +43,17 @@ The check of tool calls is partial. An agent with full access runs with the owne
 
    The check protects Life itself. It names no messaging app, website or mail program.
 
-6. **Call refused** (Computer): Refuses writing to Life as the owner, Life's internal threads, and publishing outside the computer.
+6. **Call refused** (Computer): Refuses specific Life writes and agent-server tools. Cannot stop a full-access agent from publishing elsewhere.
 
-   It refuses writes to Life as the owner, by tool or command, the threads of Life's agent server, a provider's own questions and pages, and helpers using Life's tools. The refusal tells the agent what to do instead.
+   The guard blocks specific Life writes as the owner, by tool or command, the threads of Life's agent server, a provider's own questions and pages, and helpers using Life's tools. The refusal tells the agent what to do instead.
 
-   It does not refuse sending mail or messages. A user who wants that blocked asks for it.
+   It cannot prevent an agent with full computer access from publishing or sending through another program on the computer.
 
-7. **Request to the owner** (Phone): Shows the message as a draft. Life sends exactly that text, once, after the owner approves it.
+7. **Request to the owner** (Phone): Shows the message as a draft. Life sends that exact text once after the owner or a connected assistant approves it.
 
-   The agent submits the request but does not send. The approved send is separate code.
+   The agent submits the request but does not send. The approved send is separate code. Life can also accept a connected assistant's answer to an ordinary draft.
 
-   There is one shorter way: when the owner clearly asks Ask Life to send something, that request can count as the approval. It does not when “Always ask before sending” applies or the recipient is unclear. See [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send).
+   There is one shorter way: when the owner clearly asks Ask Life (or passes the request through a connected assistant) to send something, that request can count as approval. It does not when “Always ask before sending” applies or the recipient is unclear. See [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send).
 
 ## Other paths
 
@@ -71,7 +71,7 @@ The check of tool calls is partial. An agent with full access runs with the owne
 
 - **Call allowed** (Computer): Runs the call, then records the program, files or tool used, without its text or content.
 
-   Calls that only read are not recorded. The record stays on the computer.
+   The guard leaves ordinary reads out of its action record. Life separately logs tool names, timing, argument names and IDs from results. The record stays on the computer.
 
 - **What is not prevented** (Computer): States the limits: with full access, sending, paying or deleting is not stopped by code.
 

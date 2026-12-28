@@ -1,17 +1,17 @@
 ---
 title: "Draft, approval and one send"
-description: "Sends one draft into one chat after the owner approves the exact version shown, once, and never repeats it."
+description: "Sends one draft into one chat after the owner or a connected assistant approves the exact version shown, once, and never repeats it."
 ---
 
-Sends one draft into one chat after the owner approves the exact version shown, once, and never repeats it.
+Sends one draft into one chat after the owner or a connected assistant approves the exact version shown, once, and never repeats it.
 
-Life gives an agent no tool to send a message. It writes a draft, and Life stores it as an owner request tied to one chat or email thread. The iPhone app shows this same stored draft in several places, so changing or answering it in one place changes it everywhere.
+Life gives an agent no tool to send a message. It writes a draft, and Life stores it as an owner request tied to one chat or email thread. The phone app shows this same stored draft in several places, so changing or answering it in one place changes it everywhere.
 
-The answer carries the version of the draft that was on screen. If the text, the recipient or a file has changed since, the answer is refused. Life then checks the chat again, records that the send has started, and hands the message to one channel: a bridge, Messages or Gmail.
+The answer carries the version of the draft that was on screen. If the text, the recipient or a file has changed since, the answer is refused. Life can also accept a connected assistant's answer to an ordinary draft. Life then checks the chat again, records that the send has started, and hands the message to one channel: a bridge, Messages or Gmail.
 
 If the result is uncertain, Life does not send again. A second copy of a message cannot be taken back everywhere, and a missing one can be checked and sent by hand.
 
-There is one shorter way. In the Ask Life conversation, the owner can say “send it” in the same request. Code sends without a second approval only if the recipient is certain and the owner's own words asked for it.
+There is one shorter way. In the Ask Life conversation (or through a connected assistant passing the request to Ask Life), an explicit request to send can count as approval without a second tap if the recipient is certain.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Aapproved-send).
 
@@ -47,7 +47,7 @@ There is one shorter way. In the Ask Life conversation, the owner can say “sen
 
    After an edit by hand, the matter is the owner's to handle: Life starts no new work on it, and an agent cannot replace the edited text.
 
-5. **Approval of one version** (You): Sends the owner's choice together with the version shown on screen. A changed draft is refused.
+5. **Approval of one version** (You): Sends the approval from the app or a connected assistant with the draft version shown. A changed draft is refused.
 
    The version is 16 characters computed from everything that would be sent, and from the options. A translation or the recent messages displayed next to the draft are not part of it.
 
@@ -105,7 +105,7 @@ There is one shorter way. In the Ask Life conversation, the owner can say “sen
 
 - **“Send it” in the conversation** (You): Approves the draft directly when the owner's own words in this request ask Life to send it.
 
-   This works only in the Ask Life conversation: typed, spoken with Hey Life or asked through Siri. The session must quote the owner's words exactly from the current request. An earlier request, a summary or a stopped request does not count. Other agents cannot use it. A connected assistant can give Ask Life the request in the owner's name.
+   This works in the Ask Life conversation: typed, spoken with Hey Life, asked through Siri, or passed to Ask Life by a connected assistant in the owner's name. The session must quote the words from the current request. An earlier request, a summary or a stopped request does not count. Other agents cannot use it.
 
    Code also requires a certain recipient, one plain way to send, no email copy to other people, no edit by hand, and no standing instruction to always ask before sending.
 

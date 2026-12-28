@@ -7,7 +7,7 @@ Life's source repository is private today. This page covers how someone with rep
 
 ## Prerequisites and setup
 
-You need Git and Bun (`1.5.0` in `package.json`). Work in an isolated clone or worktree without personal data, account tokens or signing keys. Tests use synthetic fixtures in `apps/server/src/test-data/` and never read `~/Life`.
+Install Git and Bun `1.5.0`. Generating the iOS project also needs XcodeGen. Use an isolated checkout without personal data, tokens or signing keys. The server test harness uses synthetic fixtures in `apps/server/src/test-data/`.
 
 ```sh
 git switch -c my-change

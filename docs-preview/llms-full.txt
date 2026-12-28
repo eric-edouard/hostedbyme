@@ -275,7 +275,7 @@ Memory, messaging, voice and agents work on Mac and Windows, with an iPhone or a
 | Live progress on the lock screen | Live Activities | Ongoing notification |
 | Recovery key in the phone's cloud keychain | Yes, with iCloud Keychain on | No |
 
-These settings are not on Android yet: **“Hey Life” questions**, **Upload reminder** and **Light brightness**.
+Android lists **“Hey Life” questions**, **Upload reminder** and **Light brightness**, but does not use them yet.
 
 Next: [Privacy and security overview](/docs-preview/privacy-and-security/overview).
 
@@ -304,7 +304,7 @@ Life keeps your memory on your computer and encrypts traffic between your comput
 
 ## If you lose your phone
 
-1. On another paired device, open **Settings**, **Security**, **Connected apps** and remove the phone. Its access to Life ends, and any screen control stops.
+1. On another paired device, open **Settings**, **Security**, **Connected apps** and remove the phone. Its access to Life ends, and any screen control stops. Notifications without your text can still reach it for a while.
 2. Lock or erase it with Find My or Find My Device. Notifications already shown on it stay until then.
 3. Change your Mac password if you saved it on the phone.
 
@@ -651,7 +651,7 @@ Tap the microphone in Ask Life or a chat composer. Your phone transcribes on the
 
 A pendant that is recording can also record and transcribe what you dictate. Pause it before you dictate something private. Unfinished dictation audio stays on your phone for up to 7 days.
 
-On iPhone, **“Hey Life” questions** in **Settings**, **Pendant**, **Speech to text** chooses whether your computer or the cloud transcribes these questions. Android lists the setting, but does not use it yet.
+On iPhone, **“Hey Life” questions** in **Settings**, **Pendant**, **Speech to text** chooses whether your computer or the cloud transcribes these questions. The default is your computer. Android lists the setting, but does not use it yet.
 
 ## Privacy and security
 
@@ -1239,7 +1239,7 @@ By default, Life reads the last 7 days of your enabled sources into memory. You 
 
 Conversations about your life become memory. Opening a matched conversation still shows the full thread, including assistant replies.
 
-Chat attachments also enter memory: documents and PDFs extract text locally, while chat photos and the first 4 pages of scanned PDFs are described once by your fast AI model.
+Chat attachments also enter memory: documents and PDFs extract text locally, chat photos and the first 4 pages of scanned PDFs are described once by your fast AI model, and chat voice notes follow **Speech to text**, so some or all of their audio can go to the cloud.
 
 ## What history and imports cost
 
@@ -1253,7 +1253,7 @@ Reading months or years of history uses significant AI quota.
 
 - Reads: Enabled sources back to your **History** date, imported ChatGPT and Claude exports, and chat attachments.
 - Stored: Imported exports stay on your computer and are not rewritten or deleted without your approval. Original `.zip` files stay where you saved them.
-- Leaves your computer: History and import text goes to your chosen **History AI** or **Memory AI** provider. Chat photos and the first 4 pages of scanned PDFs go once to your AI provider.
+- Leaves your computer: History and import text goes to your chosen **History AI** or **Memory AI** provider. Chat photos and the first 4 pages of scanned PDFs go once to your AI provider. Chat voice notes follow **Speech to text**, so some or all of their audio can go to the cloud.
 - Who approves: You confirm **History** date changes and run imports yourself.
 - Turn it off: Move **History** forward, lower **Spending limit**, or turn off the source in **Settings**, **Privacy**, **Data sources**.
 - Limits: Life's secret filter does not inspect images or scanned PDF pages sent for description.
@@ -1603,7 +1603,7 @@ After changing the level, you can undo it to restore the previous switches unles
 Customize each switch in **Settings**, **Automation**, **Agents and apps**:
 
 - **Automatic work**: turns background agent work on or off. When off, Life does not draft replies on its own. Turn off **New to-dos** separately.
-- **Start only when I ask** (on Android: **Only when asked**): stops Life from starting background work on its own while keeping agents available when you ask.
+- **Start only when I ask** (on Android it is also called **Only when asked**, like the level above): stops Life from starting background work on its own while keeping agents available when you ask.
 - **Draft replies**: lets Life prepare reply drafts for incoming chats.
 - **New to-dos**: lets Life add important to-dos it hears you say, without asking. It skips shared lists. If you remove one, Life stops adding them until you turn this on again.
 
@@ -2109,14 +2109,14 @@ Next: [Connect ChatGPT or Claude](/docs-preview/devices-and-connections/connect-
 # Install a plugin
 Source: https://hostedbyme.app/docs-preview/devices-and-connections/install-a-plugin
 
-Plugins add data sources, read-only tools, card actions, annotations, payment trackers or to-do backends from a local folder on your computer. Life does not download plugins over the network, and installed plugins stay disabled until you approve them.
+Plugins add data sources, read-only tools, card actions, annotations or payment trackers from a local folder on your computer. Life does not download plugins over the network. Plugins installed with the CLI stay disabled until you approve them, though a valid folder placed directly in the plugins folder can run at the next start without a card.
 
 ## Review a plugin first
 
 Before installing, read the plugin's manifest and code:
 
 - Mode: runs inside Life's process or as a separate subprocess on your computer.
-- Capabilities: which features it adds (sources, tools, actions, events, annotations, payments or to-do list).
+- Capabilities: which features it adds (sources, tools, actions, events, annotations or payments).
 - Permissions: which memory areas it asks to read, whether it uses a data folder, which secrets it asks for and which network hosts it declares. Declared network hosts are informational; the OS does not block other hosts.
 
 ## Install and approve
@@ -2139,7 +2139,7 @@ Turn a plugin off in **Settings** or run `bun life plugin disable <id>`. Remove 
 - Reads: Declared memory areas (up to 64 KB per read, respecting hidden sources and chat allowlists), plus any local files your computer user can access.
 - Stored: Plugin code, settings, data and secrets stay on your computer. Plugin secrets are excluded from backups.
 - Leaves your computer: Life does not fetch plugins, but plugin code can contact any network host.
-- Who approves: You, on the command line, on the approval card, and on each action card. A connected assistant can answer these cards in your name.
+- Who approves: You, on the command line, on the approval card, and on each action card (a folder placed directly in the plugins folder can run at the next start without a card). A connected assistant can answer these cards in your name.
 - Turn it off: Disable in **Settings**, or run `bun life plugin disable <id>` or `bun life plugin remove <id> --purge-data`.
 - Limits: Plugins are not sandboxed. Both in-process and subprocess plugins run as your computer user and can read files or contact the network beyond what the manifest declares.
 
@@ -2166,9 +2166,9 @@ Shown when a pendant is paired. More controls live under **Voice and alerts**.
 
 | Setting | What it changes |
 | --- | --- |
-| **Light brightness** | How bright the pendant's recording light glows (iPhone only) |
+| **Light brightness** | How bright the pendant's recording light glows (not used on Android yet) |
 | **Speech to text** | Transcribes recordings on your computer, in the cloud, or hybrid |
-| **“Hey Life” questions** | Where "Hey Life" clips are transcribed (iPhone only) |
+| **“Hey Life” questions** | Where "Hey Life" clips are transcribed (not used on Android yet) |
 | **Transcribe audio** | Turns audio transcription on or off |
 | **Hey Life** | Listens for "Hey Life" spoken requests |
 | **Speaker names** | Turns speaker recognition on or off |
@@ -2219,7 +2219,7 @@ More controls live under **Alerts and wording**.
 | **Interruptions** | Minimum importance needed for Life to notify you |
 | **Low battery alert** | Pendant battery percentage that triggers a warning |
 | **Full storage alert** | Pendant storage percentage that triggers a warning |
-| **Upload reminder** | Minutes before reminding you to open Life to upload (iPhone only) |
+| **Upload reminder** | Minutes before reminding you to open Life to upload (not used on Android yet) |
 | **Deadline margin** | Hours before a deadline that a card alerts you |
 | **Computer alerts** | Email address for nightly reports and computer alerts |
 | **Notification wording** | Controls how much detail appears in notifications |
@@ -2368,6 +2368,10 @@ Without the recovery key, a backup cannot be opened.
 
 Life keeps 14 daily, 8 weekly and 24 monthly complete snapshots and checks 5% of the stored data after each complete backup. Backups of original voice recordings are kept without a time limit.
 
+## Export
+
+Life has no export to other apps. Your memory is stored as text files on your computer, which you can copy. See [Memory files](/docs-preview/reference/memory-files).
+
 ## Restore
 
 Install Life, choose your backup folder and enter your recovery key. After restoring, sign back in to your AI provider, messaging networks, Google, 1Password and paired devices. To move to a new computer, see [Move to a new computer](/docs-preview/maintenance/move-to-a-new-computer).
@@ -2489,7 +2493,7 @@ Life publishes three interactive maps and 35 step-by-step mechanism pages genera
 | [How messages arrive](/docs-preview/reference/how-it-works/messages-in) | How messages from WhatsApp, LINE, iMessage, Gmail and others reach Life, and why a message its sender deleted can still be read. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Amessages-in) |
 | [Photos, documents and voice notes](/docs-preview/reference/how-it-works/chat-files) | How the content of a photo, a document or a voice note in a chat becomes words that Life can search and use. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Achat-files) |
 | [Who is who](/docs-preview/reference/how-it-works/identity) | How Life decides that a number, a chat name, a mail address and a voice belong to one person, and who is close to the owner. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Aidentity) |
-| [Pages and situations](/docs-preview/reference/how-it-works/pages) | Writes lasting pages and short current summaries from stored facts. Every sentence must name the fact or event it comes from. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Apages) |
+| [Pages and situations](/docs-preview/reference/how-it-works/pages) | Writes lasting pages and short current summaries from stored facts. Code checks the sources for each generated line or section. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Apages) |
 | [Deletion and correction](/docs-preview/reference/how-it-works/deletion) | Hides what the owner deletes everywhere in Life, by adding one record. The original words stay in the source app, archive and backups. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Adeletion) |
 | [Reading past months](/docs-preview/reference/how-it-works/history) | Reads the owner's older messages and imported archives a week at a time, the newest month first, within the limits the owner set. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Ahistory) |
 
@@ -2501,8 +2505,8 @@ Life publishes three interactive maps and 35 step-by-step mechanism pages genera
 | [How Life keeps a matter true](/docs-preview/reference/how-it-works/matters) | Records what is open for the owner, from the words that prove it, and corrects it until it ends. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Amatters) |
 | [From a question to an answer](/docs-preview/reference/how-it-works/answer) | A question typed or spoken on the phone becomes an answer with checked parts and links to its sources. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Aanswer) |
 | [How an agent works and waits](/docs-preview/reference/how-it-works/agent-work) | An agent works in separate runs, called turns. Between them no model runs: code waits for an event, a date or the owner. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Aagent-work) |
-| [When a request notifies the owner](/docs-preview/reference/how-it-works/notification-timing) | Every request is in the app at once. Fixed rules decide whether the phone also notifies, and when. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Anotification-timing) |
-| [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send) | Sends one draft into one chat after the owner approves the exact version shown, once, and never repeats it. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Aapproved-send) |
+| [When a request notifies the owner](/docs-preview/reference/how-it-works/notification-timing) | Most requests appear in the app once Life checks them. Fixed rules decide whether the phone also notifies, and when. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Anotification-timing) |
+| [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send) | Sends one draft into one chat after the owner or a connected assistant approves the exact version shown, once, and never repeats it. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Aapproved-send) |
 | [Style and language of a message](/docs-preview/reference/how-it-works/writing-style) | Drafts follow the way the owner writes to that person, and the phone translates the owner's words into the language of the chat. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Awriting-style) |
 | [From a plan to the calendar](/docs-preview/reference/how-it-works/calendar-plans) | A plan agreed in a chat or email becomes one event in the owner's Google calendar, and an event the owner deletes stays deleted. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Acalendar-plans) |
 | [The to-do list](/docs-preview/reference/how-it-works/to-do-list) | Life and the owner change the same list in Apple Reminders or Google Tasks, and Life can tell whose change it was. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Ato-do-list) |
@@ -2515,7 +2519,7 @@ Life publishes three interactive maps and 35 step-by-step mechanism pages genera
 | --- | --- | --- |
 | [Security and privacy](/docs-preview/reference/how-it-works/security) | Where the owner's data is stored, every kind of path out of the computer, and the protection on each path. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Asecurity) |
 | [What an agent may do](/docs-preview/reference/how-it-works/agent-limits) | Gives each turn full or read-only access, keeps agents from writing as the owner to Life, and states what it cannot prevent. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Aagent-limits) |
-| [Private notifications](/docs-preview/reference/how-it-works/notification-privacy) | Apple and the push relay carry only a type and a random-looking number. The iPhone fetches the real words from the owner's computer. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Anotification-privacy) |
+| [Private notifications](/docs-preview/reference/how-it-works/notification-privacy) | Ordinary notifications send ids, not words; the phone fetches the text over an encrypted link. iPhone Live Activities send readable text. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Anotification-privacy) |
 | [Words on the screen](/docs-preview/reference/how-it-works/screen-words) | What Life keeps from the computer's screen, what it leaves out, and who can read it. Off by default. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Ascreen-words) |
 | [Signed, verifiable releases](/docs-preview/reference/how-it-works/releases) | How a merged change becomes a tested, signed release, and how a user or the app can check it. | [Interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Areleases) |
 
@@ -2540,15 +2544,15 @@ Source: https://hostedbyme.app/docs-preview/reference/mcp-tools
 
 An assistant connected with owner access, such as ChatGPT or Claude, counts as you: it can read your memory, change settings, answer cards, and use `ask_life` to start agents or send a message in your name. It cannot call the tools under Life apps only, or approve unlocking, administrator commands or website sign-ins. See [Agent limits and approvals](/docs-preview/privacy-and-security/agent-limits-and-approvals).
 
-Life's connector exposes 66 built-in MCP tools on `/mcp`. Tools that run only inside Life's own agent turns are not listed here.
+Life defines 66 built-in connector tools on `/mcp`; your pairing and enabled sources determine which are available, and "registered agent" here means an app paired as an agent (Life's own workers have separate role limits).
 
 ## Search and read
 
 | Tool | What it does | Access | Who may call it |
 | --- | --- | --- | --- |
-| `search` | Search your chats, mail, notes, recordings, screen words and memory by topic or date. | Reads | Owner's assistant, registered agent, Life apps |
-| `fetch` | Open a cited message, conversation, fact, matter, payment or file by its reference. | Reads | Owner's assistant, registered agent, Life apps |
-| `read_day` | Read everything due or recorded on a single day, including to-dos, events and chats. | Reads | Owner's assistant, registered agent, Life apps |
+| `search` | Search connected sources and memory by topic or date. An agent pairing cannot search screen words. | Reads | Owner's assistant, registered agent, Life apps |
+| `fetch` | Open a cited item by reference within your pairing's access. An agent pairing cannot open screen words. | Reads | Owner's assistant, registered agent, Life apps |
+| `read_day` | Read selected sections of a day, page by page. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_current_situation` | Read Life's current summary of where your life stands right now. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_people_and_organizations` | Look up who someone is to you, how you write to them and open matters. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_area_page_by_area_or_project` | Read Life's summary page and recent facts for one life area or project. | Reads | Owner's assistant, registered agent, Life apps |
@@ -2560,8 +2564,8 @@ Life's connector exposes 66 built-in MCP tools on `/mcp`. Tools that run only in
 | `read_next_calendar_event` | Read your next upcoming calendar event. | Reads | Owner's assistant, Life apps |
 | `read_payments` | Read recorded bank and wallet payments with totals by category, event and person. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_events_since_cursor` | Poll for new messages, calls, payments, arrivals or card answers since your last cursor. | Reads | Owner's assistant, registered agent, Life apps |
-| `correct_memory` | Mark a remembered fact wrong or outdated, update a matter, or fix speaker names. | Writes | Owner's assistant, registered agent, Life apps |
-| `delete_from_memory` | Hide chosen items across Life after a preview; originals and backups remain untouched. | Writes | Owner's assistant, Life apps |
+| `correct_memory` | Correct facts or speaker names. Agent pairings cannot reopen, defer or dismiss a whole matter. | Writes | Owner's assistant, registered agent, Life apps |
+| `delete_from_memory` | Preview and confirm a deletion; originals remain. Only your phone can remove a line you saved directly. | Writes | Owner's assistant, Life apps |
 | `save_owner_words_to_memory` | Append words you asked Life to remember; partly reversible, only hideable later. | Writes | Owner's assistant, Life apps |
 
 ## Matters and to-dos
@@ -2571,10 +2575,10 @@ Life's connector exposes 66 built-in MCP tools on `/mcp`. Tools that run only in
 | `read_matters` | List your running matters in priority order, with status, goal and next step. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_matter` | Read one matter's timeline, open requests, linked people and agent activity. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_pending_owner_requests` | List cards currently waiting for your decision, reply or approval. | Reads | Owner's assistant, registered agent, Life apps |
-| `answer_request_for_owner` | Record your answer to a pending card; can send an approved draft or run an action. | Writes | Owner's assistant, Life apps |
+| `answer_request_for_owner` | Answer a pending card. A connected assistant can approve ordinary drafts; Life-composed sends need a Life app and unlock needs your phone. | Writes | Owner's assistant, Life apps |
 | `read_open_todo_items` | List your open to-do items and sections from your linked to-do list. | Reads | Owner's assistant, registered agent, Life apps |
 | `submit_request_for_owner` | Create an approval card in your app; sends nothing until you answer it. | Writes | Owner's assistant, registered agent, Life apps |
-| `change_todo_item` | Add, edit, complete or remove an item in your linked to-do list. | Writes | Owner's assistant, registered agent, Life apps |
+| `change_todo_item` | Change a linked to-do on your request. A paired agent can pass along your words; Life's own ordinary agents cannot. | Writes | Owner's assistant, registered agent, Life apps |
 | `remove_or_restore_life_appointment` | Remove or restore a calendar appointment that Life added. | Writes | Owner's assistant, Life apps |
 
 ## Messages
@@ -2586,7 +2590,7 @@ Life's connector exposes 66 built-in MCP tools on `/mcp`. Tools that run only in
 | `read_messaging_chat_page` | Read one page of messages for a chat or merged across one person's chats. | Reads | Owner's assistant, Life apps |
 | `read_message_versions` | Read previous versions of an edited chat message, oldest first. | Reads | Owner's assistant, Life apps |
 | `adapt_message_to_chat_language` | Translate your draft into a chat's language in your writing style without sending. | Reads | Owner's assistant, Life apps |
-| `read_voice_note_transcript` | Read the timestamped transcript of a voice note. | Reads | Owner's assistant, Life apps |
+| `read_voice_note_transcript` | Read or transcribe a voice note using your speech settings. Older notes may have no word times. | Reads | Owner's assistant, Life apps |
 | `search_chat_messages` | Search text inside your chat messages. | Reads | Owner's assistant, Life apps |
 | `change_local_chat_state` | Pin, mute, archive or hide a chat inside Life only. | Writes | Owner's assistant, Life apps |
 
@@ -2602,17 +2606,16 @@ Life's connector exposes 66 built-in MCP tools on `/mcp`. Tools that run only in
 | `read_hey_life_readiness` | Check Hey Life wake counts, voice reachability and missed wake turns. | Reads | Owner's assistant, Life apps |
 | `read_system_resource_samples` | Read the last hour of CPU, memory, power and thermal samples on your computer. | Reads | Owner's assistant, Life apps |
 | `read_screen_words_today` | List the apps and window titles Life read on your screen today, without page text. | Reads | Owner's assistant, Life apps |
-| `read_settings` | Read your current Life settings, defaults and setup steps. | Reads | Owner's assistant, registered agent, Life apps |
+| `read_settings` | Read settings and defaults. Setup steps are unavailable to agent pairings. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_design_catalog` | Read current display settings for thread text, spacing and message bubbles. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_model_spending` | Read your AI usage and spending for a month by day, provider and matter. | Reads | Owner's assistant, Life apps |
 | `read_connected_lives` | Read other people's Life instances connected to yours and their exchanges. | Reads | Owner's assistant, Life apps |
-| `request_owner_face_id` | Ask your phone or Mac app for a biometric identity check; changes no stored data. | Writes | Owner's assistant, registered agent, Life apps |
+| `request_owner_face_id` | Create a request for an identity check and wait for its result. | Writes | Owner's assistant, registered agent, Life apps |
 | `ask_owner_to_unlock_host` | Ask your phone to unlock your Mac with biometrics; unlocking is not undone by Life. | Writes | Owner's assistant, registered agent, Life apps |
-| `change_setting` | Change Life settings on your word; some changes require a confirming tap. | Writes | Owner's assistant, Life apps |
+| `change_setting` | Change settings on your word. Changes requiring an app confirmation cannot be completed by a connected assistant alone. | Writes | Owner's assistant, Life apps |
 | `change_directory_entry` | Add, edit or remove a person, organization, project, area or goal in your directory. | Writes | Owner's assistant, Life apps |
 | `change_design` | Change, reset or undo display design settings. | Writes | Owner's assistant, Life apps |
 | `open_mac_setup_step` | Open a macOS setup or permission window on your Mac; changes no data itself. | Writes | Owner's assistant, Life apps |
-| `revoke_paired_app` | Revoke a paired phone or assistant; needs a confirming tap in your phone or Mac app. | Writes | Owner's assistant, Life apps |
 
 ## Agents
 
@@ -2637,11 +2640,12 @@ Life's connector exposes 66 built-in MCP tools on `/mcp`. Tools that run only in
 | `manage_connected_life` | Connect, pause, unlink or send exchanges with another person's Life. | Writes | Life apps only |
 | `sleep_host` | Put your computer to sleep immediately from your phone or Mac app. | Writes | Life apps only |
 | `change_ai_account` | Update AI account usage access, saved limit resets or OpenRouter settings. | Writes | Life apps only |
+| `revoke_paired_app` | Revoke a paired app after confirmation in the Life phone or Mac app. | Writes | Life apps only |
 
 ## Events and plugin tools
 
 - The connector also registers the MCP Events extension (`events/list`, `events/poll`, `events/stream`) for clients that support it. Clients that do not can call `read_events_since_cursor`.
-- Enabled plugins can add read-only tools and card-gated action proposals prefixed `<plugin_id>_`. They cannot shadow built-in tools.
+- Enabled plugins can add read-only tools and card-gated action proposals prefixed `<plugin_id>_` (hyphens in the plugin ID become underscores). They cannot shadow built-in tools, and tools declared as reads still run with your computer user's permissions.
 
 Next: [Plugin API](/docs-preview/reference/plugin-api).
 
@@ -2662,10 +2666,10 @@ Every plugin declares `id` (matching its folder name), `name` (1 to 80 character
 | `name` | Yes | Display name (1 to 80 characters). |
 | `entry` | One of `entry` or `command` | Relative path to an in-process ES module exporting `default` or `plugin`. |
 | `command` | One of `entry` or `command` | Command argv for a stdio JSON-RPC 2.0 subprocess, such as `["bun", "server.ts"]`. |
-| `capabilities` | No | Up to 10 declared capabilities from the table below. |
+| `capabilities` | No | Up to 10 declared capabilities. If present, Life checks registrations against it; omitting it does not restrict file or network access. |
 | `events` | No | Up to 4 subscribed domain events: `day.closed`, `draft.created`, `exchange.settled`, `message.received`. |
 | `permissions` | No | Object with optional `dataDir` (boolean), `memoryRead` (up to 10 scopes), `network` (informational host list, not OS-enforced), and `secrets` (up to 20 uppercase env var names). |
-| `settings` | No | Up to 20 declarative fields (`key`, `label`, `type` in `boolean`, `choice`, `number`, `string`, optional `caption`, `choices`, `default`). |
+| `settings` | No | Up to 20 declarative fields (`key`, `label`, `type` in `boolean`, `choice`, `number`, `string`, optional `caption`, `choices`, `default`). Choice fields need at least one choice, keys must be unique, and defaults must match their type. |
 | `timeoutMs` | No | Subprocess per-call timeout in milliseconds (500 to 60000, default 10000). |
 
 ## Capabilities and scopes
@@ -2677,8 +2681,8 @@ Every plugin declares `id` (matching its folder name), `name` (1 to 80 character
 | `events` | Receive domain notifications (`events.notify` or `onEvent`). |
 | `payments` | Supply a payments backend (`payments.between`, `payments.readSync`). |
 | `source` | Ingest records as a data source (`source.sync`, `source.newest`, `read`). |
-| `todoList` | Supply a to-do list backend. |
-| `tools` | Expose read-only MCP tools prefixed `<plugin_id>_` (`tools.call`). |
+| `todoList` | Accepted in the manifest, but does not register a to-do list backend yet. |
+| `tools` | Expose read-only MCP tools prefixed `<plugin_id>_` (hyphens become underscores) (`tools.call`). |
 
 - **Memory read scopes (`permissions.memoryRead`):** `chat`, `day`, `matters`, `messages`, `observations`, `people`, `places`.
 - **Source kinds (`source.kind`):** `chat`, `mail`, `own_writing`, `photos`.
@@ -2732,7 +2736,7 @@ rl.on("line", (line) => {
     const result = {
       id: "hello-example",
       name: "Hello example",
-      tools: [{ name: "ping", description: "Return a greeting." }],
+      tools: [{ name: "ping", description: "Return an OK status." }],
     };
     process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: req.id, result }) + "\n");
     return;
@@ -2748,9 +2752,9 @@ rl.on("line", (line) => {
 - Reads: Only memory scopes declared in `permissions.memoryRead`, plus any files the plugin process reads as your user.
 - Stored: Plugin code lives in `$LIFE_STATE_DIR/plugins/<id>/`; plugin data, settings and annotations live in `$LIFE_STATE_DIR/plugin-data/<id>/`.
 - Leaves your computer: Whatever the plugin sends over the network. `permissions.network` is informational metadata and is not enforced by the OS.
-- Who approves: You approve each plugin before it runs, on its card or with `--yes`, and each `actions.execute` card once. A connected assistant can answer these cards in your name.
+- Who approves: The install command asks for approval unless you pass `--yes`, though a valid folder placed directly in `$LIFE_STATE_DIR/plugins/` can run at the next startup without a card. You approve each `actions.execute` card once, and a connected assistant can answer these cards in your name.
 - Turn it off: Run `bun life plugin disable <id>` or remove it with `bun life plugin remove <id> --purge-data`.
-- Limits: Plugins run as your computer user with no OS sandbox. Built-in sources and built-in MCP tools cannot be overwritten.
+- Limits: Plugins run as your computer user with no OS sandbox, including tools declared as reads. Built-in sources and built-in MCP tools cannot be overwritten.
 
 Next: [Memory files](/docs-preview/reference/memory-files).
 
@@ -2759,13 +2763,13 @@ Next: [Memory files](/docs-preview/reference/memory-files).
 # Memory files
 Source: https://hostedbyme.app/docs-preview/reference/memory-files
 
-Life separates your durable data from rebuildable host state. Your data lives in a local Git repository (`OWNER_DATA_DIR`, by default `~/Life` in a checkout or inside the app's data folder) with no remote; rebuildable indexes, caches and logs live in `LIFE_STATE_DIR`.
+Life separates your durable data from host state. `LIFE_OWNER_DATA_DIR` chooses the data folder (in a checkout it defaults to a folder named `Life` in your home directory), kept in a local Git repository with no remote. Host state lives in `LIFE_STATE_DIR`.
 
-Every stored record is UTF-8 plain text (JSON Lines, YAML or Markdown) validated by a Zod schema in `apps/server/src/records/`. Times are ISO 8601 with an offset, and local dates follow your time-zone log (`memory/zones.jsonl`).
+The directory and memory include Markdown, YAML, JSON and JSON Lines validated by Zod schemas in `apps/server/src/records/`. Logs grow by appending records, while generated files can be replaced. Times are ISO 8601 with an offset, and local dates follow your time-zone log (`memory/zones.jsonl`).
 
 ## Directory files (`truth/`)
 
-Only you write `truth/`, either directly or through `change_directory_entry`.
+You can change the directory directly or through `change_directory_entry`. A connected assistant can also use that tool in your name.
 
 | Path | Format | What it holds |
 | --- | --- | --- |
@@ -2775,17 +2779,18 @@ Only you write `truth/`, either directly or through `change_directory_entry`.
 | `truth/areas.yaml` | YAML | Your life areas and their ids. |
 | `truth/projects/<id>.md` | Markdown with frontmatter | Each project's status, area, people, chats, repos and notes. |
 
-## Append-only memory (`memory/`)
+## Memory logs and generated pages (`memory/`)
 
-Life treats `memory/` as append-only. Deletions and corrections append a record to `memory/corrections.jsonl` and are applied at read time; existing lines are not rewritten.
+Memory logs grow by appending records, while generated files (pages, situations, communication styles and appointments) can be replaced as Life rebuilds them. Deletions and corrections append a record to `memory/corrections.jsonl` and are applied at read time.
 
 | Path | Format | What it holds |
 | --- | --- | --- |
 | `memory/units/YYYY-MM-DD.jsonl` | JSONL | Deterministic daily units from chats, mail, notes, voice and other sources. |
 | `memory/episodes/YYYY-MM-DD.jsonl` | JSONL | Daily episodes produced from units. |
-| `memory/observations/YYYY-MM-DD.jsonl` | JSONL | Extracted facts, to-dos, promises and quotes linked to sources. |
+| `memory/observations/YYYY-MM.jsonl` | JSONL | The month's extracted facts, to-dos, promises and quotes linked to sources. |
 | `memory/pages/people/<slug>.md`, `memory/pages/areas/<slug>.md` | Markdown | Cited summary pages for people and areas. |
 | `memory/situations/<slug>.json` | JSON | Current situation summaries for people and organizations. |
+| `memory/project-situations/<id>.json` | JSON | Current summary for a project. |
 | `memory/communication-styles/` | JSON | Per-person and per-chat writing style profiles. |
 | `memory/matter-log.jsonl` | JSONL | Event log for matters and their working notes. |
 | `memory/requests-for-owner.jsonl` | JSONL | Cards waiting on your decision and their answers. |
@@ -2799,9 +2804,9 @@ Life treats `memory/` as append-only. Deletions and corrections append a record 
 
 Raw imported assistant exports (Claude and ChatGPT) are kept untouched in `imports/<source>/` beside `memory/`.
 
-## Rebuildable host state (`LIFE_STATE_DIR`)
+## Host state (`LIFE_STATE_DIR`)
 
-Files under `LIFE_STATE_DIR` are local to the host and are not committed to your data repository.
+Host state is local to the computer and is not committed to your data repository. It includes rebuildable indexes as well as agent records and installed plugins; keep it when moving Life.
 
 | Path | Format | What it holds |
 | --- | --- | --- |
@@ -2819,7 +2824,7 @@ Next: [Architecture](/docs-preview/reference/architecture).
 # Architecture
 Source: https://hostedbyme.app/docs-preview/reference/architecture
 
-Life runs on your Mac or Windows PC as a local server paired with your phone apps. The repository is a Bun workspace split by runtime: the main server, the separate voice server, the phone and Mac apps, and two relays that carry encrypted traffic.
+Life runs on your Mac or Windows PC as a local server paired with your phone apps. The repository is a Bun workspace split by runtime: the main server, the separate voice server, the phone and Mac apps, and two relays (a TLS passthrough web relay and a push relay).
 
 ## Programs in `apps/` and `packages/`
 
@@ -2834,7 +2839,7 @@ Life runs on your Mac or Windows PC as a local server paired with your phone app
 | `apps/mac/` | Swift | The macOS launcher and menu-bar host that supervises local processes and updates. |
 | `apps/windows-screen/` | Windows | Windows host helper for screen and desktop features. |
 | `apps/web-relay/` | TypeScript | Passes TLS traffic to a host's public address without decrypting it; TLS ends on your computer. |
-| `apps/push-relay/` | TypeScript | Delivers encrypted push notifications to paired phones. |
+| `apps/push-relay/` | TypeScript | Delivers push tokens, types, priorities and IDs to Apple and Google (plus readable Live Activity text on iPhone). |
 
 ## Server layers (`apps/server/src/`)
 
@@ -2867,7 +2872,7 @@ Life's source repository is private today. This page covers how someone with rep
 
 ## Prerequisites and setup
 
-You need Git and Bun (`1.5.0` in `package.json`). Work in an isolated clone or worktree without personal data, account tokens or signing keys. Tests use synthetic fixtures in `apps/server/src/test-data/` and never read `~/Life`.
+Install Git and Bun `1.5.0`. Generating the iOS project also needs XcodeGen. Use an isolated checkout without personal data, tokens or signing keys. The server test harness uses synthetic fixtures in `apps/server/src/test-data/`.
 
 ```sh
 git switch -c my-change
@@ -2947,17 +2952,17 @@ The check of tool calls is partial. An agent with full access runs with the owne
 
    The check protects Life itself. It names no messaging app, website or mail program.
 
-6. **Call refused** (Computer): Refuses writing to Life as the owner, Life's internal threads, and publishing outside the computer.
+6. **Call refused** (Computer): Refuses specific Life writes and agent-server tools. Cannot stop a full-access agent from publishing elsewhere.
 
-   It refuses writes to Life as the owner, by tool or command, the threads of Life's agent server, a provider's own questions and pages, and helpers using Life's tools. The refusal tells the agent what to do instead.
+   The guard blocks specific Life writes as the owner, by tool or command, the threads of Life's agent server, a provider's own questions and pages, and helpers using Life's tools. The refusal tells the agent what to do instead.
 
-   It does not refuse sending mail or messages. A user who wants that blocked asks for it.
+   It cannot prevent an agent with full computer access from publishing or sending through another program on the computer.
 
-7. **Request to the owner** (Phone): Shows the message as a draft. Life sends exactly that text, once, after the owner approves it.
+7. **Request to the owner** (Phone): Shows the message as a draft. Life sends that exact text once after the owner or a connected assistant approves it.
 
-   The agent submits the request but does not send. The approved send is separate code.
+   The agent submits the request but does not send. The approved send is separate code. Life can also accept a connected assistant's answer to an ordinary draft.
 
-   There is one shorter way: when the owner clearly asks Ask Life to send something, that request can count as the approval. It does not when “Always ask before sending” applies or the recipient is unclear. See [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send).
+   There is one shorter way: when the owner clearly asks Ask Life (or passes the request through a connected assistant) to send something, that request can count as approval. It does not when “Always ask before sending” applies or the recipient is unclear. See [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send).
 
 ## Other paths
 
@@ -2975,7 +2980,7 @@ The check of tool calls is partial. An agent with full access runs with the owne
 
 - **Call allowed** (Computer): Runs the call, then records the program, files or tool used, without its text or content.
 
-   Calls that only read are not recorded. The record stays on the computer.
+   The guard leaves ordinary reads out of its action record. Life separately logs tool names, timing, argument names and IDs from results. The record stays on the computer.
 
 - **What is not prevented** (Computer): States the limits: with full access, sending, paying or deleting is not stopped by code.
 
@@ -3004,7 +3009,7 @@ Life does not run the models itself. It includes its own copy of the T3 server, 
 
 1. **Ask Life session** (Computer): Answers the owner in one continuing conversation, and gives longer work to a registered agent.
 
-   This session starts a turn only on the owner's words. After a turn that ended well, it stays loaded for 20 minutes, so that the next question starts faster. It stays loaded only if nothing in it could still act by itself. Later, the same conversation is loaded again, which takes longer.
+   This session starts a turn on the owner's words, or on a request passed to Ask Life by a connected assistant in the owner's name. After a turn that ended well, it stays loaded for 20 minutes, so that the next question starts faster. It stays loaded only if nothing in it could still act by itself. Later, the same conversation is loaded again, which takes longer.
 
    A new session starts when the old one is lost, full, or may contain words the owner deleted. It then receives the last 12 exchanges and the open work.
 
@@ -3052,7 +3057,7 @@ Life does not run the models itself. It includes its own copy of the T3 server, 
 
    The owner's answer, words or requested change make a turn due immediately. For other events, code waits until nothing new came for 60 seconds, 10 minutes at most, and normally leaves 10 minutes after the last turn. Several messages then cause one turn.
 
-   If the owner is handling the matter, only the owner's words start a turn.
+   If the owner is handling the matter, only the owner's words (or a request passed by a connected assistant) start a turn.
 
 ## Other paths
 
@@ -3123,7 +3128,7 @@ The default is Claude at the lightest level. Memory work on a subscription adds 
 
    On a subscription, one setting covers almost all memory work. “Economy” is the default: Haiku with Claude, or GPT-6.1 Sol at low effort with Codex. “Balanced” means Sonnet or medium effort, “High” means Opus or high effort.
 
-   On OpenRouter, DeepSeek V4.1 Flash is the default zero-data-retention model, and the owner can pick another zero-data-retention model from the catalog, excluding Anthropic and OpenAI. Only the amount of reasoning changes by step: facts and episodes use little, because a test found about as many correct facts and only about half as many wrong ones as with much reasoning, and pages use much.1 Flash that is changed to refuse less.
+   On OpenRouter, DeepSeek V4.1 Flash is the default zero-data-retention model. The owner can pick another model from the catalog, excluding Anthropic and OpenAI; models marked “May keep a copy” or “Couldn’t check” may allow their hosts to retain what they receive. Only the amount of reasoning changes by step: facts and episodes use little, because a test found about as many correct facts and only about half as many wrong ones as with much reasoning, and pages use much.1 Flash that is changed to refuse less.
 
    One task cannot wait: finding the end of a “Hey Life” request. It always uses the fastest level. The model that grades Life's tests has its own fixed level, so that results stay comparable.
 
@@ -3143,11 +3148,11 @@ The default is Claude at the lightest level. Memory work on a subscription adds 
 
    The next host always belongs to the same service.
 
-7. **OpenRouter** (Outside service): openrouter.ai passes the call to DeepInfra, or to Morph if that fails, with the demand to keep nothing.
+7. **OpenRouter** (Outside service): openrouter.ai routes each call to a model host; by default Life asks for hosts that keep nothing.
 
-   OpenRouter receives the instructions, the text and the images, and passes them to the host. Every request demands zero data retention and refuses the collection of data. Only hosts that OpenRouter lists as keeping no data are used. Life relies on that list; it cannot look inside a host.
+   OpenRouter receives the instructions, the text and the images, and passes them to a host. Life normally asks OpenRouter to use hosts that keep nothing. If the owner picks a model marked “May keep a copy” or “Couldn’t check”, its host may keep what it receives. Life relies on OpenRouter's list; it cannot look inside a host.
 
-   DeepInfra and Morph are the built-in choice. If the owner chooses a routing preference such as “Fastest”, Life reads OpenRouter's public list, at most once an hour, and picks other hosts for the same model. Without the list, “Fastest” uses Modal and Fireworks first. Reading the list sends no key and no personal data.
+   The hosts depend on the model and routing choice. DeepInfra and Morph are the built-in default for Flash; if the owner picks another model or routing preference such as “Fastest”, Life reads OpenRouter's public list, at most once an hour, and selects matching hosts. Reading the list sends no key and no personal data.
 
 8. **Check of the reply** (Computer): A reply must be complete, readable data. With a key, it must also come from the host that was asked.
 
@@ -3242,7 +3247,7 @@ This page describes the iPhone app.
 
    After an answer, the session can stay ready for 20 minutes, so that the next question starts faster. It is kept only when nothing in it can still act by itself.
 
-   Life does not prescribe the steps. The instructions ask for the answer first, for links to the evidence, and for a clear statement of what is unknown. The session can also change things in Life, but only on the owner's words.
+   Life does not prescribe the steps. The instructions ask for the answer first, for links to the evidence, and for a clear statement of what is unknown. The session can also change things in Life on the owner's words, or on a request passed by a connected assistant in the owner's name.
 
 5. **Memory search and reads** (Computer): Searches facts, recordings, chats, mail and notes by words and by meaning. Each result has an id that opens it.
 
@@ -3317,15 +3322,15 @@ Next: [How it works and maps](/docs-preview/reference/how-it-works-and-maps).
 # Draft, approval and one send
 Source: https://hostedbyme.app/docs-preview/reference/how-it-works/approved-send
 
-Sends one draft into one chat after the owner approves the exact version shown, once, and never repeats it.
+Sends one draft into one chat after the owner or a connected assistant approves the exact version shown, once, and never repeats it.
 
-Life gives an agent no tool to send a message. It writes a draft, and Life stores it as an owner request tied to one chat or email thread. The iPhone app shows this same stored draft in several places, so changing or answering it in one place changes it everywhere.
+Life gives an agent no tool to send a message. It writes a draft, and Life stores it as an owner request tied to one chat or email thread. The phone app shows this same stored draft in several places, so changing or answering it in one place changes it everywhere.
 
-The answer carries the version of the draft that was on screen. If the text, the recipient or a file has changed since, the answer is refused. Life then checks the chat again, records that the send has started, and hands the message to one channel: a bridge, Messages or Gmail.
+The answer carries the version of the draft that was on screen. If the text, the recipient or a file has changed since, the answer is refused. Life can also accept a connected assistant's answer to an ordinary draft. Life then checks the chat again, records that the send has started, and hands the message to one channel: a bridge, Messages or Gmail.
 
 If the result is uncertain, Life does not send again. A second copy of a message cannot be taken back everywhere, and a missing one can be checked and sent by hand.
 
-There is one shorter way. In the Ask Life conversation, the owner can say “send it” in the same request. Code sends without a second approval only if the recipient is certain and the owner's own words asked for it.
+There is one shorter way. In the Ask Life conversation (or through a connected assistant passing the request to Ask Life), an explicit request to send can count as approval without a second tap if the recipient is certain.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Aapproved-send).
 
@@ -3361,7 +3366,7 @@ There is one shorter way. In the Ask Life conversation, the owner can say “sen
 
    After an edit by hand, the matter is the owner's to handle: Life starts no new work on it, and an agent cannot replace the edited text.
 
-5. **Approval of one version** (You): Sends the owner's choice together with the version shown on screen. A changed draft is refused.
+5. **Approval of one version** (You): Sends the approval from the app or a connected assistant with the draft version shown. A changed draft is refused.
 
    The version is 16 characters computed from everything that would be sent, and from the options. A translation or the recent messages displayed next to the draft are not part of it.
 
@@ -3419,7 +3424,7 @@ There is one shorter way. In the Ask Life conversation, the owner can say “sen
 
 - **“Send it” in the conversation** (You): Approves the draft directly when the owner's own words in this request ask Life to send it.
 
-   This works only in the Ask Life conversation: typed, spoken with Hey Life or asked through Siri. The session must quote the owner's words exactly from the current request. An earlier request, a summary or a stopped request does not count. Other agents cannot use it. A connected assistant can give Ask Life the request in the owner's name.
+   This works in the Ask Life conversation: typed, spoken with Hey Life, asked through Siri, or passed to Ask Life by a connected assistant in the owner's name. The session must quote the words from the current request. An earlier request, a summary or a stopped request does not count. Other agents cannot use it.
 
    Code also requires a certain recipient, one plain way to send, no email copy to other people, no edit by hand, and no standing instruction to always ask before sending.
 
@@ -3436,7 +3441,7 @@ Claude, ChatGPT and other assistants reach the owner’s computer at a public ad
 
 The owner can connect Life to an assistant such as Claude or ChatGPT. The assistant can then search the owner’s memory and act in Life on the owner’s words.
 
-These assistants call from their makers’ servers, so they need a public web address. Life gives the computer one, such as name.hostedbyme.app. A web relay passes the traffic on without opening it: the encryption ends on the owner’s computer, which alone holds the certificate’s key.
+These assistants call from their makers’ servers, so they need a public web address. Life gives the computer an address under hostedbyme.app. A web relay passes the traffic on without opening it: the encryption ends on the owner’s computer, which alone holds the certificate’s key.
 
 A public address can be found by anyone, so the address gives no access. Each assistant must be approved with a code that lasts 5 minutes and works once, and the owner can revoke it at any time.
 
@@ -3454,7 +3459,7 @@ The address is created after a phone (iPhone or Android) is paired. New addresse
 
 2. **Name of the address** (Outside service): The web relay checks the proof and reserves a name: a random one, or one the owner chose.
 
-   Life’s developer runs the web relay, on Fly. It refuses names that look like a sign-in page or another company. A name is never given to a second computer. It allows 10 new names a week in total, and its operator can retire one.
+   Life’s developer runs the web relay, on Fly. It refuses names that look like a sign-in page or another company. A name stays reserved for its owner, who can move it to a new computer during a planned move. It allows 10 new names a week in total, and its operator can retire one.
 
    The relay writes a DNS record that lets only this computer’s Let’s Encrypt account obtain a certificate for the name. It stores the name, the computer’s id, that account and dates, never an IP address.
 
@@ -3642,9 +3647,9 @@ Source: https://hostedbyme.app/docs-preview/reference/how-it-works/backups
 
 Encrypts a daily copy of Life on the computer, stores it in a folder the owner chose, and restores it elsewhere.
 
-The backup is optional and off until the owner chooses a folder during setup. The folder usually belongs to a cloud drive, such as iCloud Drive. Life encrypts everything before writing it there, so the cloud company stores files it cannot read.
+The backup is optional and off until the owner chooses a folder during setup or starts a backup from an iPhone. The folder usually belongs to a cloud drive, such as iCloud Drive. Life encrypts everything before writing it there, so the cloud company stores files it cannot read.
 
-The key is made on the computer and shown to the owner during setup. Life keeps a copy on that computer, and does not put it in the backup. If the computer is lost and the owner did not save the key, nobody can open the backup.
+The key is made on the computer and shown to the owner during setup. Life keeps a copy on that computer, and does not put it in the backup. An iPhone keeps its recovery key in Keychain and can sync it through iCloud Keychain; the owner can show it again after authenticating. Without a saved copy of the key, nobody can open the backup.
 
 The memory and the voice recordings are saved by two separate runs into the same encrypted backup. The daily backup leaves out sign-in keys, so a restored computer must sign in and pair again.
 
@@ -3654,7 +3659,7 @@ The same backup moves Life to another computer. “Move to another computer…�
 
 ## Steps
 
-1. **Folder choice** (You): Chooses a cloud folder during setup. Without a choice, there is no backup outside this computer.
+1. **Folder choice** (You): Chooses a cloud folder during setup or starts backup from an iPhone. Without a choice, there is no outside backup.
 
    On a Mac, setup offers iCloud Drive, Google Drive and OneDrive when they are installed. On Windows, it offers OneDrive and Google Drive. The first one found is preselected. Another folder can be chosen with a command.
 
@@ -3664,7 +3669,7 @@ The same backup moves Life to another computer. “Move to another computer…�
 
    The key is made from 32 random bytes. Life stores it in a file that only the owner's computer account may read, because the daily run needs it.
 
-   Setup shows the key until the owner chooses “I saved it”, then no longer shows it. The key is not in the backup itself, and the developer has no copy. It should be saved somewhere other than this computer.
+   Setup shows the key until the owner chooses “I saved it”. An iPhone keeps its recovery key in Keychain (with optional iCloud Keychain sync) and can show it again after authenticating. The key is not in the backup itself, and the developer has no copy.
 
 3. **Daily copy of the memory** (Computer): Copies the memory, settings, agent work and saved chats to a temporary folder, once a day.
 
@@ -3979,11 +3984,11 @@ Hides what the owner deletes everywhere in Life, by adding one record. The origi
 
 The owner can remove a message, a whole conversation, a fact or a few words from what Life knows. Life then stops showing it, searching it and using it. The owner can also correct a fact, or hide a whole source.
 
-Life's memory files are only added to, never rewritten. One deletion can also concern many other records: the message, the facts taken from it, a matter, a to-do item, a summary. Editing them one by one could miss some. Life therefore adds a single record that says what is deleted, and every part of Life that reads memory applies it.
+Life's memory logs are append-only, though generated files can be replaced as they are rebuilt. One deletion can also concern many other records: the message, the facts taken from it, a matter, a to-do item, a summary. Editing them one by one could miss some. Life therefore adds a single record that says what is deleted, and every part of Life that reads memory applies it.
 
 This is not an erasure of the original. The words remain in the app they came from, in Life's message archive, in the recordings, and in the history and backups of the data folder. No part of Life removes them there.
 
-Nothing is deleted without a preview first. Only the owner can delete: a request from an agent is refused.
+Nothing is deleted without a preview first. The owner or a connected assistant can preview and confirm an ordinary deletion; only the owner's phone can remove a line saved directly, and a request from a paired agent is refused.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Adeletion).
 
@@ -4007,13 +4012,13 @@ Nothing is deleted without a preview first. Only the owner can delete: a request
 
    If the line contained the deleted words, the deletion itself would keep them in memory. The fingerprint is enough to check later that the text at that position is still the same.
 
-   Asking twice for the same deletion adds nothing. Right after the line is written, open owner requests about the content are withdrawn, and its to-do items are removed from the owner's list.
+   Asking twice for the same deletion adds nothing. Right after the line is written, open owner requests about the content are withdrawn, and Life tries to remove linked to-do items. A to-do can remain, and an enabled computer alert may email its title.
 
-5. **Applied at every reading** (Computer): Each part of Life that shows, searches or uses memory leaves out what is deleted and blanks the words that were cut.
+5. **Applied at every reading** (Computer): Readers apply the deletion record to hide deleted items and blank cut words; generated files may be rebuilt.
 
-   Because the rule is applied when something is read, it works at once and for every screen, tool and agent. No file has to be rewritten first.
+   Because the rule is applied when something is read, it takes effect across screens, tools and agents without editing logs, and generated files are replaced as Life rebuilds them.
 
-   Words are blanked only if the text at that position still matches the fingerprint. A phone without a connection learns about the deletion the next time it refreshes.
+   Words are blanked only if the text at that position still matches the fingerprint. An offline phone learns about the deletion when it reconnects.
 
 6. **Texts made from it** (Computer): Hides summaries that were written from the deleted words, until a new version is written without them.
 
@@ -4080,11 +4085,11 @@ This exists in the iPhone app only. The Android app has no microphone in its fie
 
    Two kinds of field exist. The large message fields, for Ask Life, chats and drafts, also keep a saved copy of the sound after a failure. Other fields, such as goals, instructions and searches, do not.
 
-   A press shorter than 0.3 seconds starts a recording that goes on until the next tap. A longer press records while the button is held. Sliding up 56 points while holding sends the text once the words arrive. Password fields have no microphone, so a secret is never spoken.
+   A press shorter than 0.3 seconds starts a recording that goes on until the next tap. A longer press records while the button is held. Sliding up 56 points while holding sends the text once the words arrive. Password fields have no microphone; take care with secrets spoken into other fields.
 
-2. **Recording** (Phone): The iPhone records up to 10 minutes, and excludes the same speech from the pendant's transcription.
+2. **Recording** (Phone): The iPhone records up to 10 minutes, and leaves marked dictation out of its pendant speech upload.
 
-   The pendant hears the owner dictate too. Before the microphone opens, the iPhone stores this time range, with 2 seconds added on each side, and leaves it out of the pendant speech it uploads. “Hey Life” is ignored during that time. The pendant's untouched backup still keeps the sound.
+   The pendant hears the owner dictate too. Before the microphone opens, the iPhone stores this time range, with 2 seconds added on each side, and leaves it out of the pendant speech it uploads. “Hey Life” is ignored during that time. The raw recording still keeps the sound, and the voice server does not exclude phone dictation again if speech gets through.
 
    In the message fields the sound is also written to a file on the iPhone while the owner speaks. It is deleted when the words are in the field, when the owner discards it, or after 7 days. A crash or a lost connection therefore does not lose the speech. The file is not part of the iCloud backup.
 
@@ -4262,9 +4267,9 @@ The owner says “Hey Life” and a request near the pendant. The phone shows th
 
 The hard part is a microphone that stays on among other people. Life must know that it was called, who spoke, where the request ends and what was said to somebody else. No single test decides all of this. A small model detects the phrase, a voice detector finds silence, a fast AI model reads the meaning, and a speaker check compares the voice.
 
-Two paths carry the same words. The fast path starts verifying the live sound during the quiet confirmation pause and sends as soon as the pause completes. The slower path uses the complete recording. With any doubt the fast path sends nothing and the recording decides. The start time of “Hey Life” lets Life recognise both as one request.
+Two paths carry the same words. The fast path starts verifying the live sound during the quiet confirmation pause and sends as soon as the pause completes. The slower path uses the complete recording. If the wake phrase itself is not confirmed as the owner's voice, the fast path sends nothing and the recording decides. The start time of “Hey Life” lets Life recognise both as one request.
 
-Instant detection is off by default and needs an iPhone or Android phone with a Limitless pendant, or an Omi that streams live. It listens to the pendant, not to the phone's own microphone. Without it, Life still finds “Hey Life” in the recording, later. In both paths only the owner's recognised voice counts, so the owner must first teach Life that voice.
+Instant detection is off by default and needs an iPhone or Android phone with a Limitless pendant, or an Omi that streams live. It listens to the pendant, not to the phone's own microphone. Without it, Life still finds “Hey Life” in the recording, later. By default Life checks that the owner said “Hey Life” and keeps uncertain words after it (holding any outgoing message for Send); “Only my voice, every word” enforces the stricter check.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Ahey-life).
 
@@ -4318,15 +4323,15 @@ Instant detection is off by default and needs an iPhone or Android phone with a 
 
    A turn is the owner's when the owner is the nearest known person with a likeness of 0.6 or more. For turns under 6 seconds 0.5 is enough, if the next known person is at least 0.1 behind. A turn needs about 1.5 seconds of clean speech. A voice that is more like known strangers is refused.
 
-   From the first “Hey Life”, words that are clearly somebody else's are cut out. One uncertain part refuses the whole request, because it could contain a “don't”. A “Hey Life” by a guest starts nothing. So do missing sound, a language the local model does not know, or no taught voice.
+   By default, Life checks that the owner said “Hey Life” and cuts out words clearly spoken by somebody else, while uncertain words can remain and mark the request partly unconfirmed (an outgoing message then waits for Send). Choosing “Only my voice, every word” refuses the whole request on any uncertain part. A “Hey Life” by a guest starts nothing. So do missing sound, a language the local model does not know, or no taught voice.
 
    The phone waits at most 4 seconds for the answer. A refusal is not an error: the recording still follows. When all transcription is set to the cloud, this check is not available and the recording always decides. See [Speaker recognition](/docs-preview/reference/how-it-works/speakers).
 
-7. **Automatic send** (Phone): The phone sends the verified words with the time of “Hey Life”. In doubt it sends nothing.
+7. **Automatic send** (Phone): The phone sends the checked words with the time of “Hey Life”, marking whether any part stayed unconfirmed.
 
    Only the words returned by the voice check are sent, not the live words on the screen. If the owner started to speak again during the check, the phone drops the result, listens on and checks the longer request at its new end.
 
-   The message carries the start of “Hey Life”, the start and end of the sound, and a mark if the AI model closed the request. These times are how the computer later recognises the same words in the recording.
+   The message carries the start of “Hey Life”, the start and end of the sound, whether the AI model closed the request, and whether uncertain words remained (which keeps any outgoing message as a draft). These times are how the computer later recognises the same words in the recording.
 
    A tap on Send skips the voice check: the tap itself is the approval of the visible words. The × before that cancels the whole request, on the computer too. Once a request was sent, × only drops the words said after it.
 
@@ -4425,7 +4430,7 @@ Exports from ChatGPT, Claude, WhatsApp and Instagram can be added too. They rema
 
    A week that fails 3 times is skipped and shown as skipped. One damaged week therefore does not block years of others.
 
-5. **Material of the week** (Computer): Cuts the week into days and makes it searchable. No model is needed, except a local one that hears voice notes.
+5. **Material of the week** (Computer): Cuts the week into days and makes it searchable. Chat voice notes follow the Speech to text setting and can use the cloud.
 
    The owner may have been in another country. Life finds the time zone of each past day from sent emails and photos. A day whose zone cannot be determined is left out, so that nothing is filed under a guessed date.
 
@@ -4926,13 +4931,13 @@ Next: [How it works and maps](/docs-preview/reference/how-it-works-and-maps).
 # Private notifications
 Source: https://hostedbyme.app/docs-preview/reference/how-it-works/notification-privacy
 
-Apple and the push relay carry only a type and a random-looking number. The iPhone fetches the real words from the owner's computer.
+Ordinary notifications send ids, not words; the phone fetches the text over an encrypted link. iPhone Live Activities send readable text.
 
-A useful notification shows the real question or the whole draft. But on an iPhone every notification from outside passes through Apple, and most installations of Life also use a small shared service, the push relay.
+A useful notification shows the real question or the whole draft. On both iPhone and Android, remote pushes pass through Apple or Google and usually Life's push relay.
 
-So Life sends no words. The push carries a type, a loudness and a number that means nothing outside the owner's computer. The iPhone starts a small part of the Life app, which connects to the computer over the encrypted link, asks for the request with that number, and writes the text on the phone. If the computer cannot be reached in time, a general text is shown.
+So ordinary pushes carry no words: only the phone token, a type, a priority level and an id that means nothing outside the owner's computer. The phone connects to the computer over the encrypted link, fetches the request with that id, and writes the text locally. If the computer cannot be reached in time, a general text is shown.
 
-There is one exception, chosen for its usefulness: the Live Activity. For a question the owner asked by “Hey Life” or typed in the app, its current state passes the relay and Apple as readable text. It can be turned off in iOS. This page describes the iPhone: the Android app creates its notifications on the phone, from what it reads from the computer, without a push service.
+There is one exception on iPhone: the Live Activity. For a question the owner asked by “Hey Life” or typed in the app, its current state passes the relay and Apple as readable text, including working agents' titles, steps and providers. Turning off Live Activities hides them on the iPhone, though updates may still leave the computer for a while.
 
 [Open this mechanism on the interactive map](https://eric-edouard.github.io/life/how.html#tour=0&v=n%3Anotification-privacy).
 
@@ -5004,7 +5009,7 @@ There is one exception, chosen for its usefulness: the Live Activity. For a ques
 
    It contains the question, the latest step, the first line of the answer or the reason it ended, and up to three working agents with task title, step and provider. Each text is cut at 300 characters, or 80 for an agent. Questions from Siri or from other apps are not included.
 
-   Updates are sent on changes and every 5 minutes as a sign of life. After about 11 minutes without news, the phone says “No news from your computer”. Before each push, the voice server checks that the phone is still paired; if it cannot check, it sends nothing. The iOS switch for Life's Live Activities stops these texts.
+   Updates are sent on changes and every 5 minutes as a sign of life. After about 11 minutes without news, the phone says “No news from your computer”. Before each push, the voice server checks that the phone is still paired; if it cannot check, it sends nothing. Turning off Live Activities in iOS hides them on the iPhone, though updates may still leave the computer for a while.
 
 Next: [How it works and maps](/docs-preview/reference/how-it-works-and-maps).
 
@@ -5013,9 +5018,9 @@ Next: [How it works and maps](/docs-preview/reference/how-it-works-and-maps).
 # When a request notifies the owner
 Source: https://hostedbyme.app/docs-preview/reference/how-it-works/notification-timing
 
-Every request is in the app at once. Fixed rules decide whether the phone also notifies, and when.
+Most requests appear in the app once Life checks them. Fixed rules decide whether the phone also notifies, and when.
 
-An agent that needs the owner writes a request. The request always appears in the app. This page is about the notification: now, later, or never.
+An agent that needs the owner writes a request. Most requests appear in the app as soon as Life checks them, even if the notification waits; if the check cannot run, a request can take ten minutes to appear, and an inline Face ID check already on screen can stay out of the list. This page is about the notification: now, later, or never.
 
 An agent cannot know that the owner is in a meeting, and it may think its own question is urgent. So the agent only states a wish, and fixed rules decide. No model takes part. The same facts always give the same result, each decision is stored with its reason, and yesterday can be replayed under another setting.
 
@@ -5089,7 +5094,7 @@ The default level is “Life decides”. A busy moment delays a notification by 
 
 ## Other paths
 
-- **Request in the app** (Phone): Shows the request as soon as the rules have looked at it once, whatever they decide about the notification.
+- **Request in the app** (Phone): Shows most requests once the rules check them (or after 10 minutes if the check cannot run); inline Face ID holds stay hidden.
 
    A hold delays only the notification. The owner who opens the app sees everything that waits.
 
@@ -5108,11 +5113,11 @@ Next: [How it works and maps](/docs-preview/reference/how-it-works-and-maps).
 # Pages and situations
 Source: https://hostedbyme.app/docs-preview/reference/how-it-works/pages
 
-Writes lasting pages and short current summaries from stored facts. Every sentence must name the fact or event it comes from.
+Writes lasting pages and short current summaries from stored facts. Code checks the sources for each generated line or section.
 
-The owner gets a page about each important person and each area of life, and a short text about the current state of a person, an organization or a project. Any sentence can be traced to the facts behind it, and from there to the original words.
+The owner gets a page about each important person and each area of life, and a short text about the current state of a person, an organization or a project. Each generated line or section cites the facts or events behind it.
 
-A summary that is rewritten again and again slowly moves away from the truth. Life prevents this in two ways. A page keeps its existing lines word for word, and the model may only propose changes for new facts. A situation is written again from the evidence, and never from its previous version. In both cases, code removes a sentence that names no valid source.
+A summary that is rewritten again and again slowly moves away from the truth. Life prevents this in two ways. A page keeps its existing lines word for word, and the model may only propose changes for new facts. A situation is written from current evidence; for the owner's own summary, Life can show earlier wording from today and keep parts whose evidence still holds. In both cases, code drops any line or section that names no valid source.
 
 Pages are written only in the nightly run. Situations are updated every half hour. When nothing changed, no model is called. When the AI subscription's allowance is nearly used, the pages wait.
 
@@ -5164,9 +5169,9 @@ The personal add-ons (views and health, relationships, personas, histories) are 
 
    Code makes a fingerprint of the evidence. If it is the same as last time, the present text stays and no model is called. Facts that the owner called wrong are included with the owner's words, so that the mistake is not repeated.
 
-8. **Text of the situation** (Outside service): A model writes what is true now, from the evidence only. It does not see its previous text.
+8. **Text of the situation** (Outside service): Writes what is true now from current evidence. For the owner's summary, it can keep earlier parts from today.
 
-   Starting again each time prevents an old mistake from being copied into the next version. The model names a source for each part, and can link to the people and matters it was shown.
+   Starting from current evidence prevents old mistakes from being copied forward. For the owner's own summary, Life can show earlier wording from today and keep parts whose evidence still holds. The model names a source for each part, and can link to the people and matters it was shown.
 
 9. **Check of each part** (Computer): Removes a part without a valid source, with a quote that cannot be found, or with a number its source does not contain.
 
@@ -5453,7 +5458,7 @@ Publishing needs the computer's web address and the connector to be on. The priv
 
 1. **Request for a page** (You): The owner asks for a page in the conversation, for example a game or a report to share.
 
-   Asking for a page to share is also the approval to publish it: there is no second confirmation by default. If the page contains private details that the owner did not clearly mean to make public, the agent is told to show the preview and ask first. This is a judgment of the model, not a check in code.
+   Asking for a page to share is also the approval to publish it: there is no second confirmation by default. A connected assistant can also ask to publish in the owner's name, and Life cannot tell who typed the words. If the page contains private details that the owner did not clearly mean to make public, the agent is told to show the preview and ask first. This is a judgment of the model, not a check in code.
 
    The owner can also set defaults for all pages: Life's look or a neutral one, the footer, and a light and dark switch in the preview. See [From a question to an answer](/docs-preview/reference/how-it-works/answer).
 
@@ -5475,9 +5480,9 @@ Publishing needs the computer's web address and the connector to be on. The priv
 
    Drafts are in Life's own folder on the computer, outside memory. A new draft does not change a page that is already public.
 
-5. **Proof of the owner's request** (Computer): The publishing tool refuses unless the agent can point to words the owner said in the conversation.
+5. **Proof of the owner's request** (Computer): The publishing tool refuses unless the agent cites a request from the owner or a connected assistant in the conversation.
 
-   Ask Life must quote words of the owner from the current request, and code compares the quote. Another agent must name the request that was handed to it from the conversation. An agent with read-only access, which is what work started by a stranger's message gets at most, cannot publish.
+   Ask Life must quote words from the current request, and code compares the quote; a connected assistant can also send that request in the owner's name, and Life cannot tell who typed it. Another agent must name the request handed to it from the conversation. An agent with read-only access, which is what work started by a stranger's message gets at most, cannot publish.
 
    The limit is stated in SECURITY.md: an agent with full access runs as the owner on the computer and could change the list of public pages without this tool. The check stops strangers' words and honest mistakes, not a hostile program. See [What an agent may do](/docs-preview/reference/how-it-works/agent-limits).
 
@@ -5828,7 +5833,7 @@ It is off until the owner turns it on, and it works on a Mac and on a Windows PC
 
    Code looks for words such as “password”, “PIN” or “API key”, in English and partly in French. It also looks for the shapes of card numbers, IBANs, key blocks and Amazon access keys. A single word below a label such as “Password” is hidden too. The stored lines and the backup keep the original.
 
-   Both systems draw the text of a password field as dots, so it is never read from the screen.
+   Life skips password fields it recognises. A password shown as ordinary text can still be captured and stored.
 
    This filter works with patterns and can miss a secret. Examples are a token without a name beside it, or a recovery phrase of several words below its label.
 
@@ -5889,7 +5894,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
 ## Steps
 
-1. **Messaging networks** (Outside service): Deliver messages from other people, and receive only the drafts that the owner approved.
+1. **Messaging networks** (Outside service): Deliver messages and receive approved sends, chat actions and any read receipts or typing signals the owner enabled.
 
    WhatsApp, iMessage, mail and the other networks hold their own copy of each message and apply their own rules. Life reads the networks that the owner connected.
 
@@ -5909,7 +5914,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
 4. **Keys and sign-ins** (Stored on your computer): Store the computer's secrets in private files outside backups, and the iPhone's secrets in its Keychain.
 
-   On the computer, one list in the code names every secret file and folder: the sign-in keys, the phone connection key, the web address keys and the backup password. On a Mac each file is readable only by the owner's account. Exports and backups leave them out.
+   On the computer, one list in the code names every secret file and folder: the sign-in keys, the phone connection key, the web address keys and the backup password. On a Mac each file is readable only by the owner's account. Daily backups leave them out. A planned move creates a separate encrypted copy carrying the address transfer, non-phone assistant grants and OpenRouter key.
 
    On the iPhone, the pairing secret and saved website logins are in the Keychain. When the owner keeps the computer's password on the iPhone, it is in the Keychain too. Each read needs Face ID or Touch ID, it is never synced, and changing the enrolled faces or fingers makes it unreadable.
 
@@ -5919,7 +5924,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    Before a memory call, Life removes lines that look like passwords and codes, key blocks, bank account numbers and card numbers. The filter works by pattern and can miss a secret. The model gets no tools, and code checks the quotes in its reply against the source.
 
-   With OpenRouter, Life uses only hosts that OpenRouter lists as keeping no data. See [AI accounts and models](/docs-preview/reference/how-it-works/ai-models).
+   With OpenRouter, Life normally asks for hosts that keep nothing. If the owner picks a model marked “May keep a copy” or “Couldn’t check”, its host may keep what it receives. See [AI accounts and models](/docs-preview/reference/how-it-works/ai-models).
 
 6. **Check of the work's origin** (Computer): Treats messages as data. Work started only by an unknown person's words runs read-only.
 
@@ -5937,15 +5942,15 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
 8. **The owner's approval** (You): Allows one exact draft to go to one chat, once. Silence never sends.
 
-   The owner sees the recipient and the exact text, then chooses Send. Life checks that the draft is still the same just before sending. If a send ends without a clear result, Life says that it may have gone and does not send again.
+   The owner sees the recipient and the exact text, then chooses Send. Life checks that the draft is still the same just before sending. If a send ends without a clear result, Life says that it may have gone and does not send again. Life can also accept a connected assistant's answer to an ordinary draft.
 
-   There is one shorter form. When the owner explicitly asks Life to send something, that request can count as the approval, unless the owner set Life to always ask or the recipient is not certain. See [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send).
+   There is one shorter form. When the owner explicitly asks Life (or passes the request through a connected assistant to Ask Life) to send something, that request can count as the approval, unless the owner set Life to always ask or the recipient is not certain. See [Draft, approval and one send](/docs-preview/reference/how-it-works/approved-send).
 
-9. **Push relay and Apple** (Outside service): Carry a notification's type and id, without its content. The live activity is the one exception.
+9. **Push relay and Apple** (Outside service): Carry a notification's token, type, priority and id to iPhone or Android. iPhone Live Activities also carry readable text.
 
-   A normal notification contains a type from a fixed list, an importance level and a coded id. The iPhone then reads the real text from the computer and writes the notification itself. If it cannot, the owner sees fixed words such as "Life needs your answer".
+   A normal notification carries the phone token, a type from a fixed list, a priority level and a coded id through the relay and Apple or Google. The phone then fetches the real text from the computer over an encrypted connection. If it cannot, the owner sees fixed words such as "Life needs your answer".
 
-   The live activity shows a request's progress on the Lock Screen. It carries the request, the current step, the first line of the answer and the titles and steps of working agents. The push relay and Apple can read these words. The relay keeps none of them. Turning off Live Activities for Life in iOS stops them. See [Private notifications](/docs-preview/reference/how-it-works/notification-privacy).
+   On iPhone, a Live Activity shows a request's progress on the Lock Screen. It carries the request, the current step, the first line of the answer and the titles, steps and providers of working agents. The push relay and Apple can read these words. Turning off Live Activities hides them on the iPhone, though updates may still leave the computer for a while. See [Private notifications](/docs-preview/reference/how-it-works/notification-privacy).
 
 10. **The owner's iPhone** (Phone): Reads from the owner's computer and sends the owner's answers to it, after pairing by QR code.
 
@@ -5953,7 +5958,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    The chat list's first page is stored encrypted on the iPhone. Removing a lost phone in Settings ends its access to the computer. See [Private connection](/docs-preview/reference/how-it-works/private-connection).
 
-11. **Encrypted iPhone connection** (Outside service): Joins iPhone and computer directly or through a public relay, which cannot read the content.
+11. **Encrypted phone connection** (Outside service): Joins phone and computer directly or through a public relay, which cannot read the content.
 
    The two devices encrypt the traffic with their own keys. When they cannot reach each other directly, a public relay passes on the encrypted bytes.
 
@@ -5963,7 +5968,7 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    The computer gets a web address. The web relay reads only which address was requested and passes the encrypted bytes on. The computer alone holds the key that opens them.
 
-   An assistant can read only after the owner pairs it. What it reads then goes to that assistant's company. A web page that the owner asked Life to publish is served at the same address, to anyone who has its link. See [Assistant access](/docs-preview/reference/how-it-works/assistant-access).
+   An assistant can read and report the owner's answers only after the owner pairs it. What it reads then goes to that assistant's company. A web page that the owner asked Life to publish is served at the same address, to anyone who has its link. See [Assistant access](/docs-preview/reference/how-it-works/assistant-access).
 
 13. **Encrypted backup** (Outside service): Stores an encrypted copy in a cloud folder the owner picks. Off until the owner picks one.
 
@@ -6002,7 +6007,7 @@ Transcripts show names instead of “speaker 1”, and a name given once is used
 
 A voice sounds different in another room, on a phone or in a short sentence, and a wrong name is worse than none. So a name needs two things: enough likeness, and a clear lead over the next person. Everything else stays unnamed or becomes a question for the owner.
 
-Only the owner's answers teach a voice. An automatic match never does, so one mistake cannot strengthen itself.
+Only answers from the owner or a connected assistant teach a voice. An automatic match never does, so one mistake cannot strengthen itself.
 
 Recognition is on by default and runs on the computer. Voice measurements are never sent to a cloud service. On a Mac it needs Apple silicon and macOS 14. The AI guesses are a separate setting, off by default.
 
@@ -6121,7 +6126,7 @@ Life changes the list only on the owner's words or tap. Automatic adding is a se
 
    Life can add, change, tick, untick, remove and restore an item. Each change is stored with the owner's own words that asked for it.
 
-   An ordinary agent cannot change the list. Only the agent that answers the owner, or an outside assistant that the owner connected, can pass a request on. An item that belongs to a matter is changed together with it: marking the matter as done ticks its items, and dropping it removes them. See [How Life keeps a matter true](/docs-preview/reference/how-it-works/matters).
+   Among Life's own agents, only Ask Life can pass on the owner's request to change the list. A connected app, including one paired as an agent, can also pass along the owner's words. An item that belongs to a matter is changed together with it: marking the matter as done ticks its items, and dropping it removes them. See [How Life keeps a matter true](/docs-preview/reference/how-it-works/matters).
 
 2. **Check of the app's abilities** (Computer): Refuses a change that the chosen app cannot store, before anything is written.
 
@@ -6242,7 +6247,7 @@ No later step rewrites the words. A misheard word stays in the transcript, and t
 
    Pauses under 3 seconds stay, so sentences are not cut apart. Sound no detector has reached counts as speech.
 
-   Quiet ranges are cut out: the time when the owner dictates on the phone, or when the app plays a recording aloud. The raw sound still goes to the backup, but no model hears it. For the Android app, the voice server does this selection itself.
+   The iPhone leaves marked dictation and playback out of its speech upload. The raw recording still contains them, and speech that gets through can be transcribed. For the Android app, the voice server does this selection itself.
 
 4. **Upload of speech** (Phone): Sends pieces of at most about 90 seconds of speech to the voice server, each ending at a pause if possible.
 
@@ -6490,7 +6495,7 @@ These limits apply to this route. An agent with full access can also use other p
 
 6. **Exact address check** (Computer): Just before typing, code checks that the page is on the card's exact address and the right field is selected.
 
-   Scheme, host and port must all match. A similar name or another subdomain is not enough. For the whole life of the browser, Life also stops every page of another address and every HTTP request that would send data there. Pictures and scripts from other secure sites may still load.
+   Scheme, host and port must all match. A similar name or another subdomain is not enough. For the whole life of the browser, Life blocks pages and form submissions to other sites. Scripts on the signed-in site can still send information through some HTTPS GET or HEAD background requests, and pictures and scripts from other secure sites may still load.
 
    This has a cost: a site that signs in through a second address, such as a separate login service, does not work. WebSocket connections are outside this guard, as SECURITY.md states: only the site's own scripts can open one.
 

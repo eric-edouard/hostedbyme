@@ -22,7 +22,7 @@ After changing the level, you can undo it to restore the previous switches unles
 Customize each switch in **Settings**, **Automation**, **Agents and apps**:
 
 - **Automatic work**: turns background agent work on or off. When off, Life does not draft replies on its own. Turn off **New to-dos** separately.
-- **Start only when I ask** (on Android: **Only when asked**): stops Life from starting background work on its own while keeping agents available when you ask.
+- **Start only when I ask** (on Android it is also called **Only when asked**, like the level above): stops Life from starting background work on its own while keeping agents available when you ask.
 - **Draft replies**: lets Life prepare reply drafts for incoming chats.
 - **New to-dos**: lets Life add important to-dos it hears you say, without asking. It skips shared lists. If you remove one, Life stops adding them until you turn this on again.
 

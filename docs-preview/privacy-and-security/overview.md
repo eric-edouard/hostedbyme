@@ -23,7 +23,7 @@ Life keeps your memory on your computer and encrypts traffic between your comput
 
 ## If you lose your phone
 
-1. On another paired device, open **Settings**, **Security**, **Connected apps** and remove the phone. Its access to Life ends, and any screen control stops.
+1. On another paired device, open **Settings**, **Security**, **Connected apps** and remove the phone. Its access to Life ends, and any screen control stops. Notifications without your text can still reach it for a while.
 2. Lock or erase it with Find My or Find My Device. Notifications already shown on it stay until then.
 3. Change your Mac password if you saved it on the phone.
 

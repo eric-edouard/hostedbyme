@@ -19,7 +19,7 @@ Publishing needs the computer's web address and the connector to be on. The priv
 
 1. **Request for a page** (You): The owner asks for a page in the conversation, for example a game or a report to share.
 
-   Asking for a page to share is also the approval to publish it: there is no second confirmation by default. If the page contains private details that the owner did not clearly mean to make public, the agent is told to show the preview and ask first. This is a judgment of the model, not a check in code.
+   Asking for a page to share is also the approval to publish it: there is no second confirmation by default. A connected assistant can also ask to publish in the owner's name, and Life cannot tell who typed the words. If the page contains private details that the owner did not clearly mean to make public, the agent is told to show the preview and ask first. This is a judgment of the model, not a check in code.
 
    The owner can also set defaults for all pages: Life's look or a neutral one, the footer, and a light and dark switch in the preview. See [From a question to an answer](/docs-preview/reference/how-it-works/answer).
 
@@ -41,9 +41,9 @@ Publishing needs the computer's web address and the connector to be on. The priv
 
    Drafts are in Life's own folder on the computer, outside memory. A new draft does not change a page that is already public.
 
-5. **Proof of the owner's request** (Computer): The publishing tool refuses unless the agent can point to words the owner said in the conversation.
+5. **Proof of the owner's request** (Computer): The publishing tool refuses unless the agent cites a request from the owner or a connected assistant in the conversation.
 
-   Ask Life must quote words of the owner from the current request, and code compares the quote. Another agent must name the request that was handed to it from the conversation. An agent with read-only access, which is what work started by a stranger's message gets at most, cannot publish.
+   Ask Life must quote words from the current request, and code compares the quote; a connected assistant can also send that request in the owner's name, and Life cannot tell who typed it. Another agent must name the request handed to it from the conversation. An agent with read-only access, which is what work started by a stranger's message gets at most, cannot publish.
 
    The limit is stated in SECURITY.md: an agent with full access runs as the owner on the computer and could change the list of public pages without this tool. The check stops strangers' words and honest mistakes, not a hostile program. See [What an agent may do](/docs-preview/reference/how-it-works/agent-limits).
 
