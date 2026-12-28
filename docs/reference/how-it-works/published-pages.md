@@ -93,4 +93,6 @@ Publishing needs the computer's web address and the connector to be on. The priv
 
    Turning off the connector makes all public pages unreachable at once. Neither can recall a copy that a visitor saved.
 
+Privacy and security: [Publish a web page](/docs/agents-and-ai/publish-a-web-page#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).

@@ -101,4 +101,6 @@ Outgoing translation review works in both the iPhone and Android apps. It appear
 
    For incoming messages in languages the owner does not read, the computer translates them in the background and the phone shows the translation in the chat.
 
+Privacy and security: [Writing style and translation](/docs/messaging/writing-style-and-translation#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).

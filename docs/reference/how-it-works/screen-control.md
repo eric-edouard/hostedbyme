@@ -97,4 +97,6 @@ It works from iPhone or Android, on a Mac or a Windows PC with an HEVC video enc
 
    On both Mac and Windows, while awake and unlocked, Settings → Computer also shows a small still picture, renewed about every 5 seconds while that page is in front. It uses the same checks, but allows no input, shows no sign from Life and writes no line.
 
+Privacy and security: [Screen and clipboard](/docs/control-your-computer/screen-and-clipboard#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).

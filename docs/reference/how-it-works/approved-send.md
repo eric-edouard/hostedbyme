@@ -113,4 +113,6 @@ There is one shorter way. In the Ask Life conversation (or through a connected a
 
    If one condition is missing, nothing is sent. The draft stays open with a Send button and the reason. See [Hey Life](/docs/reference/how-it-works/hey-life).
 
+Privacy and security: [Approve and send a message](/docs/messaging/approve-and-send-a-message#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).

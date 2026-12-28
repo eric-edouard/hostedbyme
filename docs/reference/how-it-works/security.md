@@ -117,4 +117,6 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    Windows packages are not signed. The Windows app compares each update with the checksum in the release feed. See [Signed, verifiable releases](/docs/reference/how-it-works/releases).
 
+Privacy and security: [Overview](/docs/privacy-and-security/overview).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).

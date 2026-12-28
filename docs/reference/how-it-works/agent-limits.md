@@ -79,4 +79,6 @@ The check of tool calls is partial. An agent with full access runs with the owne
 
    What remains is the model's judgment, and the rule that events give an agent facts instead of a stranger's words. See [Security and privacy](/docs/reference/how-it-works/security).
 
+Privacy and security: [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).

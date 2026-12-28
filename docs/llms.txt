@@ -136,7 +136,7 @@
 
 ## Reference
 
-- [How it works and maps](https://hostedbyme.app/docs/reference/how-it-works-and-maps.md): Where are the interactive maps and the 35 step-by-step mechanism pages? Each one is also linked from the page it explains.
+- [How it works and maps](https://hostedbyme.app/docs/reference/how-it-works-and-maps.md): Where are the interactive maps and the 35 step-by-step mechanism pages?
 - [MCP tools](https://hostedbyme.app/docs/reference/mcp-tools.md): Which tools exist, and which ones can write? Generated from code.
 - [Plugin API](https://hostedbyme.app/docs/reference/plugin-api.md): How do I build a plugin, and what can it declare and call? Generated from code.
 - [Memory files](https://hostedbyme.app/docs/reference/memory-files.md): What are the files and their formats?

@@ -339,7 +339,7 @@ Photos and screenshots are never sent. A repeated batch of screen text is ignore
 - `apps/server/src/host/http/satellite-routes.ts`: what the second Mac may post
 - `apps/server/src/host/watcher/satellite-runner.ts`: what the second Mac sends
 
-Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Pair or remove a device](/docs/devices-and-connections/pair-or-remove-a-device#privacy-and-security).
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Pair or remove a device](/docs/devices-and-connections/pair-or-remove-a-device#privacy-and-security), [Add a second Mac](/docs/devices-and-connections/add-a-second-mac#privacy-and-security) and [Connect ChatGPT or Claude](/docs/devices-and-connections/connect-chatgpt-or-claude#privacy-and-security).
 
 More detail: [Assistant access](/docs/reference/how-it-works/assistant-access) and [Security and privacy](/docs/reference/how-it-works/security).
 
@@ -520,9 +520,16 @@ A found quote proves the words were said. It does not prove they are true, or th
 - `apps/server/src/memory/episodes/`: the day call
 - `apps/server/src/memory/units/quote-check.ts`: the quote check
 
-Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Search](/docs/memory/search#privacy-and-security).
-
 More detail: [From a day to cited facts](/docs/reference/how-it-works/facts) and [Pages and situations](/docs/reference/how-it-works/pages).
+
+## Privacy and security
+
+- Reads: Messages, mail, notes, recordings and other enabled sources from the last 7 days.
+- Stored: Units, episodes, facts and pages stay on your computer as plain files, in a local Git repository that Life refuses to commit to if it has a remote. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
+- Leaves your computer: The text of new and changed units, and the facts used to write pages, go to your **Memory AI** provider with card numbers, IBANs and labelled secrets removed. Photos and scanned PDFs in messages are sent once to be described, without that filter. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
+- Who approves: Nobody. Memory is built automatically. You can [correct or delete](/docs/memory/correct-hide-or-delete) what it holds.
+- Turn it off: Set a source to **Off** in **Settings**, **Privacy**, **Data sources**. No single switch stops memory building.
+- Limits: Hiding a source from memory does not stop its text from going to your AI provider. Turning a source off keeps the facts already built from it.
 
 ---
 
@@ -1487,7 +1494,7 @@ This file exists only after a first move or a restore. Before that, setup cannot
 - `apps/server/src/host/backups/move-lease.ts`: which computer is active
 - `apps/server/src/memory/derived-stores.ts`: what is rebuilt
 
-Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Back up and restore](/docs/maintenance/back-up-and-restore#privacy-and-security).
+Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Back up and restore](/docs/maintenance/back-up-and-restore#privacy-and-security) and [Move to a new computer](/docs/maintenance/move-to-a-new-computer#privacy-and-security).
 
 More detail: [Encrypted backups and restore](/docs/reference/how-it-works/backups). To do it: [Move to a new computer](/docs/maintenance/move-to-a-new-computer).
 
@@ -4071,6 +4078,8 @@ Host state is local to the computer and is not committed to your data repository
 | `agent-service/agent-service.sqlite` | SQLite | Registered agents, waits, turns and queued events. |
 | `plugins/<id>/`, `plugin-data/<id>/` | Files / JSON | Installed plugins and their settings, state and annotations. |
 
+Privacy and security: [Storage and encryption](/docs/privacy-and-security/storage-and-encryption) and [Deletion and retention](/docs/privacy-and-security/deletion-and-retention).
+
 Next: [Architecture](/docs/reference/architecture).
 
 ---
@@ -4114,6 +4123,8 @@ Code in `apps/server/src/` flows downward: each layer imports only from layers a
 2. The memory pipeline builds deterministic units, then runs tool-free model calls to produce episodes, observations, pages and situations.
 3. The HTTP gateway serves the MCP connector (`/mcp`), phone sync and the Events extension.
 4. When an agent runs, Life passes memory and priorities to the embedded T3 server and enforces approvals, budgets and send guards in code.
+
+Privacy and security: [Overview](/docs/privacy-and-security/overview) and [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
 
 Next: [Contributing](/docs/reference/contributing).
 
@@ -4242,6 +4253,8 @@ The check of tool calls is partial. An agent with full access runs with the owne
 
    What remains is the model's judgment, and the rule that events give an agent facts instead of a stranger's words. See [Security and privacy](/docs/reference/how-it-works/security).
 
+Privacy and security: [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -4334,6 +4347,8 @@ Life does not run the models itself. It includes its own copy of the T3 server, 
 - **Result reported** (Phone): Shows the result once in the conversation, with one notification, or returns it to the agent that asked.
 
    The result belongs to the assignment. When the agent finishes, the assignment closes and starts no further turn.
+
+Privacy and security: [Agents](/docs/agents-and-ai/agents#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -4456,6 +4471,8 @@ The default is Claude at the lightest level. Memory work on a subscription adds 
 
    Cloud speech is off by default. If the owner turns it on, the sound goes to Microsoft's MAI model on Azure through OpenRouter, with the demand to keep nothing. That can be only the parts in a language Parakeet does not know, or everything. See [Transcription](/docs/reference/how-it-works/transcription).
 
+Privacy and security: [AI models and spending](/docs/agents-and-ai/ai-models-and-spending#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -4570,6 +4587,8 @@ This page describes the iPhone app.
    Examples are a signed-out account, a reached usage limit, a lost connection to the provider, or a restart. The phone shows fixed sentences, while the technical reason stays in the computer's log.
 
    After an interruption, Continue starts a new request that tells the model what was already done and passed on, and asks it to check before it acts again. There is no time limit on work that is running.
+
+Privacy and security: [Ask a question](/docs/ask-life/ask-a-question#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -4688,6 +4707,8 @@ There is one shorter way. In the Ask Life conversation (or through a connected a
 
    If one condition is missing, nothing is sent. The draft stays open with a Send button and the reason. See [Hey Life](/docs/reference/how-it-works/hey-life).
 
+Privacy and security: [Approve and send a message](/docs/messaging/approve-and-send-a-message#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -4790,6 +4811,8 @@ The address is created after a phone (iPhone or Android) is paired. New addresse
    The host removes the app and its renewal tokens together, and records the change. Even a token with time left is refused, because every call checks that the app is still paired. Pairing it again needs a new code.
 
    Turning off the connector stops the address for all assistants, and disconnects the phone too. What an assistant already read stays with the company that runs it.
+
+Privacy and security: [Connect ChatGPT or Claude](/docs/devices-and-connections/connect-chatgpt-or-claude#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -4895,6 +4918,8 @@ On a fresh installation, the automation level is “Asks first”: agents may st
 - **No matter opened** (Stored on your computer): The usual result: no matter, no agent, no notification. The message can still become a fact in memory.
 
    Doing nothing is an accepted answer, and the instructions to the model describe at length what should not be followed. The text stays in the source archive, and the separate reading that extracts facts still covers it, so the owner can ask about it later. See [From a day to cited facts](/docs/reference/how-it-works/facts).
+
+Privacy and security: [Matters](/docs/matters-and-plans/matters#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -5013,6 +5038,8 @@ The same backup moves Life to another computer. “Move to another computer…�
 
    The owner can resume on the old computer until another one has taken over. This also cancels the transfer of the web address.
 
+Privacy and security: [Back up and restore](/docs/maintenance/back-up-and-restore#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -5128,6 +5155,8 @@ Recordings do not create events: only new chat messages and emails do. A plan th
 
    An event that was confirmed before comes back as confirmed.
 
+Privacy and security: [To-dos, reminders and calendar](/docs/matters-and-plans/to-dos-reminders-and-calendar#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -5231,6 +5260,8 @@ Life reads the files of recent messages by itself: today's when they arrive, and
 
    The description becomes text of the day, next to Apple's place and scene words. This text can go to the AI provider like other text. Videos and screenshots are not described.
 
+Privacy and security: [Read and reply](/docs/messaging/read-and-reply#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -5317,6 +5348,8 @@ Nothing is deleted without a preview first. The owner or a connected assistant c
    A message that its sender deleted keeps its text. An edited message shows its last version. On a Mac, earlier versions of Apple Notes are kept as well.
 
    A message can be lost if it was deleted before it reached the computer, or if Life was off while more than 500 messages arrived in one chat. iMessage is not copied: Life reads it where Apple stores it. Life's code never deletes this archive. See [How messages arrive](/docs/reference/how-it-works/messages-in).
+
+Privacy and security: [Correct, hide or delete](/docs/memory/correct-hide-or-delete#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -5415,6 +5448,8 @@ These steps describe the iPhone app. The Android app has dictation too, with its
 
    In message fields the sound also survives a restart of the app. It is offered again only in the same chat, and is never sent by itself. Small fields keep it only while they are open.
 
+Privacy and security: [Hey Life and dictation](/docs/ask-life/hey-life-and-dictation#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -5511,6 +5546,8 @@ The work is done every half hour during the day, and in a longer run once a day 
    Besides a missing quote, code refuses a repeated fact and a person who is not on the list the model received. A report from an agent may close a to-do or a promise, but it cannot create any other fact.
 
    The refusals are kept with the record of the run, so that a repeated mistake of the model can be seen and corrected.
+
+Privacy and security: [A day becomes memory](/docs/how-its-built/memory/a-day-becomes-memory#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -5643,6 +5680,8 @@ Instant detection is off by default and needs an iPhone or Android phone with a 
 
    Every turn must be recognised as the owner by voice. A name the owner corrected by hand is not enough. If a voice has no name yet, the computer waits up to 40 seconds, and then refuses. A detected “Hey Life” that leads to nothing still ends with a visible reason, such as “That didn't sound like you”.
 
+Privacy and security: [Hey Life and dictation](/docs/ask-life/hey-life-and-dictation#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -5727,6 +5766,8 @@ Exports from ChatGPT, Claude, WhatsApp and Instagram can be added too. They rema
    Services change their formats without notice. The description contains patterns of file names, names of fields and counts, and no message. It is offered once as a draft, and leaves the computer only if the owner sends it. It needs a connected email account.
 
    An export that Life recognizes but cannot read is kept, and is tried again after an update. Any other unreadable file is refused and not kept. See [Updates without losing data](/docs/reference/how-it-works/updates).
+
+Privacy and security: [History and imports](/docs/sources/history-and-imports#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -5834,6 +5875,8 @@ Life also judges how close each person is to the owner, because only some people
    People in the owner's directory have a page until they are judged. A person who was close keeps the page as history.
 
    The facts about everybody else are not lost. They remain in memory, where a search finds them. See [Pages and situations](/docs/reference/how-it-works/pages).
+
+Privacy and security: [People and organizations](/docs/memory/people-and-organizations#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -5958,6 +6001,8 @@ The desktop app is the program that watches the others. It opens at login by def
 
    The computer cannot report that it is switched off itself. The phone does that. See [Private connection](/docs/reference/how-it-works/private-connection).
 
+Privacy and security: [Install on Mac](/docs/get-started/install-on-mac#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -6064,6 +6109,8 @@ The owner's word counts more than any reading by Life. A matter about money, leg
    An indirect clue is not enough to close a matter. Life holds it quietly and looks for better evidence.
 
    The owner is asked only when the matter is about money, legal affairs, health or a promise, and nothing else can settle it.
+
+Privacy and security: [Matters](/docs/matters-and-plans/matters#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -6182,6 +6229,8 @@ iMessage and Apple Mail exist only on a Mac. On Windows, Life runs the same six 
 
    The record survives a restart of Life. A failure is therefore not forgotten because the program started again.
 
+Privacy and security: [Connect a network](/docs/messaging/connect-a-network#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -6268,6 +6317,8 @@ There is one exception on iPhone: the Live Activity. For a question the owner as
    It contains the question, the latest step, the first line of the answer or the reason it ended, and up to three working agents with task title, step and provider. Each text is cut at 300 characters, an agent's title and step at 80, a provider's name at 40. Questions from Siri or from other apps are not included.
 
    Updates are sent on changes and every 5 minutes as a sign of life. After about 11 minutes without news, the phone says “No news from your computer”. Before each push, the voice server checks that the phone is still paired; if it cannot check, it sends nothing. Turning off Live Activities in iOS hides them on the iPhone, though updates may still leave the computer for a while.
+
+Privacy and security: [Notifications](/docs/matters-and-plans/notifications#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -6364,6 +6415,8 @@ The default level is “Life decides”. A busy moment delays a notification by 
 
    It does not invent what it cannot know. After the first moment where a level would have decided differently, the rest of the day might have gone differently too, so the result is marked as approximate. If the stored facts no longer explain the real decision, no comparison is shown for that request.
 
+Privacy and security: [Notifications](/docs/matters-and-plans/notifications#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -6454,6 +6507,8 @@ The personal add-ons (views and health, relationships, personas, histories) are 
    Life recognizes the owner's changes by comparing the file with what it had generated. Each change is stored as a correction, so it survives every later rewriting.
 
    The owner can also say it in a conversation. “That is wrong” removes a fact from everywhere. “That is over” moves it to history. The page follows in the next nightly run. See [Deletion and correction](/docs/reference/how-it-works/deletion).
+
+Privacy and security: [A day becomes memory](/docs/how-its-built/memory/a-day-becomes-memory#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -6590,6 +6645,8 @@ This page describes the iPhone app with a Limitless Pendant or an Omi. The Andro
 
    iOS starts an app again after such a crash and returns its Bluetooth connection. Pages that were not stored are not confirmed, so the pendant still has them. The exception is Omi firmware 3.0.21 to 3.0.23. The crash report shows the developer where the code stood still.
 
+Privacy and security: [Set up a pendant](/docs/voice-and-recordings/set-up-a-pendant#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -6693,6 +6750,8 @@ The link is on by default and starts at the first pairing. It depends on a publi
 
    The Connector switch stops the link, the relay traffic and the web address together. It is on by default. Turning it off from the phone disconnects that phone too, so it can only be turned on again at the computer.
 
+Privacy and security: [Pair or remove a device](/docs/devices-and-connections/pair-or-remove-a-device#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -6789,6 +6848,8 @@ Publishing needs the computer's web address and the connector to be on. The priv
    The same proof of the owner's words is needed. The entry is removed from the list, and the draft stays private on the computer. Publishing it again later creates a new link.
 
    Turning off the connector makes all public pages unreachable at once. Neither can recall a copy that a visitor saved.
+
+Privacy and security: [Publish a web page](/docs/agents-and-ai/publish-a-web-page#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -6901,6 +6962,8 @@ The limits: Windows packages are not signed. A Mac file can be published by hand
 
    After the GitHub release is public, the build goes to Apple's beta review and the external test group. Apple decides when those users receive it. TestFlight installs it according to each user's update setting.
 
+Privacy and security: [Updates](/docs/maintenance/updates#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -7001,6 +7064,8 @@ It works from iPhone or Android, on a Mac or a Windows PC with an HEVC video enc
    The line holds no picture, no typed word and no name of an app.
 
    On both Mac and Windows, while awake and unlocked, Settings → Computer also shows a small still picture, renewed about every 5 seconds while that page is in front. It uses the same checks, but allows no input, shows no sign from Life and writes no line.
+
+Privacy and security: [Screen and clipboard](/docs/control-your-computer/screen-and-clipboard#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -7133,6 +7198,8 @@ It is off until the owner turns it on, and it works on a Mac and on a Windows PC
 
    Turning it off does not delete anything. The owner deletes stored words separately.
 
+Privacy and security: [Screen Time and screen words](/docs/sources/screen-time-and-screen-words#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -7254,6 +7321,8 @@ SECURITY.md lists what leaves, who receives it and how to turn it off. A test fa
 
    Windows packages are not signed. The Windows app compares each update with the checksum in the release feed. See [Signed, verifiable releases](/docs/reference/how-it-works/releases).
 
+Privacy and security: [Overview](/docs/privacy-and-security/overview).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -7361,6 +7430,8 @@ Recognition is on by default and runs on the computer. Voice measurements are ne
 
    A guess stays a guess. It creates no person, changes no transcript and teaches no voice. It can appear as the first suggestion in the question. A sure guess also appears in search and reading as “named by Life”.
 
+Privacy and security: [Transcription and speakers](/docs/voice-and-recordings/transcription-and-speakers#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -7465,6 +7536,8 @@ Life changes the list only on the owner's words or tap. Automatic adding is a se
    This is the normal way to use a to-do list, and Life must not make it more difficult. Every such change is understood: title, note, day, list, priority and state.
 
    It is a statement about the list, and nothing more. An item with the title “Write to Tom” that the owner adds in the app does not make an agent write to Tom.
+
+Privacy and security: [To-dos, reminders and calendar](/docs/matters-and-plans/to-dos-reminders-and-calendar#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -7587,6 +7660,8 @@ No later step rewrites the words. A misheard word stays in the transcript, and t
 
    Raw recordings more than 30 days old are removed from the computer only after a separate backup copy of them succeeded. Without a backup folder they all stay. See [Encrypted backups and restore](/docs/reference/how-it-works/backups).
 
+Privacy and security: [Transcription and speakers](/docs/voice-and-recordings/transcription-and-speakers#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -7706,6 +7781,8 @@ The owner can accept an update on the phone or at the computer. On Windows, an u
 
    The iPhone app cannot install itself. The button opens TestFlight, Apple's app for test versions. With automatic updates turned on there, no action is needed. See [Signed, verifiable releases](/docs/reference/how-it-works/releases).
 
+Privacy and security: [Updates](/docs/maintenance/updates#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
 ---
@@ -7802,6 +7879,8 @@ These limits apply to this route. An agent with full access can also use other p
    This is optional and off until the owner connects it. It needs the 1Password command-line program, version 2.18 or later, and an access token that can see exactly one vault. The token is stored on the computer. The owner should give it read-only access.
 
    The card first receives only titles and user names. After the tap, code fetches that one login and checks its address again. Nothing is written to 1Password. Disconnecting it closes every browser that was opened with it.
+
+Privacy and security: [Website sign-in](/docs/agents-and-ai/website-sign-in#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).
 
@@ -7907,5 +7986,7 @@ Outgoing translation review works in both the iPhone and Android apps. It appear
    When the chat's language is not one the owner writes, the composer shows a translate toggle beside the microphone. On iPhone, messages the owner already typed in the chat's language are skipped automatically.
 
    For incoming messages in languages the owner does not read, the computer translates them in the background and the phone shows the translation in the chat.
+
+Privacy and security: [Writing style and translation](/docs/messaging/writing-style-and-translation#privacy-and-security).
 
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).

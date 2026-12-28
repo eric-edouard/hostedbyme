@@ -93,4 +93,6 @@ These steps describe the iPhone app. The Android app has dictation too, with its
 
    In message fields the sound also survives a restart of the app. It is offered again only in the same chat, and is never sent by itself. Small fields keep it only while they are open.
 
+Privacy and security: [Hey Life and dictation](/docs/ask-life/hey-life-and-dictation#privacy-and-security).
+
 Next: [How it works and maps](/docs/reference/how-it-works-and-maps).

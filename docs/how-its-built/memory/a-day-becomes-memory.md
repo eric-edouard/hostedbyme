@@ -48,6 +48,13 @@ A found quote proves the words were said. It does not prove they are true, or th
 - `apps/server/src/memory/episodes/`: the day call
 - `apps/server/src/memory/units/quote-check.ts`: the quote check
 
-Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Search](/docs/memory/search#privacy-and-security).
-
 More detail: [From a day to cited facts](/docs/reference/how-it-works/facts) and [Pages and situations](/docs/reference/how-it-works/pages).
+
+## Privacy and security
+
+- Reads: Messages, mail, notes, recordings and other enabled sources from the last 7 days.
+- Stored: Units, episodes, facts and pages stay on your computer as plain files, in a local Git repository that Life refuses to commit to if it has a remote. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
+- Leaves your computer: The text of new and changed units, and the facts used to write pages, go to your **Memory AI** provider with card numbers, IBANs and labelled secrets removed. Photos and scanned PDFs in messages are sent once to be described, without that filter. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
+- Who approves: Nobody. Memory is built automatically. You can [correct or delete](/docs/memory/correct-hide-or-delete) what it holds.
+- Turn it off: Set a source to **Off** in **Settings**, **Privacy**, **Data sources**. No single switch stops memory building.
+- Limits: Hiding a source from memory does not stop its text from going to your AI provider. Turning a source off keeps the facts already built from it.
