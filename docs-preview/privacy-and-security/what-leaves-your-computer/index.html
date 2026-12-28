@@ -36,7 +36,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><link href="/docs-preview/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs-preview/_astro/WebMcp.4TxG1-by.css"><link rel="stylesheet" href="/docs-preview/_astro/_..Dn4LnUbZ.css"><script type="module" src="/docs-preview/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs-preview"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
+--><link href="/docs-preview/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs-preview/_astro/WebMcp.C3ydgVqj.css"><link rel="stylesheet" href="/docs-preview/_astro/_..Dn4LnUbZ.css"><script type="module" src="/docs-preview/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs-preview"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
   <title>Life</title>
   <g fill="currentColor">
     <path
@@ -155,8 +155,13 @@ SOFTWARE.
 </tr>
 <tr>
 <td>Life’s push relay and Apple, for Live Activities on iPhone</td>
-<td>Your question, the first line of the answer or why it failed, agent task titles, steps and providers</td>
+<td>Your question, Life’s current step, the first line of the answer or why it ended, times, the question’s ID, whether Life waits for your Face ID, and agent task titles, steps and providers</td>
 <td>Yes</td>
+</tr>
+<tr>
+<td>Cloudflare, Google and Quad9 name servers</td>
+<td>A request for the phone relay’s address, and your IP address, when your network’s own name servers don’t answer</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
@@ -198,16 +203,34 @@ SOFTWARE.
 </thead>
 <tbody>
 <tr>
-<td>GitHub</td>
+<td>GitHub, for updates</td>
 <td>Your IP address, when Life checks for updates</td>
 <td>On</td>
 <td><strong>Updates</strong> in <strong>Settings</strong>, <strong>Computer</strong></td>
 </tr>
 <tr>
-<td>Hugging Face</td>
-<td>Your IP address, when a model is downloaded</td>
+<td>Hugging Face, for search by meaning</td>
+<td>Your IP address, when the model is downloaded</td>
 <td>On</td>
 <td><strong>Search by meaning</strong> in <strong>Settings</strong>, <strong>AI usage</strong>, <strong>Accounts and models</strong></td>
+</tr>
+<tr>
+<td>Hugging Face, for photo descriptions on a Mac</td>
+<td>Your IP address, when the model is downloaded</td>
+<td>On when Photos is a source</td>
+<td>Turn off Photos in <strong>Settings</strong>, <strong>Privacy</strong>, <strong>Data sources</strong></td>
+</tr>
+<tr>
+<td>Hugging Face and GitHub, for speech and speaker recognition</td>
+<td>Your IP address, when the models and their code are downloaded</td>
+<td>Automatic on Macs that can transcribe locally, otherwise when speech is set up</td>
+<td>Skip the speech step during setup. Macs that can transcribe locally have no switch for this download</td>
+</tr>
+<tr>
+<td>GitHub, for iMessage reactions, edits and unsends</td>
+<td>Your IP address, when the tool is downloaded</td>
+<td>Off</td>
+<td>Do not <a href="/docs-preview/messaging/imessage">unlock those actions</a></td>
 </tr>
 <tr>
 <td>Astral, PyPI, npm and Anthropic</td>
