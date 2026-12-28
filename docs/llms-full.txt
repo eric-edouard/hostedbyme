@@ -333,8 +333,12 @@ The owner copies a pairing key starting with `LIFE1-` from the host. The key wor
 | `POST /satellite/screen-words` | Up to 50 screen readings as text |
 | `POST /satellite/heartbeat` | Device name, version, state and missing permissions, sent every 5 minutes; the host replies with its version and update-check setting |
 | `GET /satellite/config` | Host name and collection settings |
+| `GET /satellite/commands` | Read-only commands from the owner's agents, while **Files** is on; held up to 10 seconds |
+| `POST /satellite/commands/:id` | One command's output, of any size, with its exit code and the end of its errors |
 
-Photos and screenshots are never uploaded. Duplicate batches of screen text are ignored. Unknown fields in uploads are stripped, and a batch rejected because of a version mismatch stays in the queue.
+The photo and screen routes never carry a photo or a screenshot. Duplicate batches of screen text are ignored. Unknown fields in uploads are stripped, and a batch rejected because of a version mismatch stays in the queue.
+
+**Files** is stored on the second Mac, and no host answer changes it. While it is on, an agent's `run_read_only_on_second_mac` call waits in the gateway's memory until the second Mac asks for work. The second Mac runs the command in a macOS sandbox that allows reading files, running programs and writing to one temporary folder, and refuses the network, other apps and the Keychain service. The output is saved as a file on the host, and the tool returns its path and the first 40,000 bytes of text. Only agents at full power have the tool.
 
 When the host's version is newer and its update checks are on, the second Mac installs that release automatically from GitHub using Sparkle, which verifies the signature and refuses older versions.
 
@@ -344,6 +348,8 @@ When the host's version is newer and its update checks are on, the second Mac in
 - `apps/server/src/host/connector/oauth.ts`: pairing and token issuance
 - `apps/server/src/host/http/satellite-routes.ts`: second Mac HTTP routes
 - `apps/server/src/host/watcher/satellite-runner.ts`: second Mac upload client
+- `apps/server/src/host/watcher/satellite-files.ts`: commands on the second Mac and their sandbox
+- `apps/server/src/host/connector/second-mac.ts`: command queue on the host
 
 Privacy and security: what each part reads, stores and sends, and how to turn it off:
 
@@ -1898,7 +1904,8 @@ The list can miss a copy worded differently. Search for it again afterwards.
 | Copy | How to remove it |
 | --- | --- |
 | The original message, email, note or photo | Delete it in its own app |
-| Life's archive of messages and recordings on your computer | No option yet |
+| Life's archive of messages and past recordings on your computer | No option yet |
+| New pendant recordings | **Settings** → **Pendant** → **Recording privacy**. See [Choose what Life keeps](/docs/voice-and-recordings/record-and-replay#choose-what-life-keeps) |
 | Older versions of the memory on your computer | No option yet |
 | Encrypted backups | They expire, or delete the backup folder |
 
@@ -1983,7 +1990,7 @@ Detection on the phone is off by default. Your computer finds "Hey Life" in uplo
 
 Your iPhone or Android phone detects "Hey Life" on device and cuts the request after 1.2 seconds of quiet. Your computer then checks whether you finished, cancelled or triggered it by accident. If the phone misses the live wake, or the switch is off, your computer finds "Hey Life" in the uploaded recording and answers later.
 
-You can also press the pendant button just after speaking: a short press on a Limitless pendant, or one tap on an Omi that streams live. Life then takes what you just said as the request.
+You can also press the pendant button just after speaking: a short press on a Limitless pendant, or one tap on an Omi that streams live. Life then acts on what was just heard, by you or the people near you, following your button instruction. On iPhone and Android, change it in **Settings** › **Pendant** › **When I press the button**, or ask Life. A press works in silence too. If anyone else spoke, or a voice is unsure, outgoing messages wait for **Send**.
 
 ## Voice verification
 
@@ -2050,7 +2057,7 @@ Widgets show what the app last read. Tapping opens Life; no widget tap sends a m
 ## Privacy and security
 
 - Reads: Siri reads your question, Life's answer, close contacts' names and details of a person you ask about. Widgets read cached request titles and upcoming items.
-- Stored: Widget cache stays on your phone, excluded from cloud backup, and clears when you unpair.
+- Stored: Widget cache stays on your phone, excluded from cloud backup, and clears when you tap Forget or pair again.
 - Leaves your computer: Siri sends your question, answer and requested person details to Apple. iPhone Live Activities send your question, step, the answer's first line, and your agents' task titles, steps and AI providers in plain text through Life's push relay and Apple. Android uses ID-only pushes and fetches text over the encrypted link.
 - Who approves: You, by unlocking your iPhone to ask Life through Siri, or by adding widgets.
 - Turn it off: Turn off **Siri** in **Settings**, **Phone**, **Text and messaging**, **Siri**, disable Live Activities in iPhone Settings, or remove widgets.
@@ -2370,7 +2377,18 @@ If the pendant does not confirm, Life warns that the change may not have happene
 
 A pendant records all speech within earshot, including people who do not know it is running. Life has no built-in consent prompt or automatic pause when others speak. Pause recording whenever someone does not consent or where local law requires permission.
 
+## Choose what Life keeps
+
+On your phone, open **Settings** → **Pendant** → **Recording privacy**. By default Life keeps everyone’s voices, audio and words. Changes apply to new recordings. To keep less, choose **Use this setting**. Keeping more takes effect as soon as you tap.
+
+- **My conversations** keeps conversations you take part in. Your computer needs local speech recognition and a sample of your voice. During setup, Life offers this choice after learning your voice. Skipping leaves your settings alone.
+- **Words only** deletes the audio once the words are clear. Earlier recordings stay. **Save a copy** still includes the last day’s audio held on your phone.
+
+With **My conversations**, open **New voices** under **Pendant** to review conversations Life thinks you missed. Tap a row to listen. **Keep** saves the whole conversation. **Delete now** asks for confirmation. Otherwise Life deletes it at the time shown. Life does not use those words while they wait.
+
 ## Replay a recording
+
+A recording saved as words only says “Audio not kept”. Choosing to keep less clears the recordings your phone kept for playback.
 
 Play clips in Life on your phone from voice cards, search results or **Voice recognition**. A clip shows its words, highlights them as they play and plays from a word you tap.
 
@@ -3090,6 +3108,7 @@ Ask Life may also speak first. When you open the phone app, it may show one shor
 - Steer or stop Ask Life: send a follow-up while it is working, or tap Stop.
 - Follow work: while background agents run, the **Life** tab shows a progress ring for each running turn, up to three, with a short step. Tap it to open **Working on**.
 - Manage agents: ask Life to add or rename an agent, or to move a matter or an agent to another AI.
+- Know when one can't run: Life tells you once, in the chat and with a notification, when an agent can't run or a move you asked for fails, and why. An agent gets about ten minutes to recover first.
 - Stop a background agent: open its agent page in the Life app (iPhone, Android or Mac), tap **Stop** and confirm. Tap **Start again** later to resume it, or change its AI, model and thinking effort from the same page.
 
 ## What Life blocks, and what it cannot stop
@@ -3453,7 +3472,7 @@ Source: https://hostedbyme.app/docs/devices-and-connections/connect-t3-code
 
 T3 Code threads can send their questions to Life as cards, wait for your answer and continue with it. Life can also start, read and steer threads in your T3 Code when you ask it to. You can set up either direction alone.
 
-This is an advanced setup with terminal commands. It needs a Mac running a Life version later than 1.5.0, and your own [T3 Code](https://t3.codes). Run the commands on the Mac where Life runs, unless a step says otherwise. Life includes its own T3 Code server for its agents. It is separate from yours.
+This is an advanced setup with terminal commands. It needs a Mac running a Life version later than 1.6.0, and your own [T3 Code](https://t3.codes). Run the commands on the Mac where Life runs, unless a step says otherwise. Life includes its own T3 Code server for its agents. It is separate from yours.
 
 ## Let threads ask you through Life
 
@@ -3590,15 +3609,15 @@ Next: [Install a plugin](/docs/devices-and-connections/install-a-plugin).
 # Add a second Mac
 Source: https://hostedbyme.app/docs/devices-and-connections/add-a-second-mac
 
-A second Mac runs Life as a helper that sends photo details, photo descriptions and on-screen words to your main computer without keeping a second copy of your memory. Your main computer can be Mac or Windows; the second computer must be a Mac.
+A second Mac runs Life as a helper that sends photo details, photo descriptions and on-screen words to your main computer without keeping a second copy of your memory. It can also let Life on your main computer find and read the files on that Mac. Your main computer can be Mac or Windows; the second computer must be a Mac.
 
 ## Connect a second Mac
 
 1. On your main computer, open Life, click your computer (or the **L** menu), and choose **Add a computer**, then **Copy key**.
 2. Install and open Life on the second Mac and choose to connect to your main computer.
-3. Click **Paste key**, confirm the name and address, and choose **Photos** and **Remember the screen**.
+3. Click **Paste key**, confirm the name and address, and choose **Photos**, **Remember the screen** and **Files**. **Files** is off until you turn it on.
 4. Click **Connect**.
-5. Grant **Full Disk Access** for Photos and **Screen Recording** for words on screen on the second Mac.
+5. Grant **Full Disk Access** for Photos and Files, and **Screen Recording** for words on screen on the second Mac.
 
 ## What it sends
 
@@ -3606,13 +3625,22 @@ A second Mac runs Life as a helper that sends photo details, photo descriptions 
 | --- | --- | --- |
 | **Photos** | Metadata and text descriptions generated locally | Raw image files |
 | **Remember the screen** | Text from non-excluded windows | Raw screenshots |
+| **Files** | What a command run by one of your agents prints, up to whole files | Every file no command read |
 | Status | Name, awake or sleeping state, switches, missing permissions | Everything else |
 
 Turning on **Remember the screen** on the second Mac replaces screen capture on your main computer.
 
+## Files
+
+With **Files** on, an agent on your main computer can run a shell command on the second Mac to find a file by name or content, read it and copy it to your main computer. The second Mac must be awake and online.
+
+macOS keeps the command read-only. It cannot change or delete a file, use the network, open or control an app, or use the Keychain service. It stops after 30 minutes, or when the second Mac has less than 5 GB free.
+
+Only the second Mac can turn **Files** on. If you pause there, resuming from your main computer leaves **Files** off.
+
 ## Pause or disconnect
 
-Open Life on the second Mac to pause sending, toggle **Photos** or **Remember the screen**, or click **Disconnect**. You can also revoke it in **Settings**, **Security**, **Connected apps** on your phone. What your main computer already received stays in memory.
+Open Life on the second Mac to pause sending, toggle **Photos**, **Remember the screen** or **Files**, or click **Disconnect**. You can also revoke it in **Settings**, **Security**, **Connected apps** on your phone. What your main computer already received stays in memory.
 
 ## Updates
 
@@ -3620,12 +3648,12 @@ While **Updates** is on on your main computer, the second Mac updates itself to 
 
 ## Privacy and security
 
-- Reads: Non-excluded on-screen text and your Photos library on the second Mac, based on your switches.
-- Stored: Pairing credentials and helper settings stay on the second Mac. Received text and descriptions are stored on your main computer.
-- Leaves your computer: Sent over an encrypted connection to your main computer's web address. Raw photos and screenshots do not leave the second Mac. While **Updates** is on on your main computer, the second Mac also contacts GitHub for the release matching your main computer's version.
+- Reads: Non-excluded on-screen text, your Photos library and, with **Files** on, any file on the second Mac, based on your switches.
+- Stored: Pairing credentials and helper settings stay on the second Mac. Received text and descriptions are stored on your main computer. Command output is kept there in a temporary folder that macOS clears.
+- Leaves your computer: Sent over an encrypted connection to your main computer's web address. **Photos** and **Remember the screen** never send raw photos or screenshots. With **Files** on, an agent can read any file, and what it reads goes to the AI provider you chose. While **Updates** is on on your main computer, the second Mac also contacts GitHub for the release matching your main computer's version.
 - Who approves: You, by copying the single-use key on your main computer and pasting it on the second Mac. Updates follow your main computer's version automatically once you update there.
 - Turn it off: Toggle the switches off, pause the helper or click **Disconnect** on the second Mac.
-- Limits: The helper can upload screen words, photo descriptions, photo details such as date, place and people's names, and status, and cannot read your memory or control your main computer.
+- Limits: The helper can upload screen words, photo descriptions, photo details such as date, place and people's names, command output while **Files** is on, and status, and cannot read your memory or control your main computer.
 
 How it works: [Device roles and permissions](/docs/how-its-built/devices/one-life-many-devices).
 
@@ -4012,7 +4040,7 @@ Most issues come from a sleeping computer, a revoked OS permission, a helper tha
 1. Computer is asleep or off: wake it. To keep it reachable, open **Settings**, **Computer**, **Computer sleep** and choose **Never**. At 10% battery or less it can still sleep, until it has power or more than 20%. A Mac can also sleep while it is too hot.
 2. Life was quit on Windows: quitting from the system tray stops everything, including messaging connections. Reopen Life.
 3. Connections are off: check **Other apps can connect** (**App connections** on Android) in **Settings**, **Computer**, **Connection and setup**, **Connection**.
-4. The phone was removed: generate a new QR code on your computer and pair again.
+4. The phone was removed: generate a new QR code on your computer and pair again. What was already kept on the phone stays until you tap Forget or pair again.
 
 ## A helper is stuck or red
 
@@ -4550,7 +4578,7 @@ The side in the first column opens the connection. Ports are on `127.0.0.1` unle
 | Agent service | Embedded T3 (port 46204) | HTTP and WebSocket | Agent turns |
 | Agents | Agent service (port 46202) | MCP over HTTP with a per-turn token | Agent tool calls |
 | Life.app | Host | Runs `life` commands; HTTP `/status/*` on port 46201 with a local key | Setup, status, network sign-in |
-| Second Mac | Gateway | HTTPS `/satellite/*` | Screen words and photo details |
+| Second Mac | Gateway | HTTPS `/satellite/*` | Screen words, photo details and the output of read-only file commands |
 | Host | Plugins | JSON-RPC 2.0 over stdio | Plugin calls |
 | Host | AI providers | The `claude` or `codex` program, or HTTPS to the AI provider the owner chose | Model calls |
 | Voice server | AI providers, OpenRouter | The same model code; HTTPS | Optional names and summaries; cloud transcription, off by default |
@@ -4675,7 +4703,7 @@ Iterate locally with single-file tests and changed-file lint:
 ## Platform expectations
 
 - macOS and Windows are both first-class hosts. Check both paths for shared host changes and note any untested platform.
-- iOS and Android are both first-class phone apps. Ship user-facing phone changes on both platforms together unless an explicit difference is approved.
+- The iPhone, Mac and Android apps are all first-class. Ship what a person sees on all three together, unless a difference is approved. A pull request that changes app code says what happens on each.
 - `apps/ios/Life/` builds for both iPhone and Mac Catalyst; keep shared views together and put platform-specific code in `Phone/` and `Mac/` folders.
 
 ## Development code
@@ -6162,13 +6190,13 @@ Instant detection is off by default and requires an iPhone or Android phone with
 
    There is no follow-up after a request closed by the AI model, after a cancelled one, or after one that ended in an error. A new “Hey Life” always starts a new request once the earlier one was sent.
 
-- **Pendant button** (Pendant): Marks the preceding speech as a request on a short button press, without “Hey Life”.
+- **Pendant button** (Pendant): Hands Life the preceding speech and the button instruction on a short button press, without “Hey Life”.
 
    The press works backwards: it comes after the request, not before it. It needs no detection on the iPhone, but it always uses Full recording transcription, so it is slower than the Transcription fast track.
 
    It works with a short press on a Limitless pendant and with one tap on an Omi that streams live. A long press on a Limitless pendant is different: it pauses or resumes recording. The iPhone ignores presses that the pendant repeats after a reconnection.
 
-   The computer takes the last uninterrupted speech before the press, with pauses of at most 15 seconds, and only words that began before it. If another person spoke last, or the word times cannot separate before from after, Life says so and does nothing.
+   The computer takes the last uninterrupted speech before the press, with pauses of at most 15 seconds, and only words that began before it. Each turn is marked as the owner, someone else or unsure. Only confirmed owner turns count as the owner’s words. Unless all turns are, an outgoing message waits for Send. With no speech, Life follows the button instruction alone.
 
 - **Full recording transcription** (Voice server): Uploads the complete recording to the voice server, which transcribes the audio and identifies speakers.
 

@@ -125,7 +125,7 @@
 - [Connect ChatGPT or Claude](https://hostedbyme.app/docs/devices-and-connections/connect-chatgpt-or-claude.md): Connect ChatGPT, Claude or another compatible assistant to Life and revoke access.
 - [Connect T3 Code](https://hostedbyme.app/docs/devices-and-connections/connect-t3-code.md): Let T3 Code threads ask you decisions through Life, and let Life start and steer threads in your T3 Code.
 - [Connect another Life](https://hostedbyme.app/docs/devices-and-connections/connect-another-life.md): Connect your Life to another person's Life, set sharing rules and disconnect.
-- [Add a second Mac](https://hostedbyme.app/docs/devices-and-connections/add-a-second-mac.md): Connect a second Mac to send photo details, photo descriptions and on-screen text to your main computer.
+- [Add a second Mac](https://hostedbyme.app/docs/devices-and-connections/add-a-second-mac.md): Connect a second Mac to send photo details, photo descriptions and on-screen text to your main computer, and to let Life read its files.
 - [Install a plugin](https://hostedbyme.app/docs/devices-and-connections/install-a-plugin.md): Review a plugin's manifest, install it from a local folder, set its secrets and settings, and remove it.
 
 ### Maintenance

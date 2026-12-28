@@ -36,7 +36,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..DkGQIbRf.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
+--><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..BWmQszL9.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
   <title>Life</title>
   <g fill="currentColor">
     <path
@@ -216,9 +216,18 @@ SOFTWARE.
 <td><code>GET /satellite/config</code></td>
 <td>Host name and collection settings</td>
 </tr>
+<tr>
+<td><code>GET /satellite/commands</code></td>
+<td>Read-only commands from the owner’s agents, while <strong>Files</strong> is on; held up to 10 seconds</td>
+</tr>
+<tr>
+<td><code>POST /satellite/commands/:id</code></td>
+<td>One command’s output, of any size, with its exit code and the end of its errors</td>
+</tr>
 </tbody>
 </table></div>
-<p>Photos and screenshots are never uploaded. Duplicate batches of screen text are ignored. Unknown fields in uploads are stripped, and a batch rejected because of a version mismatch stays in the queue.</p>
+<p>The photo and screen routes never carry a photo or a screenshot. Duplicate batches of screen text are ignored. Unknown fields in uploads are stripped, and a batch rejected because of a version mismatch stays in the queue.</p>
+<p><strong>Files</strong> is stored on the second Mac, and no host answer changes it. While it is on, an agent’s <code>run_read_only_on_second_mac</code> call waits in the gateway’s memory until the second Mac asks for work. The second Mac runs the command in a macOS sandbox that allows reading files, running programs and writing to one temporary folder, and refuses the network, other apps and the Keychain service. The output is saved as a file on the host, and the tool returns its path and the first 40,000 bytes of text. Only agents at full power have the tool.</p>
 <p>When the host’s version is newer and its update checks are on, the second Mac installs that release automatically from GitHub using Sparkle, which verifies the signature and refuses older versions.</p>
 <h2 id="in-the-code"><a class="blume-heading-anchor" href="#in-the-code">In the code</a></h2>
 <ul>
@@ -226,6 +235,8 @@ SOFTWARE.
 <li><code>apps/server/src/host/connector/oauth.ts</code>: pairing and token issuance</li>
 <li><code>apps/server/src/host/http/satellite-routes.ts</code>: second Mac HTTP routes</li>
 <li><code>apps/server/src/host/watcher/satellite-runner.ts</code>: second Mac upload client</li>
+<li><code>apps/server/src/host/watcher/satellite-files.ts</code>: commands on the second Mac and their sandbox</li>
+<li><code>apps/server/src/host/connector/second-mac.ts</code>: command queue on the host</li>
 </ul>
 <p>Privacy and security: what each part reads, stores and sends, and how to turn it off:</p>
 <ul>
