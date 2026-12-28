@@ -1279,33 +1279,29 @@ More detail: [Writing style profiles](/docs/reference/how-it-works/writing-style
 # Plugin system
 Source: https://hostedbyme.app/docs/how-its-built/agents/plugins
 
-At startup, Life reads enabled plugin folders from `$LIFE_STATE_DIR/plugins/`, starts either an in-process module or a stdio JSON-RPC subprocess, and registers the plugin's sources, tools, actions, payments backend, or event listener. Life never downloads or updates plugins over the network.
+Local plugins run on the owner’s computer, separately from the Life plugin for Claude. Life reads enabled plugin folders from `$LIFE_STATE_DIR/plugins/`, starts a stdio JSON-RPC subprocess, and registers the plugin's sources, tools, actions, payments backend, or event listener. Life never downloads or updates plugins over the network.
 
 ## Storage and layout
 
-Each plugin lives in its own immediate folder at `$LIFE_STATE_DIR/plugins/<id>/` with a `plugin.json` manifest. The folder name, `manifest.id`, and the runtime `id` returned by the plugin must match. Life skips symlinked plugin folders. An `entry` path, or a `command` that names a file, must resolve to a file inside the plugin folder.
+Each plugin lives in its own immediate folder at `$LIFE_STATE_DIR/plugins/<id>/` with a `plugin.json` manifest. The folder name, `manifest.id`, and the runtime `id` returned by the plugin must match. Life skips symlinked plugin folders. A path-qualified `command[0]` must resolve to a file inside the plugin folder.
 
 | Path | Contents |
 | --- | --- |
 | `$LIFE_STATE_DIR/plugins/<id>/` | Plugin manifest and code |
-| `$LIFE_STATE_DIR/plugins/state.json` | Disabled plugin ids and pending phone approval requests |
+| `$LIFE_STATE_DIR/plugins/state.json` | Installation ids, disabled plugin ids and pending phone approval requests |
 | `$LIFE_STATE_DIR/plugins/pending-actions.json` | Card-bound plugin actions waiting on the owner's answer |
 | `$LIFE_STATE_DIR/plugin-data/<id>/` | Plugin working data, `settings.json`, and `annotations.json` |
 | `$LIFE_STATE_DIR/plugin-secrets/<id>.json` | Per-plugin secrets (mode 0700/0600, excluded from exports and backups) |
 
-## In-process modules and subprocesses
-
-Each manifest specifies either `entry` or `command`, never both.
-
-An `entry` plugin is an ES module imported directly into Life's process. It exports a `LifePlugin` object as `default` or `plugin`, and may export a `configure({ dataDir, settings })` function called at load time before registration. It has access to Life's own environment and cannot make `host.*` calls.
+## Plugin process
 
 A `command` plugin is a child process speaking newline-delimited JSON-RPC 2.0 over stdin and stdout, with stderr ignored and the plugin folder as working directory. Its environment contains only a fixed list of base variables (`MODEL_ENV`), `LIFE_PLUGIN_ID`, `LIFE_PLUGIN_DATA_DIR` (omitted when `permissions.dataDir` is `false`), and any keys declared in `permissions.secrets`. Stored plugin secrets are injected when those keys are not already set in the host environment.
 
 ## Load and approval state
 
-The main process and the search worker each load plugins once, at startup. Installing, approving, enabling, disabling, or removing a plugin, or changing its manifest settings or secrets, takes effect for running Life services after Life restarts.
+The host and each search worker check every three seconds. They restart only plugins whose installation, settings or secrets changed. Each install gets a random id. Life checks that id, the switch and pending approval before each call, launch, queued write, reply, host request and cached source read. Unreadable state closes the child. Replacement invalidates earlier cards. Work already done outside Life cannot be undone.
 
-When the owner runs `bun life plugin install <folder>` or `bun life plugin enable <id>` without `--yes`, Life records the plugin in both `disabled` and `pendingApproval` in `state.json` and sends a 24-hour approval card to the owner's phone listing its mode, capabilities, and declared permissions. `loadPlugins()` skips any plugin in `disabled` or `pendingApproval`. **Allow** enables the plugin for the next start. **Deny** leaves it disabled.
+When the owner runs `bun life plugin install <folder>` or `bun life plugin enable <id>` without `--yes`, Life records the plugin in both `disabled` and `pendingApproval` in `state.json` and sends a 24-hour approval card to the owner's phone listing its capabilities and declared permissions. `loadPlugins()` skips any plugin in `disabled` or `pendingApproval`. **Allow** enables the plugin automatically. **Deny** leaves it disabled.
 
 Passing `--yes` enables the plugin in `state.json` without a card. A valid folder placed directly in `$LIFE_STATE_DIR/plugins/` with no entry in `state.json` is treated as enabled on the next start without a card. If `state.json` or a plugin manifest is malformed, Life logs the error and skips loading rather than crashing.
 
@@ -1319,9 +1315,8 @@ If `capabilities` is present in `plugin.json`, Life rejects a plugin that regist
 | `tools` | Mounts read-only MCP tools on `/mcp` and `/reads` named `<plugin_id>_<tool_name>` (hyphens become underscores). Built-in tool names cannot be shadowed. Answers and errors (up to 2,000 characters) are wrapped as data. |
 | `actions` | Mounts read-only proposal tools on `/mcp` and `/reads` named `<plugin_id>_<action_name>`, enables `host.submitCard`, and enables 1-tap annotation actions (`POST /plugins/propose-action`). Up to 20 actions per plugin. |
 | `events` | Subscribes to `day.closed`, `draft.created`, `exchange.settled`, or `message.received`. Life sends each event to all subscribed plugins in parallel. One plugin's error is logged and does not affect the others. |
-| `annotations` | Allows `host.setAnnotation` and `host.deleteAnnotation`. Life stores up to 1,000 annotations per plugin, removes the least recently used first, and shows them on chats, drafts, matters, messages and people. It accepts annotations on a day but does not show them yet. |
-| `payments` | Adds a payments source under the plugin's id. Life reads the one named in the `payments.backend` setting. The switch in **Settings** only selects a plugin whose id is `money`. |
-| `todoList` | Accepted in `plugin.json` validation, but does not register a to-do list backend yet. |
+| `annotations` | Allows `host.setAnnotation` and `host.deleteAnnotation`. Life stores up to 1,000 annotations per plugin, removes the least recently used first, and shows them on chats, drafts, matters, messages and people. |
+| `payments` | Life reads transactions from the sole registered provider. With multiple providers it reads none and explains why in Integrations. |
 
 ## Action approval and single execution
 
@@ -1345,7 +1340,7 @@ Life stops a subprocess when a call exceeds `timeoutMs` (10 seconds by default, 
 
 ## Trust limits
 
-Plugins are not sandboxed. Both in-process modules and subprocesses run as the owner's OS user and can read local files or contact any network host regardless of `permissions.network`, including inside tools declared as read-only.
+Plugins are not sandboxed. Plugin processes run as the owner's OS user and can read local files or contact any network host regardless of `permissions.network`, including inside tools declared as read-only.
 
 Plugin CLI mutations (`install`, `enable`, `disable`, `remove`, `secret`) are refused when a registered agent runs them. Plugin settings (`_enabled`, `_chats`, and manifest fields) cannot be changed by voice or by an agent. A connected assistant with owner access calling `answer_request_for_owner` can approve a plugin install card or action card in the owner's name.
 
@@ -3641,13 +3636,15 @@ Next: [Connect ChatGPT or Claude](/docs/devices-and-connections/connect-chatgpt-
 # Install a plugin
 Source: https://hostedbyme.app/docs/devices-and-connections/install-a-plugin
 
-Plugins add data sources, read-only tools, card actions, annotations, event listeners or payment trackers from a local folder on your computer. Life does not download plugins over the network. Plugins installed or enabled with the CLI stay disabled until you approve them, though a valid folder placed directly in `$LIFE_STATE_DIR/plugins/` can run at the next start without a card.
+Local plugins are separate from the Life plugin for Claude. They add data sources, read-only tools, card actions, annotations, event listeners or payment trackers from a local folder on your computer. Life does not download plugins over the network. Plugins installed or enabled with the CLI stay disabled until you approve them, though a valid folder placed directly in `$LIFE_STATE_DIR/plugins/` can run at the next start without a card.
+
+For a folder placed by hand, run `bun life plugin enable <id>` to give it the installation id required for actions.
 
 ## Review a plugin first
 
 Before installing, read the plugin's `plugin.json` manifest and code:
 
-- Mode: runs inside Life's process (`entry`) or as a separate subprocess (`command`) on your computer.
+- Command: what Life starts as a separate process on your computer.
 - Capabilities: which features it adds (sources, tools, actions, events, annotations or payments).
 - Permissions: which memory scopes it asks to read, whether it uses a data folder, which secrets it asks for and which network hosts it declares. Declared network hosts are informational; the OS does not block other hosts.
 
@@ -3661,7 +3658,7 @@ bun life plugin status
 ```
 
 1. Installing without `--yes` leaves the plugin disabled in pending approval and sends a 24-hour approval card to your phone. Tap **Allow** to approve it, or pass `--yes` to enable it from the terminal without a phone card.
-2. Restart Life so it loads the approved plugin.
+2. Life starts the approved plugin automatically.
 
 To replace an installed plugin that has the same id, add `--force`.
 
@@ -3669,7 +3666,7 @@ When a plugin proposes an action, Life sends a card to your phone. Code runs the
 
 ## Manage secrets
 
-Subprocess plugins only receive environment variables listed in `permissions.secrets`. Store secrets per plugin using the CLI:
+Life passes a small set of basic environment variables and the secrets listed in `permissions.secrets`. Store secrets per plugin using the CLI:
 
 ```bash
 printf '%s' "$MY_TOKEN" | bun life plugin secret set <id> <KEY> --stdin
@@ -3701,10 +3698,9 @@ You can also disable or re-enable an approved plugin from **Settings**, **Comput
 
 ## When changes take effect
 
-Life loads plugins only when it starts.
+Life checks every three seconds for installs, approvals, settings and secrets. Turning a plugin off or replacing it blocks its next call immediately. Life cannot undo work already done outside Life. An approval or action card for a previous installation cannot authorize its replacement.
 
-- Requires restarting Life: installing, approving or enabling a plugin; unloading a disabled or removed plugin's process, tools, actions, source, payments backend or event listener; changing a plugin's custom manifest settings; setting or unsetting plugin secrets. One-shot CLI runs and the next nightly run pick up changes on their next start.
-- Takes effect right away: changing **Allowed chats** (`plugin.<id>._chats`). Disabling or removing a plugin also hides its annotations and blocks its 1-tap annotation actions right away, and removing a plugin cancels any pending action cards for it.
+Leave just one payments plugin on to read transactions. If several are on, Life reads none. You can still choose the apps you pay with independently.
 
 ## Privacy and security
 
@@ -3712,8 +3708,8 @@ Life loads plugins only when it starts.
 - Stored: Plugin code lives in `$LIFE_STATE_DIR/plugins/<id>/`; plugin data, settings and annotations live in `$LIFE_STATE_DIR/plugin-data/<id>/`; plugin secrets live in `$LIFE_STATE_DIR/plugin-secrets/<id>.json` and are excluded from backups and exports.
 - Leaves your computer: Life does not fetch plugins, but plugin code can contact any network host.
 - Who approves: You, on the command line, on the approval card, and on each action card (a folder placed directly in `$LIFE_STATE_DIR/plugins/` can run at the next start without a card). A connected assistant with owner access can answer these cards in your name.
-- Turn it off: Disable in **Settings**, **Computer**, **Connection and setup**, **Plugins**, or run `bun life plugin disable <id>` or `bun life plugin remove <id> --purge-data`, then restart Life.
-- Limits: Plugins are not sandboxed. Both in-process and subprocess plugins run as your computer user and can read files or contact the network beyond what the manifest declares.
+- Turn it off: Disable in **Settings**, **Computer**, **Connection and setup**, **Plugins**, or run `bun life plugin disable <id>` or `bun life plugin remove <id> --purge-data`.
+- Limits: Plugins are not sandboxed. Plugins run as your computer user and can read files or contact the network beyond what the manifest declares.
 
 How it works: [Plugin system](/docs/how-its-built/agents/plugins). Build a plugin: [Plugin API](/docs/reference/plugin-api).
 
@@ -4229,18 +4225,17 @@ Next: [Plugin API](/docs/reference/plugin-api).
 # Plugin API
 Source: https://hostedbyme.app/docs/reference/plugin-api
 
-A Life plugin is a local folder under `$LIFE_STATE_DIR/plugins/<id>/` with a `plugin.json` manifest and either an in-process ES module (`entry`) or a stdio JSON-RPC 2.0 subprocess (`command`). Life loads enabled plugins once at startup and never fetches plugins over the network.
+A Life plugin is a local folder under `$LIFE_STATE_DIR/plugins/<id>/` with a `plugin.json` manifest and a stdio JSON-RPC 2.0 subprocess (`command`). Life checks for changes every three seconds and never fetches plugins over the network.
 
 ## Manifest (`plugin.json`)
 
-Every plugin declares `id` (matching its folder name and runtime `id`), `name`, and exactly one of `entry` or `command`.
+Every plugin declares `id` (matching its folder name and runtime `id`), `name`, and `command`.
 
 | Field | Required | Format and limits |
 | --- | --- | --- |
 | `id` | Yes | Matches `^[a-z0-9][a-z0-9-]{0,39}$` (1 to 40 chars). Cannot match a built-in source name on install. |
 | `name` | Yes | Display name, 1 to 80 characters. |
-| `entry` | One of `entry` or `command` | Relative path to an in-process ES module exporting `default` or `plugin` (confined inside the plugin folder). |
-| `command` | One of `entry` or `command` | Non-empty argv array for a stdio JSON-RPC 2.0 subprocess, such as `["bun", "server.ts"]`. Path-qualified `command[0]` must stay inside the plugin folder; bare names resolve via `PATH`. |
+| `command` | Yes | Non-empty argv array for a stdio JSON-RPC 2.0 subprocess, such as `["bun", "server.ts"]`. Path-qualified `command[0]` must stay inside the plugin folder; bare names resolve via `PATH`. |
 | `capabilities` | No | Up to 10 values. When present, Life refuses registrations outside this list; `host.submitCard`, `host.setAnnotation` and `host.deleteAnnotation` always require their capability to be listed. |
 | `events` | No | Up to 4 subscribed domain events: `day.closed`, `draft.created`, `exchange.settled`, `message.received`. |
 | `permissions` | No | Optional `dataDir` (boolean, default `true`), `memoryRead` (up to 10 scopes), `network` (up to 20 strings, 1 to 120 chars each, informational only), and `secrets` (up to 20 keys matching `^[A-Z][A-Z0-9_]{0,63}$`). |
@@ -4253,17 +4248,16 @@ Every plugin declares `id` (matching its folder name and runtime `id`), `name`, 
 | --- | --- |
 | `actions` | Propose card-gated actions (`actions.propose`), submit proactive cards (`host.submitCard`), and execute once on owner approval (`actions.execute`). |
 | `annotations` | Attach and remove read-time entity annotations via `host.setAnnotation` and `host.deleteAnnotation`. |
-| `events` | Receive domain notifications (`events.notify` or `onEvent`). |
-| `payments` | Supply a payments backend (`payments.between`, `payments.readSync`). |
-| `source` | Ingest records as a data source (`source.sync`, `source.newest`, or in-process `read`). |
-| `todoList` | Accepted in the manifest, but does not register a to-do list backend yet. |
+| `events` | Receive domain notifications (`events.notify`). |
+| `payments` | Supply payments when exactly one provider is registered (`payments.between`, `payments.readSync`). |
+| `source` | Ingest records as a data source (`source.sync`, `source.newest`). |
 | `tools` | Expose read-only MCP tools prefixed `<plugin_id>_` (hyphens become underscores) (`tools.call`). |
 
 - Memory read scopes (`permissions.memoryRead`): `chat`, `day`, `matters`, `messages`, `observations`, `people`, `places`.
 - Source kinds (`source.kind`): `chat`, `mail`, `own_writing`, `photos`.
 - Holding nouns (`source.holding.noun`): `calls`, `commits`, `conversations`, `events`, `items`, `messages`, `notes`, `photos`, `readings`, `tasks`.
 - Domain events (`events`): `day.closed`, `draft.created`, `exchange.settled`, `message.received`.
-- Annotation entity kinds (`entity.kind`): `chat`, `day`, `draft`, `matter`, `message`, `person` (`day` is accepted on write but not projected on any read surface yet).
+- Annotation entity kinds (`entity.kind`): `chat`, `draft`, `matter`, `message`, `person`.
 - Annotation tones (`tone`): `caution`, `info`, `neutral`, `warning` (default `neutral`).
 
 ## Subprocess protocol (Life to plugin)
@@ -4305,7 +4299,7 @@ Record shapes validated at the boundary:
 
 ## Host reverse-RPC calls (plugin to Life)
 
-Subprocess plugins can send JSON-RPC 2.0 requests back to Life over stdout and read replies from stdin (at most 4 concurrent in-flight calls per plugin). In-process (`entry`) modules do not have a reverse-RPC channel.
+Subprocess plugins can send JSON-RPC 2.0 requests back to Life over stdout and read replies from stdin (at most 4 concurrent in-flight calls per plugin).
 
 | Method | Required declaration | Params | Result |
 | --- | --- | --- | --- |
@@ -4337,57 +4331,6 @@ Subprocess plugins can send JSON-RPC 2.0 requests back to Life over stdout and r
 | `-32601` | Unknown `host.*` method name. |
 | `-32602` | Invalid params: schema validation failed, `query.chat` missing for `chat`, or unknown action name. |
 | `-32603` | Unexpected internal host error. |
-
-## In-process (`entry`) module contract and example
-
-An in-process plugin exports a `LifePlugin` object as `default` or named `plugin`: `{ id, name, source?, tools?, actions?, payments?, onEvent? }`. It may also export `configure({ dataDir, settings })`, which Life calls after validation and before registering capabilities. In-process plugins run directly inside Life's process without environment scrubbing, `permissions.secrets` injection, or `host.*` reverse-RPC calls.
-
-Manifest (`plugin.json`):
-
-```json
-{
-  "capabilities": [
-    "tools"
-  ],
-  "entry": "./index.ts",
-  "id": "hello-esm",
-  "name": "Hello ESM",
-  "permissions": {
-    "dataDir": false
-  }
-}
-```
-
-Module (`index.ts`):
-
-```ts
-let greeting = "hello";
-
-export function configure({
-  settings,
-}: {
-  dataDir: string;
-  settings: Record<string, unknown>;
-}) {
-  if (typeof settings.greeting === "string" && settings.greeting.length > 0) {
-    greeting = settings.greeting;
-  }
-}
-
-export default {
-  id: "hello-esm",
-  name: "Hello ESM",
-  tools: [
-    {
-      description: "Return a greeting.",
-      name: "greet",
-      async run() {
-        return { greeting };
-      },
-    },
-  ],
-};
-```
 
 ## Subprocess (`command`) minimal example
 
@@ -4449,7 +4392,7 @@ LIFE_STATE_DIR="$STATE_DIR" bun life plugin status
 LIFE_STATE_DIR="$STATE_DIR" bun life plugin remove hello-example --purge-data
 ```
 
-When installing into a running Life instance, restart Life after installing, approving, disabling, or changing manifest settings or secrets so running services load the new state. For a complete multi-capability example (`source`, `tools`, `actions`, `settings`, `secrets`), see [`examples/plugins/github`](https://github.com/eric-edouard/life/tree/main/examples/plugins/github).
+Life reloads approved installs, settings and secrets automatically. Disabling or replacing a plugin blocks its next call. For a complete multi-capability example (`source`, `tools`, `actions`, `settings`, `secrets`), see [`examples/plugins/github`](https://github.com/eric-edouard/life/tree/main/examples/plugins/github).
 
 ## Privacy and security
 
@@ -4457,7 +4400,7 @@ When installing into a running Life instance, restart Life after installing, app
 - Stored: Plugin code lives in `$LIFE_STATE_DIR/plugins/<id>/`; plugin data, settings and annotations live in `$LIFE_STATE_DIR/plugin-data/<id>/`; secrets live in `$LIFE_STATE_DIR/plugin-secrets/<id>.json` (mode 0700/0600, excluded from exports and backups).
 - Leaves the computer: Whatever the plugin sends over the network. `permissions.network` is informational metadata and is not enforced by the OS.
 - Who approves: `bun life plugin install` and `enable` send an approval card unless `--yes` is passed, though a valid folder placed directly in `$LIFE_STATE_DIR/plugins/` can run at the next startup without a card. The owner approves each action card once over `/mcp`, and a connected assistant with owner access can answer these cards in the owner's name.
-- Turn it off: Run `bun life plugin disable <id>` or `bun life plugin remove <id> --purge-data`, then restart Life.
+- Turn it off: Run `bun life plugin disable <id>` or `bun life plugin remove <id> --purge-data`, and Life blocks the next call.
 - Limits: Plugins run as the owner's OS user with no OS sandbox, including tools declared as reads. Built-in sources, built-in MCP tools and duplicate payments backend ids cannot be overwritten.
 
 How it works: [Plugin system](/docs/how-its-built/agents/plugins). Owner guide: [Install a plugin](/docs/devices-and-connections/install-a-plugin).
