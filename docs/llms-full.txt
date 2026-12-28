@@ -331,10 +331,12 @@ The owner copies a pairing key starting with `LIFE1-` from the host. The key wor
 | `POST /satellite/photos` | Photo metadata (date, location, people's names, text in the photo) and descriptions generated on that Mac |
 | `POST /satellite/photos/described` | Photo ids; the host returns which ids already have a description, never the description text |
 | `POST /satellite/screen-words` | Up to 50 screen readings as text |
-| `POST /satellite/heartbeat` | Device name, state and missing permissions, sent every 5 minutes |
+| `POST /satellite/heartbeat` | Device name, version, state and missing permissions, sent every 5 minutes; the host replies with its version and update-check setting |
 | `GET /satellite/config` | Host name and collection settings |
 
-Photos and screenshots are never uploaded. Duplicate batches of screen text are ignored.
+Photos and screenshots are never uploaded. Duplicate batches of screen text are ignored. Unknown fields in uploads are stripped, and a batch rejected because of a version mismatch stays in the queue.
+
+When the host's version is newer and its update checks are on, the second Mac installs that release automatically from GitHub using Sparkle, which verifies the signature and refuses older versions.
 
 ## In the code
 
@@ -945,7 +947,7 @@ An outgoing message can send immediately when the owner explicitly asks for it. 
 
 - `apps/ios/Kit/Sources/HeyLife/HeyLifeRun.swift`: transcription fast track flow
 - `apps/server/src/host/status/hey-life-request-end.ts`: fast-model cutoff check
-- `apps/voice-server/src/naming/hey-life-verified.ts`: speaker verification
+- `apps/voice-server/src/naming/hey-life/hey-life-verified.ts`: speaker verification
 - `apps/server/src/agent-service/main-session/thread-entries.ts`: start-time deduplication
 
 Privacy and security: what this reads, stores and sends, and how to turn it off, is in [Hey Life and dictation](/docs/ask-life/hey-life-and-dictation#privacy-and-security).
@@ -3617,12 +3619,16 @@ Turning on **Remember the screen** on the second Mac replaces screen capture on 
 
 Open Life on the second Mac to pause sending, toggle **Photos** or **Remember the screen**, or click **Disconnect**. You can also revoke it in **Settings**, **Security**, **Connected apps** on your phone. What your main computer already received stays in memory.
 
+## Updates
+
+While **Updates** is on on your main computer, the second Mac updates itself to match your main computer's version from Life's signed GitHub releases, without a click. It checks every 15 minutes and after wake, verifies the signature with Sparkle and refuses older versions. If an update fails three times or the app is not writable by your user account, it stops retrying and asks on the second Mac. Turning off **Updates** on your main computer stops automatic update checks on the second Mac.
+
 ## Privacy and security
 
 - Reads: Non-excluded on-screen text and your Photos library on the second Mac, based on your switches.
 - Stored: Pairing credentials and helper settings stay on the second Mac. Received text and descriptions are stored on your main computer.
-- Leaves your computer: Sent over an encrypted connection to your main computer's web address. Raw photos and screenshots do not leave the second Mac.
-- Who approves: You, by copying the single-use key on your main computer and pasting it on the second Mac.
+- Leaves your computer: Sent over an encrypted connection to your main computer's web address. Raw photos and screenshots do not leave the second Mac. While **Updates** is on on your main computer, the second Mac also contacts GitHub for the release matching your main computer's version.
+- Who approves: You, by copying the single-use key on your main computer and pasting it on the second Mac. Updates follow your main computer's version automatically once you update there.
 - Turn it off: Toggle the switches off, pause the helper or click **Disconnect** on the second Mac.
 - Limits: The helper can upload screen words, photo descriptions, photo details such as date, place and people's names, and status, and cannot read your memory or control your main computer.
 
@@ -3809,6 +3815,7 @@ More controls live under **Agents and apps**.
 | **Appointment alarm** | Minutes before an event that reminders ring |
 | **Payment apps** | Apps offered when paying a bill |
 | **Payment tracker** | Source used to track payments |
+| **Background compaction** | Compacts long conversations ahead of time |
 
 ## AI usage
 
@@ -3885,7 +3892,7 @@ Life checks GitHub for new releases automatically and lets you approve computer 
 
 ## Computer updates
 
-- Mac: keep Life in `Applications` so updates can install. Life downloads signed updates and installs them after you approve.
+- Mac: keep Life in `Applications` so updates can install. Life downloads signed updates and installs them after you approve. A paired second Mac updates itself to match your main computer's version while **Updates** is on there.
 - Windows: update packages are verified over an encrypted connection against a checksum, though the Windows installer is not code-signed yet.
 
 Before an update changes stored data, Life saves a copy on your computer. If the change fails, Life goes back to the copy, or asks you on your phone or computer to retry or skip it. On a Mac, Life cannot go back to the previous app version by itself.
@@ -7406,7 +7413,7 @@ The limits: Windows packages are not signed. A Mac file can be published by hand
 
 2. **Verified production version** (GitHub): Runs all checks on one exact commit before the production branch moves to it.
 
-   While main has unverified work, the maintainer's Mac starts a new round at most every 30 minutes. It fixes one commit, runs the complete checks on GitHub's computers and runs the remaining checks on the Mac. When GitHub's macOS Swift job ends without getting a runner, the maintainer's own build Mac can run the full Swift check on a clean detached checkout of that exact commit and write a verified receipt; only a pass counts, and any failure or timeout still falls back to GitHub reruns.
+   While main has unverified work, the maintainer's Mac starts a new round at most every 10 minutes. It fixes one commit, runs the complete checks on GitHub's computers and runs the remaining checks on the Mac. When GitHub's macOS Swift job ends without getting a runner, the maintainer's own build Mac can run the full Swift check on a clean detached checkout of that exact commit and write a verified receipt; only a pass counts, and any failure or timeout still falls back to GitHub reruns.
 
    A failure leaves production where it is and starts a repair. A change to the checks themselves needs an independent approval first. Each successful round gets an internal version number.
 
@@ -8294,6 +8301,12 @@ The owner can accept an update on the phone or at the computer. On Windows, an u
    The old app is not put back, because it could misread or damage converted data. The same rule applies when the new release stores data in another form and fails its health check.
 
    The small gateway stays available and the phone shows that a repair is needed. A newer release can solve the problem and is accepted at the computer. The copies made before the conversion remain on disk.
+
+- **Second Mac update** (Computer): Installs the host's version automatically from GitHub while the host's update checks are on.
+
+   The host returns its version and update-check setting on each heartbeat. Every 15 minutes and after wake, the second Mac checks that version and uses Sparkle to download and install the matching signed release without a click. Sparkle refuses older versions.
+
+   After three failures for the same version, or if the app is not writable by the user account, it stops retrying and asks on the second Mac instead. No recovery watcher runs because a second Mac converts no stored data.
 
 - **Phone app update** (Phone): Compares the phone and computer versions, and says which one to update first. TestFlight installs the app.
 
