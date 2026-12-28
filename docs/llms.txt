@@ -38,6 +38,7 @@
 - [Draft approval and sending](https://hostedbyme.app/docs/how-its-built/agents/approve-and-send.md): How Life versions message drafts, records approval, runs pre-send checks, and prevents duplicate sends.
 - [Switching AI providers](https://hostedbyme.app/docs/how-its-built/agents/one-layer-any-provider.md): How Life separates stored work from provider sessions, hands off an agent between providers, and rolls back failed switches.
 - [Writing style profiles](https://hostedbyme.app/docs/how-its-built/agents/writing-style.md): How Life builds a writing style profile per recipient, excludes chat messages it wrote, and applies the profile to drafting and translation.
+- [Plugin system](https://hostedbyme.app/docs/how-its-built/agents/plugins.md): How Life loads local plugins, connects their capabilities, asks before actions, and limits memory reads and failures.
 
 ### Privacy
 
@@ -122,9 +123,10 @@
 
 - [Pair or remove a device](https://hostedbyme.app/docs/devices-and-connections/pair-or-remove-a-device.md): Pair an iPhone, Android phone or Mac app, and revoke lost or old devices.
 - [Connect ChatGPT or Claude](https://hostedbyme.app/docs/devices-and-connections/connect-chatgpt-or-claude.md): Connect ChatGPT, Claude or another compatible assistant to Life and revoke access.
+- [Connect T3 Code](https://hostedbyme.app/docs/devices-and-connections/connect-t3-code.md): Let T3 Code threads ask you decisions through Life, and let Life start and steer threads in your T3 Code.
 - [Connect another Life](https://hostedbyme.app/docs/devices-and-connections/connect-another-life.md): Connect your Life to another person's Life, set sharing rules and disconnect.
 - [Add a second Mac](https://hostedbyme.app/docs/devices-and-connections/add-a-second-mac.md): Connect a second Mac to send photo details, photo descriptions and on-screen text to your main computer.
-- [Install a plugin](https://hostedbyme.app/docs/devices-and-connections/install-a-plugin.md): Review a plugin's manifest, install it from a local folder and remove it.
+- [Install a plugin](https://hostedbyme.app/docs/devices-and-connections/install-a-plugin.md): Review a plugin's manifest, install it from a local folder, set its secrets and settings, and remove it.
 
 ### Maintenance
 
@@ -138,7 +140,7 @@
 
 - [How it works and maps](https://hostedbyme.app/docs/reference/how-it-works-and-maps.md): Links to the interactive maps and the 35 mechanism pages.
 - [MCP tools](https://hostedbyme.app/docs/reference/mcp-tools.md): Life’s MCP tools and their read or write access. Generated from code.
-- [Plugin API](https://hostedbyme.app/docs/reference/plugin-api.md): Plugin manifest, declarations and API calls. Generated from code.
+- [Plugin API](https://hostedbyme.app/docs/reference/plugin-api.md): Plugin manifest, JSON-RPC methods, host calls, error codes and minimal examples. Generated from code.
 - [Memory files](https://hostedbyme.app/docs/reference/memory-files.md): Files, formats and fields in the data folder.
 - [Architecture](https://hostedbyme.app/docs/reference/architecture.md): Programs, server layers and folders of the codebase.
 - [Contributing](https://hostedbyme.app/docs/reference/contributing.md): Repository setup, tests and pull requests.
