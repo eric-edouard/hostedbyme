@@ -1857,7 +1857,7 @@ This check is not a sandbox. An agent with full access can still run a script th
 | Sign an agent in to a website | You, in the Life app only |
 | Unlock the Mac, or run a command as administrator | You, on your phone only, with biometrics. Android can use the screen lock for one approval |
 | Control the screen and clipboard | You, on your phone only |
-| Install a plugin, or let it act | You, in the Life app only, or on the computer's command line |
+| Install a plugin, turn it on, or let it act | You, in the Life app only, or on the computer's command line |
 | Delete from memory | You, an agent quoting your request from Ask Life, or a connected assistant after you confirm its card in the Life app on your phone or Mac within 10 minutes. A line you told Life directly needs your phone |
 | Go past a task's spending limit | You, on a card. A connected assistant can answer it |
 
@@ -1865,7 +1865,7 @@ If you tell Ask Life to send a message, that counts as approval. See [Approve an
 
 ## Limits
 
-- Life treats a connected assistant, such as ChatGPT or Claude, as you. It can start agents with full access, approve drafts and change settings. For memory deletions, it can preview and ask, and you confirm the card in the Life app on your phone or Mac within 10 minutes. Life cannot check that you asked for its other actions. A malicious text in that chat could make the assistant do any of them.
+- Life treats a connected assistant, such as ChatGPT or Claude, as you. It can start agents with full access, approve drafts and change most settings (it cannot turn a plugin on or widen a plugin's allowed chats). For memory deletions, it can preview and ask, and you confirm the card in the Life app on your phone or Mac within 10 minutes. Life cannot check that you asked for its other actions. A malicious text in that chat could make the assistant do any of them.
 - When Life asks for Face ID, it trusts the app's report that the check passed.
 - When you sign an agent in to a website, Life keeps it on that site for up to 30 minutes. The site can still load content from other places.
 - If you saved your Mac password for unlocking, malware running as you could capture it at the next unlock.
@@ -3760,7 +3760,7 @@ Once at least one valid plugin is installed, open **Settings**, **Plugins** on i
 - For plugins that read messages (`chat`/`messages` memory scope or `message.received` event), limit chat access in **Allowed chats** (`plugin.<id>._chats`), a comma-separated list of chat refs (leave blank for all non-hidden chats).
 - Edit any custom fields declared in the plugin's manifest (`settings`). On a `live_voice` plugin, a `voice` field opens the plugin's voice list and plays a spoken sample for each voice.
 
-Plugin settings require a tap in Settings or typed CLI input (`bun life settings set plugin.<id>.<key> <value> --said "..."`). Spoken requests and agents cannot change them.
+Plugin settings require a tap in Settings or typed CLI input (`bun life settings set plugin.<id>.<key> <value> --said "..."`). Spoken requests and agents cannot change them. Turning a plugin on or widening **Allowed chats** requires the Life app or your computer's command line, not a connected assistant.
 
 ## Disable, re-enable or remove
 
@@ -3770,7 +3770,7 @@ bun life plugin enable <id>        # sends a phone approval card (add --yes to e
 bun life plugin remove <id>        # add --purge-data to also delete its data and settings folder
 ```
 
-You can also disable or re-enable an approved plugin from **Settings**, **Computer**, **Connection and setup**, **Plugins**.
+You can also disable or re-enable an approved plugin from **Settings**, **Plugins** in the Life app on iPhone, Mac or Android (turning a plugin on requires the Life app or the command line, not a connected assistant).
 
 ## When changes take effect
 
@@ -4191,7 +4191,7 @@ Next: [MCP tools](/docs/reference/mcp-tools).
 # MCP tools
 Source: https://hostedbyme.app/docs/reference/mcp-tools
 
-An assistant connected with owner access, such as ChatGPT or Claude, counts as you: it can read your memory, change settings, answer cards, and use `ask_life` to start agents or send a message in your name. It cannot call the tools under Life apps only, or approve unlocking, administrator commands or website sign-ins. See [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals).
+An assistant connected with owner access, such as ChatGPT or Claude, counts as you: it can read your memory, change most settings, answer ordinary draft cards, and use `ask_life` to start agents or send a message in your name. It cannot call the tools under Life apps only, approve unlocking, administrator commands, website sign-ins, plugins or plugin actions, turn a plugin on, widen a plugin's allowed chats, or confirm a memory deletion without your confirmation in the Life app. See [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals).
 
 Life defines 67 built-in connector tools on `/mcp`; your pairing and enabled sources determine which are available, and "registered agent" here means an app paired as an agent (Life's own workers have separate role limits).
 
@@ -4224,7 +4224,7 @@ Life defines 67 built-in connector tools on `/mcp`; your pairing and enabled sou
 | `read_matters` | List your running matters in priority order, with status, goal and next step. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_matter` | Read one matter's timeline, open requests, linked people and agent activity. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_pending_owner_requests` | List cards currently waiting for your decision, reply or approval. | Reads | Owner's assistant, registered agent, Life apps |
-| `answer_request_for_owner` | Answer a pending card. A connected assistant can approve ordinary drafts. Messages you typed in Life need your Life app. Unlock needs your phone. | Writes | Owner's assistant, Life apps |
+| `answer_request_for_owner` | Answer a pending card. A connected assistant can approve ordinary drafts. Messages you typed in Life, plugin approval cards, plugin action cards and an assistant's deletion cards need your Life app. Unlock needs your phone. | Writes | Owner's assistant, Life apps |
 | `read_open_todo_items` | List your open to-do items and sections from your linked to-do list. | Reads | Owner's assistant, registered agent, Life apps |
 | `submit_request_for_owner` | Create an approval card in your app; sends nothing until you answer it. | Writes | Owner's assistant, registered agent, Life apps |
 | `change_todo_item` | Change a linked to-do on your request. A paired agent can pass along your words; Life's own ordinary agents cannot. | Writes | Owner's assistant, registered agent, Life apps |
