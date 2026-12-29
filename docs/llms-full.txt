@@ -1285,7 +1285,7 @@ More detail: [Writing style profiles](/docs/reference/how-it-works/writing-style
 # Plugin system
 Source: https://hostedbyme.app/docs/how-its-built/agents/plugins
 
-Local plugins run on the owner’s computer, separately from the Life plugin for Claude. Life reads enabled plugin folders from `$LIFE_STATE_DIR/plugins/`, starts a stdio JSON-RPC subprocess, and registers the plugin's sources, tools, actions, payments backend, or event listener. Life never downloads or updates plugins over the network.
+Local plugins run on the owner’s computer, separately from the Life plugin for Claude. Life reads enabled plugin folders from `$LIFE_STATE_DIR/plugins/`, starts a stdio JSON-RPC subprocess when the manifest includes a command, and registers the plugin's sources, tools, actions, payments backend, or event listener. Life never downloads or updates plugins over the network.
 
 ## Storage and layout
 
@@ -1298,6 +1298,27 @@ Each plugin lives in its own immediate folder at `$LIFE_STATE_DIR/plugins/<id>/`
 | `$LIFE_STATE_DIR/plugins/pending-actions.json` | Card-bound plugin actions waiting on the owner's answer |
 | `$LIFE_STATE_DIR/plugin-data/<id>/` | Plugin working data, `settings.json`, and `annotations.json` |
 | `$LIFE_STATE_DIR/plugin-secrets/<id>.json` | Per-plugin secrets (mode 0700/0600, excluded from exports and backups) |
+
+## A separate chat
+
+```json
+{
+  "id": "side-chat",
+  "name": "Side chat",
+  "capabilities": ["chat"],
+  "permissions": { "secrets": ["CHAT_KEY"] },
+  "chat": {
+    "url": "https://example.com/v1",
+    "secret": "CHAT_KEY",
+    "model": "example-large",
+    "request": { "temperature": 0.6 }
+  }
+}
+```
+
+This example selects Example Large. The HTTPS address must offer a public `/models` list and streaming chat completions. Store the key separately under the declared secret name. Optional fixed request fields cannot replace `messages`, `model`, `tools`, `tool_choice` or `stream`. Only one chat plugin can be enabled.
+
+Approval names the host. It receives your messages and any recent conversation, situation or lookup results you choose to share. Disable the plugin to stop requests. You can still read or delete the chat.
 
 ## Plugin process
 
@@ -1675,13 +1696,13 @@ What leaves your computer, and who gets it. Your memory stays. Can read what the
 
 | Service | Receives | Default | Turn it off |
 | --- | --- | --- | --- |
-| Your AI provider: Claude, ChatGPT, OpenRouter or allmodels.io | Text from your sources, your questions, files, and what agents read | Off until you choose one | Choose another provider, or turn off the feature that uses it |
+| The AI provider you choose, such as Claude, ChatGPT or OpenRouter | Text from your sources, your questions, files, and what agents read | Off until you choose one | Choose another provider, or turn off the feature that uses it |
 | An assistant you connect, such as ChatGPT or Claude | The memory, chats, files and other results it asks for | Off until you connect one | **Revoke** it in **Settings**, **Security**, **Connected apps** |
 | Transcription by Microsoft, through OpenRouter | Recordings, and up to 100 spelling hints: your **Custom words**, then names and nicknames of people Life knows | Off | Set **Speech to text** to **On your computer**. On iPhone, also set **“Hey Life” questions** |
 
 Life removes payment card numbers, IBANs and labelled secrets from the text it prepares for AI. The filter matches known patterns. It can miss a secret written another way. It does not check images, PDFs or files an agent opens.
 
-How long a provider keeps your data depends on the provider. With OpenRouter, Life asks for hosts that keep nothing, unless you accept a model marked **May keep a copy** or **Couldn’t check**. allmodels.io ignores that request.
+How long a provider keeps your data depends on the provider. With OpenRouter, Life asks for hosts that keep nothing, unless you accept a model marked **May keep a copy** or **Couldn’t check**.
 
 ## Messages and accounts
 
@@ -4143,7 +4164,7 @@ Source: https://hostedbyme.app/docs/reference/mcp-tools
 
 An assistant connected with owner access, such as ChatGPT or Claude, counts as you: it can read your memory, change settings, answer cards, and use `ask_life` to start agents or send a message in your name. It cannot call the tools under Life apps only, or approve unlocking, administrator commands or website sign-ins. See [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals).
 
-Life defines 66 built-in connector tools on `/mcp`; your pairing and enabled sources determine which are available, and "registered agent" here means an app paired as an agent (Life's own workers have separate role limits).
+Life defines 67 built-in connector tools on `/mcp`; your pairing and enabled sources determine which are available, and "registered agent" here means an app paired as an agent (Life's own workers have separate role limits).
 
 ## Search and read
 
@@ -4191,6 +4212,7 @@ Life defines 66 built-in connector tools on `/mcp`; your pairing and enabled sou
 | `adapt_message_to_chat_language` | Translate your draft into a chat's language in your writing style without sending. | Reads | Owner's assistant, Life apps |
 | `read_voice_note_transcript` | Read or transcribe a voice note using your speech settings. Older notes may have no word times. | Reads | Owner's assistant, Life apps |
 | `search_chat_messages` | Search text inside your chat messages. | Reads | Owner's assistant, Life apps |
+| `read_chat_notification` | Read the sender, text and recent messages behind one incoming message notification on your phone or Mac. | Reads | Life apps only |
 | `change_local_chat_state` | Pin, mute, archive or hide a chat inside Life only. | Writes | Owner's assistant, Life apps |
 
 ## Settings and devices
@@ -4253,17 +4275,18 @@ Next: [Plugin API](/docs/reference/plugin-api).
 # Plugin API
 Source: https://hostedbyme.app/docs/reference/plugin-api
 
-A Life plugin is a local folder under `$LIFE_STATE_DIR/plugins/<id>/` with a `plugin.json` manifest and a stdio JSON-RPC 2.0 subprocess (`command`). Life checks for changes every three seconds and never fetches plugins over the network.
+A Life plugin is a local folder under `$LIFE_STATE_DIR/plugins/<id>/` with a `plugin.json` manifest and an optional stdio JSON-RPC 2.0 subprocess (`command`). Life checks for changes every three seconds and never fetches plugins over the network.
 
 ## Manifest (`plugin.json`)
 
-Every plugin declares `id` (matching its folder name and runtime `id`), `name`, and `command`.
+Every plugin declares `id` (matching its folder name and runtime `id`), `name`, and at least one of `command` or `chat`.
 
 | Field | Required | Format and limits |
 | --- | --- | --- |
 | `id` | Yes | Matches `^[a-z0-9][a-z0-9-]{0,39}$` (1 to 40 chars). Cannot match a built-in source name on install. |
 | `name` | Yes | Display name, 1 to 80 characters. |
-| `command` | Yes | Non-empty argv array for a stdio JSON-RPC 2.0 subprocess, such as `["bun", "server.ts"]`. Path-qualified `command[0]` must stay inside the plugin folder; bare names resolve via `PATH`. |
+| `chat` | Without a command | HTTPS `url`, `secret` from `permissions.secrets`, initial `model` and optional fixed `request` fields. See [Side chat](/docs/how-its-built/agents/plugins#a-separate-chat). |
+| `command` | Without chat | Non-empty argv array for a stdio JSON-RPC 2.0 subprocess, such as `["bun", "server.ts"]`. Path-qualified `command[0]` must stay inside the plugin folder; bare names resolve via `PATH`. |
 | `capabilities` | No | Up to 10 values. When present, Life refuses registrations outside this list; `host.submitCard`, `host.setAnnotation` and `host.deleteAnnotation` always require their capability to be listed. |
 | `events` | No | Up to 4 subscribed domain events: `day.closed`, `draft.created`, `exchange.settled`, `message.received`. |
 | `permissions` | No | Optional `dataDir` (boolean, default `true`), `memoryRead` (up to 10 scopes), `network` (up to 20 strings, 1 to 120 chars each, informational only), and `secrets` (up to 20 keys matching `^[A-Z][A-Z0-9_]{0,63}$`). |
@@ -4276,6 +4299,7 @@ Every plugin declares `id` (matching its folder name and runtime `id`), `name`, 
 | --- | --- |
 | `actions` | Propose card-gated actions (`actions.propose`), submit proactive cards (`host.submitCard`), and execute once on owner approval (`actions.execute`). |
 | `annotations` | Attach and remove read-time entity annotations via `host.setAnnotation` and `host.deleteAnnotation`. |
+| `chat` | Offer a separate chat using the model host in the manifest. |
 | `events` | Receive domain notifications (`events.notify`). |
 | `payments` | Supply payments when exactly one provider is registered (`payments.between`, `payments.readSync`). |
 | `source` | Ingest records as a data source (`source.sync`, `source.newest`). |
