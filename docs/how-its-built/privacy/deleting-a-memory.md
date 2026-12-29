@@ -28,7 +28,7 @@ Three columns: stored records on the host, the corrections log, and what reads r
 
 The digest is the first 16 hexadecimal characters of a SHA-256 hash over that exact set. The confirming call recomputes the set; if the digest differs, it returns a new preview.
 
-The owner's apps, a connected assistant and the main session, acting on the owner's request, can call it. Registered and paired agents are rejected. A line saved directly in Life can only be deleted from the owner's phone.
+The owner's apps, a connected assistant, the main session, and a registered agent quoting the owner's request can call it. Paired agents and read-only turns are rejected. A line saved directly in Life can only be deleted from the owner's phone.
 
 ## Deletion record
 

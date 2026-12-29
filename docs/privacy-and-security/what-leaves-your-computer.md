@@ -12,7 +12,7 @@ code:
 
 Your memory stays on your computer. Life sends parts of it to the services below. Each table says what a service receives and how to stop it. On your phone, **Settings**, **Privacy** shows what Life holds from each source and which companies receive something now.
 
-What leaves your computer, and who gets it. Your memory stays. Can read what they receive: your AI provider, an assistant you connect, Microsoft through OpenRouter for transcription, messaging networks, Google, which also carries your nightly report if you want it by email, and 1Password, all off until you use them; and, for Live Activities on iPhone, Life’s push relay and Apple. Cannot read your content: iroh, Life’s web relay, your cloud storage, and for notifications Life’s push relay, Apple and Google. Get no personal text, though most see your IP address: GitHub for updates, Hugging Face for search, PostHog in the EU, and Google Fonts, on by default; Hugging Face for photo models, only if Photos is a source; Hugging Face and GitHub for speech models, on if your Mac can run them, else when you set up speech; Astral, PyPI, npm, Anthropic and GitHub for installs; Let’s Encrypt, public certificate logs and Life’s DNS provider for your web address name; Cloudflare, Google and Quad9 for lookups. From your iPhone, Siri gets questions and answers, and Apple Maps gets coordinates. Agents, plugins and websites can contact others.
+What leaves your computer, and who gets it. Your memory stays. Can read what they receive: your AI provider, an assistant you connect, Microsoft through OpenRouter for transcription, messaging networks, Google, which also carries your nightly report if you want it by email, and 1Password, all off until you use them; and, for Live Activities on iPhone, Life’s push relay and Apple. Cannot read your content: iroh, Life’s web relay, your cloud storage, and for notifications Life’s push relay, Apple and Google. Get no personal text, though most see your IP address: GitHub for updates, Hugging Face for search, and PostHog in the EU, on by default; Hugging Face for photo models, only if Photos is a source; Hugging Face and GitHub for speech models, on if your Mac can run them, else when you set up speech; Astral, PyPI, npm, Anthropic and GitHub for installs; Let’s Encrypt, public certificate logs and Life’s DNS provider for your web address name; Cloudflare, Google and Quad9 for lookups. From your iPhone, Siri gets questions and answers, and Apple Maps gets coordinates. Agents, plugins and websites can contact others.
 
 ## AI and speech
 
@@ -47,7 +47,7 @@ Read receipts and typing indicators are off for each network until you turn them
 | Life's push relay and Apple, for Live Activities on iPhone | Your question, Life's current step, the first line of the answer or why it ended, times, the question's ID, whether Life waits for your Face ID, and agent task titles, steps and providers | Yes |
 | Cloudflare, Google and Quad9 name servers | A request for the phone relay's address, and your IP address, when your network's own name servers don't answer | No |
 
-**Away from home** (**Remote access** on Android) in **Settings**, **Computer**, **Connection and setup**, **Connection** turns off the web address. Turning off Live Activities for Life in iPhone Settings stops them from appearing. Life may still send updates through the relay for a while.
+**Away from home** (**Remote access** on Android) in **Settings**, **Computer**, **Connection and setup**, **Connection** turns off the web address. Turning off Live Activities for Life in iPhone Settings makes the app clear this phone's Live Activity tokens on your computer, and Life stops sending their text. If the phone is offline, this happens when it reconnects.
 
 ## From your phone
 
@@ -69,7 +69,6 @@ Read receipts and typing indicators are off for each network until you turn them
 | PostHog, in the EU | Your IP address, platform, errors, feature counts and setup steps, under random IDs | On | **Usage and diagnostics** in **Settings**, **Privacy**, **People and services**, or on the first setup screen |
 | Google, for the nightly report by email | The full report, from your own Google account to itself | Off | **Computer alerts** in **Settings**, **Interruptions**, **Alerts and wording** |
 | Your cloud storage | Encrypted backup files | Off | **Backup** in **Settings**, **Computer** |
-| Google Fonts | Your IP address, when you open the page that connects an assistant | On | No setting |
 
 Life's reports to PostHog leave out message text, names and email addresses.
 

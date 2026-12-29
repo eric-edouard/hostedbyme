@@ -37,7 +37,7 @@
 - [Message triage and agent start](https://hostedbyme.app/docs/how-its-built/agents/from-message-to-work.md): How incoming messages are triaged by a model, verified in code, stored as matters, and routed to an agent.
 - [Draft approval and sending](https://hostedbyme.app/docs/how-its-built/agents/approve-and-send.md): How Life versions message drafts, records approval, runs pre-send checks, and prevents duplicate sends.
 - [Switching AI providers](https://hostedbyme.app/docs/how-its-built/agents/one-layer-any-provider.md): How Life separates stored work from provider sessions, hands off an agent between providers, and rolls back failed switches.
-- [Writing style profiles](https://hostedbyme.app/docs/how-its-built/agents/writing-style.md): How Life builds a writing style profile per recipient, excludes chat messages it wrote, and applies the profile to drafting and translation.
+- [Writing style profiles](https://hostedbyme.app/docs/how-its-built/agents/writing-style.md): How Life builds a writing style profile per recipient, excludes chat messages and emails it wrote, and applies the profile to drafting and translation.
 - [Plugin system](https://hostedbyme.app/docs/how-its-built/agents/plugins.md): How Life loads local plugins, connects their capabilities, asks before actions, and limits memory reads and failures.
 
 ### Privacy
