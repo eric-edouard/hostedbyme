@@ -84,7 +84,7 @@ Open the `.dmg`, drag Life to `Applications`, and follow the setup window. Life 
 ## Install
 
 1. Open the `.dmg` and drag Life to `Applications`. Leave it there, so updates can install.
-2. Open Life. Setup checks your Mac, asks for permissions, connects your AI account and shows a QR code for your phone.
+2. Open Life. Setup checks your Mac, asks for permissions, connects your AI account (or choose **Set up later** to pair your phone first while memory and Ask Life wait) and shows a QR code for your phone.
 3. Install the phone app, then scan the QR code: [iPhone](/docs/get-started/install-on-iphone) or [Android](/docs/get-started/install-on-android).
 4. To reach your Mac when you are away, open **Settings**, **Computer**, **Computer sleep** on your phone and choose **Never**. Low battery or heat can still put the Mac to sleep.
 
@@ -132,7 +132,7 @@ If you downloaded the installer from Life's official release, click More info, t
 ## Install
 
 1. Run `LifeApp-<version>-win-Setup.exe` on an x64 PC.
-2. Setup opens in your browser, from your own PC. It checks the PC, connects your AI account and shows a QR code for your phone.
+2. Setup opens in your browser, from your own PC. It checks the PC, connects your AI account (or choose **Set up later** to pair your phone first while memory and Ask Life wait) and shows a QR code for your phone.
 3. Install the phone app, then scan the QR code: [iPhone](/docs/get-started/install-on-iphone) or [Android](/docs/get-started/install-on-android).
 4. To reach your PC when you are away, open **Settings**, **Computer**, **Computer sleep** on your phone and choose **Never**.
 
@@ -872,7 +872,7 @@ Android uses the same order with different thresholds:
 - Otherwise the paired host transcribes the recording. There are no 4-second or 15-second limits: Android allows 120 seconds for its own recognizer and the host combined. If no host is paired or it does not respond, any text Android recognized is inserted and marked as uncertain.
 - While the owner speaks, a paired phone sends the recording to the host every 4 seconds regardless of confidence.
 
-On both platforms a recording stops after 10 minutes. Unfinished audio stays on the phone for retry. On iPhone, this flow applies to message fields only.
+On both platforms a recording stops after 10 minutes. Unfinished audio stays on the phone for up to 7 days (on disk and in memory) for retry in both message fields and ordinary text fields, surviving app restarts and re-pairing.
 
 ## In the code
 
@@ -1126,9 +1126,9 @@ A version identifier is 16 characters of a SHA-256 digest covering the text, rec
 
 ## Pre-send checks
 
-After writing `send-started`, Life checks that the messaging network can send and that every attached file still matches its recorded digest. It also checks for newer messages in the chat, but only for Life's own messages sent from outside that chat. Email has no such check.
+Before writing `send-started`, Life checks that the messaging network can send and that every attached file still matches its recorded digest. In a chat or an email reply thread, it also checks for newer messages since the draft was written, for Life's own words sent from outside that chat (not owner-typed messages, drafts sent from the chat's own page, or a brand-new email with no thread).
 
-A failure at this stage records the outcome as not sent. Two sends to the same chat do not run concurrently: the second waits.
+A failure at this stage records the outcome as not sent, and a crash during checks never marks the send uncertain. Two sends to the same chat do not run concurrently: the second waits.
 
 ## Send outcomes
 
@@ -1422,7 +1422,7 @@ Four parties in a row: the host, the push relay, Apple or Google, and the phone.
 | Apple | Push token, type, loudness, identifier, plus a fixed text for its type | Plaintext Live Activity fields |
 | Google | Push token, type, loudness, identifier | Never sent |
 
-The identifier is 16 hexadecimal characters of an HMAC-SHA-256 of the id of a request or an appointment. A push that removes notifications can carry up to 100 identifiers, and a fixed notice carries none. The HMAC key stays on the host. The push schema has no field for a name, title or text, and the push relay rejects any other shape.
+The identifier is 16 hexadecimal characters of an HMAC-SHA-256 of the id of a request, an appointment or a chat. A push that removes request or chat notifications can carry up to 100 identifiers, and a fixed notice carries none. The HMAC key stays on the host. The push schema has no field for a name, title or text, and the push relay rejects any other shape.
 
 The push relay holds the app's sending keys and stores no pushes. An installation with its own Apple key sends to Apple directly. Android pushes always use the push relay.
 
@@ -1441,7 +1441,7 @@ Some notification types always show a fixed text, such as an exact alert or an a
 
 iOS renders a Live Activity directly from the push payload, so its text is sent inside the push. The push relay and Apple receive it in plain text: the ask, Life's current step, the first line of the answer or why it ended, and up to three agents' task titles, steps and providers. Each text field is truncated at 300 characters; an agent's task title and step are truncated at 80 characters, and a provider name at 40 characters.
 
-This applies to asks started with "Hey Life" or typed in the app. Turning off Live Activities for Life in iPhone Settings makes the app clear the phone's Live Activity tokens on the computer, and Life stops sending their text. If the phone is offline, this happens when it reconnects. Android builds its live notification on the phone, so Google never receives that text.
+This applies to asks started with "Hey Life" or typed in the app. Turning off Live Activities for Life in iPhone Settings makes the app clear the phone's Live Activity tokens on the host, and Life stops sending their text. If the phone is offline, this happens when it reconnects. Android builds its live notification on the phone, so Google never receives that text.
 
 ## Limits
 
@@ -1549,7 +1549,7 @@ Three columns: stored records on the host, the corrections log, and what reads r
 
 The digest is the first 16 hexadecimal characters of a SHA-256 hash over that exact set. The confirming call recomputes the set; if the digest differs, it returns a new preview.
 
-The owner's apps, a connected assistant, the main session, and a registered agent quoting the owner's request can call it. Paired agents and read-only turns are rejected. A line saved directly in Life can only be deleted from the owner's phone.
+The owner's apps, the main session, and a registered agent quoting the owner's request can preview and confirm a deletion directly. A connected assistant can preview a deletion; when it sends `confirm`, Life holds the request for 10 minutes and sends a card to the owner's Life app to tap **Delete**. Paired agents and read-only turns are rejected. A line saved directly in Life can only be deleted from the owner's phone.
 
 ## Deletion record
 
@@ -1865,7 +1865,7 @@ If you tell Ask Life to send a message, that counts as approval. See [Approve an
 
 ## Limits
 
-- Life treats a connected assistant, such as ChatGPT or Claude, as you. It can start agents with full access, approve drafts, change settings and delete from memory. Life cannot check that you asked for it. A malicious text in that chat could make the assistant do any of this.
+- Life treats a connected assistant, such as ChatGPT or Claude, as you. It can start agents with full access, approve drafts, change settings and ask Life in your name. Life cannot check that you asked for it. A malicious text in that chat could make the assistant do any of this.
 - When Life asks for Face ID, it trusts the app's report that the check passed.
 - When you sign an agent in to a website, Life keeps it on that site for up to 30 minutes. The site can still load content from other places.
 - If you saved your Mac password for unlocking, malware running as you could capture it at the next unlock.
@@ -1992,7 +1992,7 @@ You talk to Life in one running conversation on your iPhone, Android phone or Ma
 ## Follow up and stop
 
 - Send another message while Life is working to add to your question.
-- On iPhone, hold **Send** and choose **Queue** to send a message after the current answer.
+- On iPhone and Android, hold **Send** and choose **Queue** to send a follow-up message after the current answer. Queued messages survive app restarts.
 - Ask for parts in order, such as one result first and another after it, and each part appears as soon as it is ready.
 - Tap **Stop** to end the answer.
 - Answers can include places, photos, link cards, contacts to call, questions you answer with a tap, decision cards, a list of what Life changed, and interactive visuals.
@@ -2857,7 +2857,7 @@ Deleting from memory does not erase original messages, emails, notes or photos i
 - Reads: Records you ask to correct or delete, plus linked summaries and to-dos.
 - Stored: Corrections and deletion markers stay on your computer. Phrase cuts store positions and a hash, not the removed words.
 - Leaves your computer: Life may ask your task app to remove linked to-dos. If one cannot be removed, a notification on your computer says how many are left, and the report it saves names them. If you removed a saved line on your phone, your phone says so too. Asking through Ask Life or a connected assistant sends your request to that AI provider.
-- Who approves: You. You confirm a deletion in Life or through Ask Life. An assistant you connected can also correct memory, and preview and confirm a deletion in your name.
+- Who approves: You. You confirm a deletion in Life or through Ask Life. An assistant you connected can also correct memory and preview a deletion; its confirmation sends a card to your Life app to tap **Delete**.
 - Turn it off: Unhide sources in **Settings**, **Privacy**, **Data sources**, or unhide items in **Settings**, **Privacy**, **Hidden**.
 - Limits: Deletion hides items rather than erasing them, and search can miss copies worded differently. Hiding a source does not stop capture or archiving.
 
@@ -3013,6 +3013,15 @@ Choose a level in **Settings**, **Interruptions**:
 | **Life decides** | Default. Urgent items push first; others wait for a good moment |
 
 A notification for a request can carry buttons that answer it without opening Life. For widgets and Live Activities, see [Siri, widgets and Live Activities](/docs/ask-life/siri-widgets-and-live-activities).
+
+## Incoming message notifications
+
+Life can notify you directly about new messages and reactions from your connected messaging networks on iPhone, Mac and Android.
+
+- Turn notifications on per messaging app in **Settings**, **Interruptions**, **Message notifications**.
+- Choose a default for **Group chats**: **All**, **Quiet** (no sound) or **Off** (silent unless turned on for a specific group).
+- Life skips hidden, archived, filtered and muted chats, and respects standing quiet and interrupt instructions without calling an AI model. Follow-up messages in the same chat within 3 seconds coalesce into one notification.
+- Notifications carry only an opaque chat ID through Apple or Google; your phone fetches the sender, message text and recent messages over the encrypted link, and lets you reply, mark as read or mute from the notification. Reading, muting or archiving the chat clears the notification on your other devices.
 
 ## Timing, holds and wording
 
@@ -3482,7 +3491,7 @@ Each code works once for 5 minutes. Too many wrong tries cancel it; tap to get a
 
 Life treats a connected assistant as you. Connect only an assistant you trust with your computer.
 
-- Can do: search and read your memory and chats, save to memory, report your answers to drafts and most cards, close or reopen matters, confirm most deletions from memory, change settings, start agents with full access to your computer, and ask Life in your name. Through Ask Life, it can also send a message without a second approval or publish a page.
+- Can do: search and read your memory and chats, save to memory, report your answers to drafts and most cards, close or reopen matters, preview memory deletions (confirming sends a card to your Life app), change settings, start agents with full access to your computer, and ask Life in your name. Through Ask Life, it can also send a message without a second approval or publish a page.
 - Cannot do: approve a plugin or its action, control your screen, unlock your Mac, approve administrator commands or website sign-ins, or pair devices.
 
 The instruction **Always ask before sending**, in **Settings**, **Automation**, **Instructions**, stops the direct send. A connected assistant can still approve a draft, or change the instruction.
@@ -3683,7 +3692,7 @@ Open Life on the second Mac to pause sending, toggle **Photos**, **Remember the 
 
 ## Updates
 
-While **Updates** is on on your main computer, the second Mac updates itself to match your main computer's version from Life's signed GitHub releases, without a click. It checks every 15 minutes and after wake, verifies the signature with Sparkle and refuses older versions. If an update fails three times or the app is not writable by your user account, it stops retrying and asks on the second Mac. Turning off **Updates** on your main computer stops automatic update checks on the second Mac.
+While **Updates** is on on your main computer, the second Mac updates itself to match your main computer's version from Life's signed GitHub releases, without a click. It checks every minute for a new host version and retries a failed update every 15 minutes or after wake, verifies the signature with Sparkle and refuses older versions. If an update fails three times or the app is not writable by your user account, it stops retrying and asks on the second Mac. Turning off **Updates** on your main computer stops automatic update checks on the second Mac.
 
 ## Privacy and security
 
@@ -3793,7 +3802,7 @@ Settings are grouped into nine areas in the app. Most changes apply right away; 
 
 Open **Settings**, **Computer**, **Computer sleep** to choose when your computer may sleep:
 
-- **Never**: holds your computer awake, even with the lid closed, so your phone can reach Life. On Mac, this needs a one-time setup step. At 10% battery or less Life lets it sleep, until it has power or more than 20%. It can also sleep while it reports that it is too hot.
+- **Never**: holds your computer awake, even with the lid closed, so your phone can reach Life. On Mac, this needs a one-time setup step. At 10% battery or less Life lets it sleep, until it has power or more than 20%. It can also sleep while it reports that it is too hot (on Mac, and on Windows where hardware thermal sensors are exposed).
 - **When no agent works**: keeps the computer awake while an agent is running.
 - **System default**: follows your computer's normal sleep settings.
 
@@ -3804,6 +3813,7 @@ Shown when a pendant is paired. More controls live under **Voice and alerts**.
 | Setting | What it changes |
 | --- | --- |
 | **Light brightness** | How bright the pendant's recording light glows |
+| **Recording privacy** | What Life keeps of what the pendant hears |
 | **Speech to text** | Transcribes recordings on your computer, in the cloud, or hybrid |
 | **“Hey Life” questions** | Where "Hey Life" clips are transcribed |
 | **Transcribe audio** | Turns audio transcription on or off |
@@ -3855,6 +3865,7 @@ More controls live under **Alerts and wording**.
 | Setting | What it changes |
 | --- | --- |
 | **Interruptions** | Minimum importance needed for Life to notify you |
+| **Message notifications** | Which connected messaging apps notify you directly, and the **Group chats** default (**All**, **Quiet**, **Off**) |
 | **Low battery alert** | Pendant battery percentage that triggers a warning |
 | **Full storage alert** | Pendant storage percentage that triggers a warning |
 | **Upload reminder** | Minutes before reminding you to open Life to upload |
@@ -4005,7 +4016,7 @@ Without the recovery key, a backup cannot be opened.
 | Voice archive, transcripts, voiceprints and recordings | Rebuilt caches, search indexes and temporary files |
 | Settings, agent notes and project work folders | Inside project folders: `.git`, `.env*`, `node_modules` and `.cache` |
 
-Life keeps 14 daily, 8 weekly and 24 monthly complete snapshots and checks 5% of the stored data after each complete backup. Backups of original voice recordings are kept without a time limit.
+Life keeps 14 daily, 8 weekly and 24 monthly complete snapshots and checks 5% of the stored data before marking a backup complete. A backup whose check fails is never offered for restore. Backups of original voice recordings are kept without a time limit.
 
 ## Export
 
@@ -4203,7 +4214,7 @@ Life defines 67 built-in connector tools on `/mcp`; your pairing and enabled sou
 | `read_payments` | Read recorded bank and wallet payments with totals by category, event and person. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_events_since_cursor` | Poll for new messages, calls, payments, arrivals or card answers since your last cursor. | Reads | Owner's assistant, registered agent, Life apps |
 | `correct_memory` | Correct facts or speaker names. Agent pairings cannot reopen, defer or dismiss a whole matter. | Writes | Owner's assistant, registered agent, Life apps |
-| `delete_from_memory` | Preview and confirm a deletion; originals remain. Only your phone can remove a line you saved directly. | Writes | Owner's assistant, Life apps |
+| `delete_from_memory` | Preview and confirm a deletion; originals remain. A connected assistant's confirm sends a card to confirm in your Life app. Only your phone can remove a line you saved directly. | Writes | Owner's assistant, Life apps |
 | `save_owner_words_to_memory` | Append words you asked Life to remember; partly reversible, only hideable later. | Writes | Owner's assistant, Life apps |
 
 ## Matters and to-dos
@@ -5397,7 +5408,7 @@ The address is created after a phone (iPhone or Android) is paired. New addresse
 
    Let’s Encrypt asks the address for a one-time answer. The web relay passes that question to the host, which answers from memory. The host renews the certificate after two thirds of its life and tries again within minutes if the first one fails.
 
-   The name becomes public in the certificate logs. Once a day the host searches those logs through Cert Spotter for a certificate made with another key, because the owner of the domain could in theory obtain one.
+   The name becomes public in the certificate logs. Once a day the host searches those logs through Cert Spotter for a certificate made with another key, because the owner of the domain could in theory obtain one; a failed check retries every hour.
 
 4. **Active address** (Computer): The new address becomes the one assistants use, unless the owner already set another address.
 
@@ -5451,9 +5462,9 @@ The address is created after a phone (iPhone or Android) is paired. New addresse
 
 - **Assistant tool permissions** (Computer): It can search memory, chats and payments, and carry out the owner’s words. Phone-only actions are refused.
 
-   An ordinary paired assistant counts as the owner. It can change to-do items and settings, correct and delete memory, propose a draft, start agents with full access and record the owner’s answer to a request. Choosing the send option of a draft sends it exactly as shown. The tool’s instructions allow this only after the owner’s explicit answer in that chat, so the owner relies on the assistant to follow them.
+   An ordinary paired assistant counts as the owner. It can change to-do items and settings, correct memory, preview a deletion (confirming sends a 10-minute card to the owner’s Life app), propose a draft, start agents with full access and record the owner’s answer to an ordinary request. Choosing the send option of a draft sends it exactly as shown. The tool’s instructions allow this only after the owner’s explicit answer in that chat, so the owner relies on the assistant to follow them.
 
-   Only the owner’s phone or Mac app can make pairing codes, act inside a chat, or confirm “Are you sure?”. Only the phone can show the screen or unlock a Mac.
+   Only the owner’s phone or Mac app can make pairing codes, act inside a chat, approve a plugin or its action, confirm a connected assistant’s memory deletion, or confirm “Are you sure?”. Only the phone can show the screen or unlock a Mac.
 
    An app paired under an agent’s name has less: tools reserved for the owner are refused, and its reads are cut to a fixed size. See [Draft approval and sending](/docs/reference/how-it-works/approved-send).
 
@@ -5922,7 +5933,7 @@ Life's memory logs are append-only, though generated files can be replaced as th
 
 This is not an erasure of the original. The words remain in the app they came from, in Life's message archive, in the recordings, and in the history and backups of the data folder. No part of Life removes them there.
 
-Nothing is deleted without a preview first. The owner or a connected assistant can preview and confirm an ordinary deletion; only the owner's phone can remove a line saved directly, and a request from a paired agent is refused.
+Nothing is deleted without a preview first. The owner can preview and confirm an ordinary deletion in Life or Ask Life; a connected assistant's confirmation sends a 10-minute confirmation card to the owner's Life app. Only the owner's phone can remove a line saved directly, and a request from a paired agent is refused.
 
 ## Steps
 
@@ -6457,7 +6468,7 @@ To decide who receives a person page, code counts contact days, an AI model assi
 
 5. **Duplicate detection** (Computer): Flags two records with the same full name and no shared number without merging them automatically.
 
-   Two people can have the same name, so a name is only a hint. A pair is a candidate when a guessed person has the same full name as somebody else Life knows. A guess with a confidence of 0.85 or more is not a candidate: it stays a separate person, without a question. An equal first name is not enough. It also counts when the owner's word already connected that name to another person.
+   Two people can have the same name, so a name is only a hint. A pair is a candidate when an unconfirmed guessed person (at any confidence in use, including 0.85 or above) or an unfolded contact card has the same full name as somebody else Life knows, with no shared identifier. An equal first name is not enough. It also counts when the owner's word already connected that name to another person.
 
    Organizations are left out. A pair that the owner already judged is never proposed again. The list is worked out when the owner's requests are read and is not stored.
 
@@ -6467,11 +6478,11 @@ To decide who receives a person page, code counts contact days, an AI model assi
 
    An id that only the network understands is not shown. If the network has a link that opens the chat, the question carries it.
 
-7. **Owner confirmation** (You): Asks the owner “Same person” or “Different” only when an open matter or stored fact depends on it.
+7. **Owner confirmation** (You): Asks the owner “Same person” or “Different” once per duplicate-name pair, with distinguishing evidence.
 
-   There are several questions of this kind: whether two records are one person, whom an unclear contact card belongs to, who is meant by a name, and whether a guess is right.
+   There are several questions of this kind: whether two records are one person, whom an unclear contact card belongs to, who is meant by a name, and whether a guess is right. Duplicate-name pairs are asked even when no open matter or stored fact depends on them, and undated duplicate questions sort below dated requests.
 
-   A question about a guess is the most limited. Life asks it only while an open matter depends on this person. Otherwise it uses the guess without asking. The owner can answer yes, name somebody else, or choose “I don't care”, and is then not asked about this guess again.
+   A question about an ordinary guess is more limited: Life asks it only while an open matter depends on this person, and otherwise uses the guess without asking. The owner can answer yes, name somebody else, or choose “I don't care”, and is then not asked about this guess again.
 
 8. **Stored correction** (Stored on your computer): Appends the owner's answer as a correction line that applies to past and future reads.
 
@@ -6626,7 +6637,7 @@ The desktop app opens at login by default. No external supervisor restarts the d
 
    On Windows, Life changes the lid and sleep settings of the current power plan, and keeps the old values to put them back.
 
-   On battery, sleep is allowed at 10% and prevented again only above 20% or on power, so that it does not switch back and forth. The heat check exists on the Mac only. If the owner puts the Mac to sleep from the phone, Life leaves it asleep until somebody uses it. Quitting Life ends its hold. A setting made by the owner or another program is not touched.
+   On battery, sleep is allowed at 10% and prevented again only above 20% or on power, so that it does not switch back and forth. Overheating pauses sleep prevention on Mac (via thermal warnings and CPU speed limits) and on Windows (via non-admin ACPI thermal zone counters where exposed by the hardware: 90 °C or above, thermal throttling, or a passive limit under 50%). If the owner puts the computer to sleep from the phone, Life leaves it asleep until somebody uses it. Quitting Life ends its hold. A setting made by the owner or another program is not touched.
 
 - **Health alerts** (You): Displays active problems in the menu bar or tray with “Try again” and sends lasting issues to the phone once.
 
@@ -6869,7 +6880,7 @@ Source: https://hostedbyme.app/docs/reference/how-it-works/notification-privacy
 
 Sends only opaque IDs in standard pushes so the phone fetches text over an encrypted link; iPhone Live Activities send plain text.
 
-Standard push notifications for iPhone and Android pass through Apple or Google and Life's push relay, so they carry no message text: only a device token, notification type, priority level and an opaque 16-character ID. The phone fetches the actual text directly from the owner's computer over an end-to-end encrypted link. If the computer is unreachable, the phone shows a generic fallback string.
+Standard push notifications for iPhone and Android pass through Apple or Google and Life's push relay, so they carry no message text: only a device token, notification type, priority level and an opaque 16-character ID (including incoming message notifications, which hash the chat reference). The phone fetches the actual text directly from the owner's computer over an end-to-end encrypted link. If the computer is unreachable, the phone shows a generic fallback string.
 
 One exception applies on iPhone: Live Activities for requests the owner started via “Hey Life” or typed in the app send readable status text through the push relay and Apple, including active agent task titles, steps and providers. Turning off Live Activities for Life in iPhone Settings makes the app clear the phone's Live Activity tokens on the computer, and Life stops sending their text. If the phone is offline, this happens when it reconnects.
 
@@ -7018,9 +7029,9 @@ The default level is “Life decides”. Busy signals delay a notification by at
 
    iOS has the last word: the owner can forbid time-sensitive notifications in the settings of the iPhone.
 
-10. **Phone notification dispatch** (Phone): Records and sends each request notification once, removing it when answered, edited or withdrawn.
+10. **Phone notification dispatch** (Phone): Sends each request notification and retries failed deliveries until the push leaves the computer or the request closes, removing it when answered, edited or withdrawn.
 
-   Life remembers which requests were already notified, so a restart does not repeat them. That memory is written before the notification is sent. The price is that a request whose notification fails to leave the computer is not notified a second time; it stays visible in the app.
+   Life records a request as notified only after the push is accepted, so a request whose notification fails to leave the computer is retried on later checks while the request remains open.
 
    If the owner edits the draft in the app, the old notification is removed too, because it shows the previous words. See [Notification privacy](/docs/reference/how-it-works/notification-privacy).
 
@@ -7037,6 +7048,10 @@ The default level is “Life decides”. Busy signals delay a notification by at
    Choosing a level from its name is a guess. So Life runs the same rules again on yesterday's stored decisions, once for each level, and shows which requests would have notified.
 
    It does not invent what it cannot know. After the first moment where a level would have decided differently, the rest of the day might have gone differently too, so the result is marked as approximate. If the stored facts no longer explain the real decision, no comparison is shown for that request.
+
+- **Incoming message notifications** (Computer): Evaluates new chat messages and reactions with deterministic rules (no AI) and coalesces bursts per chat over 3 seconds.
+
+   Precedence is fixed: per-network switch in **Settings**, **Interruptions**, **Message notifications**, then hidden, archived, filtered and muted state, then chat, person and group notification defaults (**All**, **Quiet**, **Off**), then standing quiet and interrupt instructions. Reading, muting, archiving, hiding or disabling a chat sends a silent removal push (`chat.messages.removed`) to clear the notification on other devices.
 
 Privacy and security: [Notifications](/docs/matters-and-plans/notifications#privacy-and-security).
 
@@ -8382,7 +8397,7 @@ The owner can accept an update on the phone or at the computer. On Windows, an u
 
 - **Second Mac update** (Computer): Installs the host's version automatically from GitHub while the host's update checks are on.
 
-   The host returns its version and update-check setting on each heartbeat. Every 15 minutes and after wake, the second Mac checks that version and uses Sparkle to download and install the matching signed release without a click. Sparkle refuses older versions.
+   The host returns its version and update-check setting on each heartbeat. Every minute the second Mac checks for a new host version and uses Sparkle to download and install the matching signed release without a click; a failed update retries every 15 minutes or after wake. Sparkle refuses older versions.
 
    After three failures for the same version, or if the app is not writable by the user account, it stops retrying and asks on the second Mac instead. No recovery watcher runs because a second Mac converts no stored data.
 
@@ -8502,7 +8517,7 @@ Builds per-person and per-chat writing style profiles for drafts, and translates
 
 Writing style varies by recipient. Life describes how the owner writes to each person, in short sentences with real examples, and gives this description to the agent that drafts. In a chat in another language, the owner can type in the owner's own language and review the translated message before sending.
 
-The main danger is a loop. If Life learned from the drafts it wrote itself, its own habits would slowly replace the owner's. So text that Life sent is taken out before a model reads the messages. This works for chats. Emails sent from a draft are not recognised yet and can still count.
+The main danger is a loop. If Life learned from the drafts it wrote itself, its own habits would slowly replace the owner's. So messages and emails that Life sent are taken out before a model reads the sample.
 
 For outgoing messages, iPhone detects the chat language on-device and skips words already in that language, while Android uses the chat's language from Life. When the translate toggle is on and the owner taps Send, the computer calls the Ask Life session's AI model with the owner's words, the chat's style and the last 10 messages, and stores nothing. For incoming messages in languages the owner does not read, the computer translates them in the background with the same AI model and the phone displays the translation in the chat.
 
@@ -8536,7 +8551,7 @@ Outgoing translation review works in both the iPhone and Android apps. It appear
 
    What the owner typed always counts, with one exception. Text that was translated before sending is the translator's language and not the owner's, so it is removed too.
 
-   A draft for an email has no chat to compare with. Today such an email is not removed.
+   A sent email draft is excluded too, matched by its Gmail send ID or by recipient and body.
 
 5. **Style profile generation** (Computer): An AI model describes how each side writes: language, length, greetings, punctuation, emoji and directness.
 
