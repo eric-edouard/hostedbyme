@@ -36,7 +36,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..DoeNQXRj.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
+--><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..LFVRC_Rh.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
   <title>Life</title>
   <g fill="currentColor">
     <path
@@ -144,7 +144,7 @@ SOFTWARE.
 </tr>
 <tr>
 <td><code>live_voice</code></td>
-<td>Provide a two-way spoken conversation with Life (<code>liveVoice.start</code>, <code>liveVoice.hear</code>, <code>liveVoice.read</code>, <code>liveVoice.end</code>, <code>liveVoice.voices</code>, <code>liveVoice.sample</code>). Cannot be combined with other capabilities, <code>events</code>, or <code>permissions.memoryRead</code>.</td>
+<td>Provide a two-way spoken conversation with Life (<code>liveVoice.start</code>, <code>liveVoice.hear</code>, <code>liveVoice.read</code>, <code>liveVoice.context</code>, <code>liveVoice.end</code>, <code>liveVoice.voices</code>, <code>liveVoice.sample</code>). Cannot be combined with other capabilities, <code>events</code>, or <code>permissions.memoryRead</code>.</td>
 </tr>
 <tr>
 <td><code>payments</code></td>
@@ -282,6 +282,11 @@ SOFTWARE.
 </tr>
 <tr>
 <td>Life tells</td>
+<td><code>liveVoice.context</code> <code>{ conversation, text }</code></td>
+<td>Notification (no <code>id</code>). Plain text of what was asked, answered or posted in the Life chat since the conversation began. Give it to the model as background; it must not make the voice speak.</td>
+</tr>
+<tr>
+<td>Life tells</td>
 <td><code>liveVoice.end</code> <code>{ conversation }</code></td>
 <td>Notification (no <code>id</code>). Close the provider connection immediately.</td>
 </tr>
@@ -302,6 +307,11 @@ SOFTWARE.
 </tr>
 <tr>
 <td>Plugin tells</td>
+<td><code>liveVoice.exchanged</code> <code>{ conversation, heard, said }</code></td>
+<td>Notification (no <code>id</code>). At the end of a turn the voice answered without <code>host.askLife</code>: the owner’s words and what was spoken (each 1 to 8,000 chars, at most 200 a conversation). Life shows it in the Life chat as answered by the voice. Leave out questions sent to Life, the telling of its answers, and the goodbye.</td>
+</tr>
+<tr>
+<td>Plugin tells</td>
 <td><code>liveVoice.interrupted</code> <code>{ conversation }</code></td>
 <td>Notification (no <code>id</code>). The owner spoke over the voice; clients drop unplayed audio.</td>
 </tr>
@@ -312,13 +322,13 @@ SOFTWARE.
 </tr>
 <tr>
 <td>Plugin asks</td>
-<td><code>host.askLife</code> <code>{ conversation?, words }</code></td>
-<td>Sends <code>words</code> to Life’s main session (<code>input: "live"</code>) and returns <code>{ text }</code> or <code>{ error }</code>. Allowed only inside an open conversation (max 3 concurrent, separate from the 4-call host limit; refused after end and from all other plugins with <code>-32003</code>).</td>
+<td><code>host.askLife</code> <code>{ conversation?, words, reading? }</code></td>
+<td>Sends <code>words</code>, the transcript of what the owner said, to Life’s main session (<code>input: "live"</code>), with <code>reading</code>, what the voice understood, as data (up to 8,000 chars each), and returns <code>{ text }</code> or <code>{ error }</code>. Allowed only inside an open conversation (max 3 concurrent, separate from the 4-call host limit; refused after end and from all other plugins with <code>-32003</code>).</td>
 </tr>
 <tr>
 <td>Life asks</td>
 <td><code>liveVoice.voices</code> <code>{}</code></td>
-<td>Returns <code>{ voices: [{ id, name, detail? }] }</code> (up to 200 items). Timeout: 15 s.</td>
+<td>Returns <code>{ voices: [{ id, name, detail?, language?, gender?, pitch?, place?, age? }] }</code> (up to 5,000 items). <code>name</code> titles the row: the voice’s own name, or how it sounds. <code>language</code> is BCP 47 (<code>fr-CA</code>); leave it out for a voice that speaks any language. <code>gender</code> is <code>female</code>, <code>male</code> or <code>neutral</code>, <code>pitch</code> is <code>low</code>, <code>medium</code> or <code>high</code>. The app filters on these. Timeout: 15 s.</td>
 </tr>
 <tr>
 <td>Life asks</td>
@@ -329,7 +339,7 @@ SOFTWARE.
 </table></div>
 <p>Route-visible behavior and ending reasons:</p>
 <ul>
-<li>Gateway routes (paired phone or Mac app over the Mac link only): <code>GET /live-voice</code> (<code>204</code> or <code>{ id, name, appearance? }</code>), <code>GET /live-voice/conversation?greets=</code> (NDJSON stream: <code>ready</code>, <code>alive</code> every 5 s, <code>heard</code>, <code>said</code>, <code>sound</code>, <code>interrupted</code>, <code>asked</code>, <code>step</code>, <code>answered</code>, <code>ended</code>), <code>POST /live-voice/input</code> (<code>{ conversation, n, pcm?, text? }</code> returning <code>200 { taken: "taken" | "repeated" }</code> or <code>409</code> once ended; muted clients post an empty heartbeat every 3 s), <code>POST /live-voice/end</code> (<code>204</code>), <code>GET /live-voice/voices</code>, and <code>GET /live-voice/voices/:id/sample</code> (<code>audio/wav</code>).</li>
+<li>Gateway routes (paired phone or Mac app over the Mac link only): <code>GET /live-voice</code> (<code>204</code> or <code>{ id, name, appearance? }</code>), <code>GET /live-voice/conversation?greets=</code> (NDJSON stream: <code>ready</code>, <code>alive</code> every 5 s, <code>heard</code>, <code>said</code>, <code>sound</code>, <code>interrupted</code>, <code>asked</code>, <code>step</code>, <code>answered</code>, <code>ended</code>), <code>POST /live-voice/input</code> (<code>{ conversation, n, pcm?, text? }</code> returning <code>200 { taken: "taken" | "repeated" }</code> or <code>409</code> once ended; muted clients post an empty heartbeat every 3 s), <code>POST /live-voice/screen</code> (<code>{ conversation, screen }</code>, <code>204</code> or <code>409</code>; the app’s open screen as refs, added to the next asks and never given to the plugin), <code>POST /live-voice/end</code> (<code>204</code>), <code>GET /live-voice/voices</code>, and <code>GET /live-voice/voices/:id/sample</code> (<code>audio/wav</code>).</li>
 <li>Ending reasons on <code>ended</code>: <code>owner</code> (client ended, disconnected, or signed out), <code>goodbye</code> (plugin ended after goodbye), <code>quiet</code> (10 s with no input post, or 5 minutes with no spoken/typed words and no ask in flight), <code>replaced</code> (another conversation opened), <code>off</code> (plugin disabled, removed, or replaced during the conversation; checked every 1 s), <code>provider</code> (upstream closed), <code>failed</code> (plugin crashed, hung, or stalled stdin).</li>
 <li>A setting changed during an open conversation leaves it running and takes effect on the next conversation. An ask already sent to Life continues and lands in the Life chat even if the voice conversation ends.</li>
 <li>Words sent through <code>host.askLife</code> run with <code>input: "live"</code>: outgoing message cards always wait for the owner’s Send, and typed-only guards stay closed.</li>

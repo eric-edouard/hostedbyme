@@ -1315,7 +1315,7 @@ Each plugin lives in its own immediate folder at `$LIFE_STATE_DIR/plugins/<id>/`
 
 This example selects Example Large. The HTTPS address must offer a public `/models` list and streaming chat completions. Store the key separately under the declared secret name. Optional fixed request fields cannot replace `messages`, `model`, `tools`, `tool_choice` or `stream`. Only one chat plugin can be enabled.
 
-Approval names the host. It receives your messages and any recent conversation, situation or lookup results you choose to share. Disable the plugin to stop requests. You can still read or delete the chat.
+Approval names the host. It receives the plugin key when Life asks what is left on it (`/credits`, only while the side chat is open, at most once a minute and after each reply), and your messages, attached pictures (on models that accept them), the text and names of attached text and PDF files, the local path T3 adds for each attachment (which includes your computer's user folder), and any recent conversation, situation or lookup results you choose to share. A message accepts up to 10 files (10 MB each, 40 MB together) and 120,000 characters in total including context and extracted file text. Disable the plugin to stop requests. You can still read or delete the chat. Delete removes the thread rows, provider session errors, Pi sessions, pending uploads and every attachment file stored for that thread on your computer.
 
 ## Plugin process
 
@@ -1325,9 +1325,9 @@ A `command` plugin is a child process speaking newline-delimited JSON-RPC 2.0 ov
 
 The host and each search worker check every three seconds. They restart only plugins whose installation, settings or secrets changed. Each install gets a random id. Life checks that id, the switch and pending approval before each call, launch, queued write, reply, host request and cached source read. Unreadable state closes the child. Replacement invalidates earlier cards. Work already done outside Life cannot be undone.
 
-When the owner runs `bun life plugin install <folder>` or `bun life plugin enable <id>` without `--yes`, Life records the plugin in both `disabled` and `pendingApproval` in `state.json` and sends a 24-hour approval card to the owner's phone listing its capabilities and declared permissions. `loadPlugins()` skips any plugin in `disabled` or `pendingApproval`. **Allow** enables the plugin automatically. **Deny** leaves it disabled.
+When the owner runs `bun life plugin install <folder>` or `bun life plugin enable <id>` without `--yes`, Life records the plugin in both `disabled` and `pendingApproval` in `state.json` and sends a 24-hour approval card to the owner's phone. Life writes the card's rows from the manifest (`pluginFactsOf`) and stamps them on the card as `plugin`; an agent or connected app cannot set that field. Permissions are declarations: a plugin with a `command` runs unsandboxed, and its card says so. `loadPlugins()` skips any plugin in `disabled` or `pendingApproval`. Its first button (**Add plugin**, or **Turn on** for `enable`) enables the plugin automatically. The other leaves it disabled.
 
-Passing `--yes` enables the plugin in `state.json` without a card. A valid folder placed directly in `$LIFE_STATE_DIR/plugins/` with no entry in `state.json` is treated as enabled on the next start without a card. If `state.json` or a plugin manifest is malformed, Life logs the error and skips loading rather than crashing.
+Passing `--yes` enables the plugin in `state.json` without a card. A folder placed directly in `$LIFE_STATE_DIR/plugins/` with no `installId` in `state.json` never runs (neither at startup nor live) until the owner reviews and turns it on in **Settings**, **Security**, **Plugins** or runs `bun life plugin enable <id>`. Symlinked plugin folders are skipped and refused by `setPluginEnabled`. If `state.json` or a plugin manifest is malformed, Life logs the error and skips loading rather than crashing.
 
 ## Capabilities
 
@@ -1345,9 +1345,13 @@ If `capabilities` is present in `plugin.json`, Life rejects a plugin that regist
 
 ## Live voice conversations
 
-The plugin loader never starts a `live_voice` plugin. When a paired phone or Mac app opens `GET /live-voice/conversation` over the Mac link, the HTTP gateway spawns one isolated subprocess for that conversation, passes Life's voice prompt (`prompts/live-voice.v1.md`), recent chat exchanges, the current situation's Now and Coming up sections, and up to 100 contact names, and stops the process when the conversation ends.
+The plugin loader never starts a `live_voice` plugin. When a paired phone or Mac app opens `GET /live-voice/conversation` over the Mac link, the HTTP gateway spawns one isolated subprocess for that conversation, passes Life's voice prompt (`prompts/live-voice.v2.md`), the last six exchanges of the Life chat, and up to 100 contact names, and stops the process when the conversation ends.
 
-One conversation runs at a time; opening another replaces the current one. Inside an open conversation, the plugin may call `host.askLife` (up to 3 concurrent calls, separate from the 4-call host limit) to ask Life's main session (`input: "live"`). Live asks hold outgoing message drafts for the owner's Send and never pass typed-only guards. The gateway checks the plugin's switch and installation every second, emits an `alive` heartbeat every 5 seconds, and ends the conversation after 10 seconds with no input post or 5 minutes with no words and no ask in flight. Settings changed mid-conversation take effect on the next conversation. `liveVoice.voices` and `liveVoice.sample` each run in their own short-lived subprocess.
+One conversation runs at a time; opening another replaces the current one. Inside an open conversation, the plugin may call `host.askLife` (up to 3 concurrent calls, separate from the 4-call host limit) to ask Life's main session (`input: "live"`). Each ask carries the transcript as the owner's words, the voice's own `reading` as data, and the screen the app last posted to `POST /live-voice/screen`. Every 3 seconds the gateway compares the newest 20 thread entries; an entry answered or posted since the start goes to the plugin as `liveVoice.context`, except those this conversation wrote and those about something the owner hid.
+
+What the voice answers without asking Life comes back as `liveVoice.exchanged`. The gateway hands it to the agent service over `/live-voice-exchange`, which stores a thread entry of kind `voice_exchange` with no owner words: it starts no turn, sends no notification, and no act, send or deletion can rest on it. Life's main session reads it with the next ask.
+
+Live asks hold outgoing message drafts for the owner's Send and never pass typed-only guards. The gateway checks the plugin's switch and installation every second, emits an `alive` heartbeat every 5 seconds, and ends the conversation after 10 seconds with no input post or 5 minutes with no words and no ask in flight. Settings changed mid-conversation take effect on the next conversation. `liveVoice.voices` and `liveVoice.sample` each run in their own short-lived subprocess.
 
 While a `live_voice` plugin is enabled, the main session is offered `start_live_voice`, which records the `liveVoice` act and stamps `startsLiveVoice: true` on the stored thread entry so the foreground app or a notification tap starts the conversation. Turning a plugin on or off unloads a warm main session on its next turn so its tool list reloads.
 
@@ -1375,7 +1379,7 @@ Life stops a subprocess when a call exceeds `timeoutMs` (10 seconds by default, 
 
 Plugins are not sandboxed. Plugin processes run as the owner's OS user and can read local files or contact any network host regardless of `permissions.network`, including inside tools declared as read-only.
 
-Plugin CLI mutations (`install`, `enable`, `disable`, `remove`, `secret`) are refused when a registered agent runs them. Plugin settings (`_enabled`, `_chats`, and manifest fields) cannot be changed by voice or by an agent. `change_setting` also refuses a connected assistant that turns a plugin on or widens `_chats`. Plugin approval cards and action cards are answered only in the owner's Life app on a phone or Mac. `answer_request_for_owner` refuses an answer from a connected assistant or from Ask Life.
+Plugin CLI mutations (`install`, `enable`, `disable`, `remove`, `secret`) are refused when a registered agent runs them. Plugin settings (`_enabled`, `_chats`, and manifest fields) cannot be changed by voice or by an agent. Turning a plugin on via `change_setting` requires confirmation in the Life app or `--yes` on the CLI, and `change_setting` refuses a connected assistant that turns a plugin on or widens `_chats`. Plugin approval cards and action cards are answered only in the owner's Life app on a phone or Mac. `answer_request_for_owner` refuses an answer from a connected assistant or from Ask Life.
 
 ## In the code
 
@@ -1749,7 +1753,7 @@ Read receipts and typing indicators are off for each network until you turn them
 | GitHub, for updates | Your IP address, when Life checks for updates | On | **Updates** in **Settings**, **Computer** |
 | Hugging Face, for search by meaning | Your IP address, when the model is downloaded | On | **Search by meaning** in **Settings**, **AI usage**, **Accounts and models** |
 | Hugging Face, for photo descriptions on a Mac | Your IP address, when the model is downloaded | On when Photos is a source | Turn off Photos in **Settings**, **Privacy**, **Data sources** |
-| Hugging Face and GitHub, for speech and speaker recognition | Your IP address, when the models and their code are downloaded | Automatic on Macs that can transcribe locally, otherwise when speech is set up | Skip the speech step during setup. Macs that can transcribe locally have no switch for this download |
+| Hugging Face and GitHub, for speech and speaker recognition | Your IP address, when the models and their code are downloaded | Only after you agree to download them (computers that already have them keep working without asking again) | Tap **Not now** when asked in **Settings**, **Computer**, **Speech** (or skip the speech step on Windows) |
 | GitHub, for iMessage reactions, edits and unsends | Your IP address, when the tool is downloaded | Off | Do not [unlock those actions](/docs/messaging/imessage) |
 | Astral, PyPI, npm and Anthropic | Your IP address, when speech or agent programs are installed | Off until you use them | Do not install those features |
 | PostHog, in the EU | Your IP address, platform, errors, feature counts and setup steps, under random IDs | On | **Usage and diagnostics** in **Settings**, **Privacy**, **People and services**, or on the first setup screen |
@@ -2029,7 +2033,7 @@ Detection on the phone is off by default. Your computer finds "Hey Life" in uplo
 
 Your iPhone or Android phone detects "Hey Life" on device and cuts the request after 1.2 seconds of quiet. Your computer then checks whether you finished, cancelled or triggered it by accident. If the phone misses the live wake, or the switch is off, your computer finds "Hey Life" in the uploaded recording and answers later.
 
-You can also press the pendant button just after speaking: a short press on a Limitless pendant, or one tap on an Omi that streams live. Life then acts on what was just heard, by you or the people near you, following your button instruction. On iPhone and Android, change it in **Settings** › **Pendant** › **When I press the button**, or ask Life. A press works in silence too. If anyone else spoke, or a voice is unsure, outgoing messages wait for **Send**.
+You can also press the pendant button just after speaking: a short press on a Limitless pendant, or one tap on an Omi that streams live. Life then acts on what was just heard, by you or the people near you, following your button instruction. On iPhone and Android, change it in **Settings** › **Pendant** › **When I press the button**, or ask Life. A press works in silence too. If the pendant is paused, Life tells you and offers **Resume recording**. If anyone else spoke, or a voice is unsure, outgoing messages wait for **Send**.
 
 ## Voice verification
 
@@ -2136,7 +2140,7 @@ Networks can sign out bridge sessions, request verification or restrict accounts
 - Stored: Bridge data and sessions stay on your computer, unencrypted by Life. LINE email and password are stored locally for automatic reconnect. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
 - Leaves your computer: Traffic goes directly to each network. First setup downloads Python and server packages from Astral and PyPI.
 - Who approves: You, on your computer or paired phone app. Connected assistants cannot link networks.
-- Turn it off: Remove a network on your computer, or unlink the session in that network's app. Archived messages stay on your computer.
+- Turn it off: Open **Settings**, **Phone**, **Text and messaging**, **Messaging networks**, choose the network and tap **Remove**, or unlink the session in that network's app. Archived messages stay on your computer.
 - Limits: A linked session can send as you if malware runs as your computer user. Linking LINE signs out other LINE desktop apps.
 
 Next: [iMessage](/docs/messaging/imessage).
@@ -2657,8 +2661,7 @@ By default, Life reads the last 7 days of your enabled sources into memory. You 
 ## History start date
 
 - Default: the last 7 days until you pick a start date.
-- Open **Settings**, **Privacy**, **Data sources** and open **History** to choose a date.
-- During setup, each range shows how long reading it takes and, with a provider billed per use, what it costs.
+- Open **Settings**, **Privacy**, **Data sources** and open **History** to choose a date. Each range shows how long reading it takes and, with a provider billed per use, what it costs before you tap **Start reading**.
 - Life reads the newest month first.
 - Moving the date earlier backfills older messages, emails and notes. Moving it forward skips older items not yet read.
 
@@ -3154,7 +3157,7 @@ Ask Life may also speak first. When you open the phone app, it may show one shor
 
 - Start work: ask in Ask Life, or tap Start on a matter card. Life can also wake agents for open matters unless you restrict automation.
 - Steer or stop Ask Life: send a follow-up while it is working, or tap Stop.
-- Follow work: while background agents run, the **Life** tab shows a progress ring for each running turn, up to three, with a short step. Tap it to open **Working on**.
+- Follow work: while background agents run, the pill at the top of the **Life** tab shows up to three progress rings and a short step, or how many are working. Tap it to see each one, and what just finished.
 - Manage agents: ask Life to add or rename an agent, or to move a matter or an agent to another AI.
 - Know when one can't run: Life tells you once, in the chat and with a notification, when an agent can't run or a move you asked for fails, and why. An agent gets about ten minutes to recover first.
 - Stop a background agent: open its agent page in the Life app (iPhone, Android or Mac), tap **Stop** and confirm. Tap **Start again** later to resume it, or change its AI, model and thinking effort from the same page.
@@ -3443,7 +3446,7 @@ Each QR code works once for 5 minutes. Keep the screen private while it is shown
 
 ## Pair a Mac
 
-Opening the Mac app on the same Mac running Life pairs it locally without a QR code. For a second Mac that sends photos and screen words, see [Add a second Mac](/docs/devices-and-connections/add-a-second-mac).
+Opening the Mac app on the same Mac running Life pairs it locally without a QR code. For a second Mac that sends photos and screen words, and for the app there, see [Add a second Mac](/docs/devices-and-connections/add-a-second-mac).
 
 ## Remove a device or lost phone
 
@@ -3483,7 +3486,7 @@ You can connect ChatGPT, Claude, Claude Code or another compatible assistant to 
 1. Turn on **Away from home** (**Remote access** on Android) in **Settings**, **Computer**, **Connection and setup**, **Connection** so your computer has a web address.
 2. On your phone or Mac app, open **Settings**, **Security**, **Connected apps** and tap **Connect an app** to get your address and a 6-character code.
 3. In ChatGPT, Claude or your assistant, add a connector with your Life address.
-4. Enter the 6-character code on the sign-in page and approve.
+4. Review what the assistant can do and what stays in the Life app on the sign-in page (derived from Life's connector tools and enabled plugins), enter the 6-character code, and approve.
 
 Each code works once for 5 minutes. Too many wrong tries cancel it; tap to get a fresh code.
 
@@ -3667,6 +3670,16 @@ A second Mac runs Life as a helper that sends photo details, photo descriptions 
 4. Click **Connect**.
 5. Grant **Full Disk Access** for Photos and Files, and **Screen Recording** for words on screen on the second Mac.
 
+## Use the Life app on the second Mac
+
+The connection above only sends. To read your Life on that Mac too, pair its app:
+
+1. On your main computer, open Life and click the second Mac, then **Copy app link**.
+2. On the second Mac, open Life and click **Paste link** (macOS 26.5 or later).
+3. Check the address and click **Connect**.
+
+The link works once, for 5 minutes. It lets that Mac read your Life, answer for you and change settings. **Disconnect** does not end it: remove the app in **Settings**, **Security**, **Connected apps**.
+
 ## What it sends
 
 | Source | Sent to main computer | Stays on second Mac |
@@ -3701,7 +3714,7 @@ While **Updates** is on on your main computer, the second Mac updates itself to 
 - Leaves your computer: Sent over an encrypted connection to your main computer's web address. **Photos** and **Remember the screen** never send raw photos or screenshots. With **Files** on, an agent can read any file, and what it reads goes to the AI provider you chose. While **Updates** is on on your main computer, the second Mac also contacts GitHub for the release matching your main computer's version.
 - Who approves: You, by copying the single-use key on your main computer and pasting it on the second Mac. Updates follow your main computer's version automatically once you update there.
 - Turn it off: Toggle the switches off, pause the helper or click **Disconnect** on the second Mac.
-- Limits: The helper can upload screen words, photo descriptions, photo details such as date, place and people's names, command output while **Files** is on, and status, and cannot read your memory or control your main computer.
+- Limits: The helper can upload screen words, photo descriptions, photo details such as date, place and people's names, command output while **Files** is on, and status, and cannot read your memory or control your main computer. The Life app, paired with its own link, can.
 
 How it works: [Device roles and permissions](/docs/how-its-built/devices/one-life-many-devices).
 
@@ -3712,16 +3725,14 @@ Next: [Connect ChatGPT or Claude](/docs/devices-and-connections/connect-chatgpt-
 # Install a plugin
 Source: https://hostedbyme.app/docs/devices-and-connections/install-a-plugin
 
-Local plugins are separate from the Life plugin for Claude. They add data sources, read-only tools, card actions, annotations, event listeners or payment trackers from a local folder on your computer. Life does not download plugins over the network. Plugins installed or enabled with the CLI stay disabled until you approve them, though a valid folder placed directly in `$LIFE_STATE_DIR/plugins/` can run at the next start without a card.
-
-For a folder placed by hand, run `bun life plugin enable <id>` to give it the installation id required for actions.
+Local plugins are separate from the Life plugin for Claude. They add data sources, read-only tools, card actions, annotations, event listeners or payment trackers from a local folder on your computer. Life does not download plugins over the network. Every plugin stays off until you approve or turn it on, including a folder placed directly in `$LIFE_STATE_DIR/plugins/`.
 
 ## Review a plugin first
 
 Before installing, read the plugin's `plugin.json` manifest and code:
 
 - Command: what Life starts as a separate process on your computer.
-- Capabilities: which features it adds (sources, tools, actions, events, annotations, payments, chat or live voice). A `live_voice` plugin receives microphone audio, recent Life messages, the current situation, contact names and Life's answers during a conversation.
+- Capabilities: which features it adds (sources, tools, actions, events, annotations, payments, chat or live voice). A `live_voice` plugin receives microphone audio, your recent Life messages and those that come meanwhile, contact names and Life's answers during a conversation.
 - Permissions: which memory scopes it asks to read, whether it uses a data folder, which secrets it asks for and which network hosts it declares. Declared network hosts are informational; the OS does not block other hosts.
 
 ## Install and approve
@@ -3733,7 +3744,7 @@ bun life plugin install <folder>
 bun life plugin status
 ```
 
-1. Installing without `--yes` leaves the plugin disabled in pending approval and sends a 24-hour approval card to your phone. Tap **Allow** to approve it, or pass `--yes` to enable it from the terminal without a phone card.
+1. Installing without `--yes` leaves the plugin disabled in pending approval and sends a 24-hour approval card to your phone. The card lists what the plugin receives, does and connects to. Tap **Add plugin** to approve it, or pass `--yes` to enable it from the terminal without a phone card.
 2. Life starts the approved plugin automatically.
 
 To replace an installed plugin that has the same id, add `--force`.
@@ -3754,13 +3765,15 @@ You can also pass the value as a final argument instead of `--stdin`, though `--
 
 ## Configure in Settings
 
-Once at least one valid plugin is installed, open **Settings**, **Computer**, **Connection and setup**, **Plugins** on iPhone, Mac or Android. The page shows the settings of every installed plugin:
+Open **Settings**, **Security**, **Plugins** on iPhone, Mac or Android (next to **Connected apps**). The page lists every folder in Life's plugins folder:
 
-- Turn a plugin on or off with its switch (`plugin.<id>._enabled`). A plugin still waiting on approval cannot be switched on here until you approve its card or run `bun life plugin enable <id> --yes`. Only one `live_voice` plugin and one `chat` plugin may be enabled at a time.
-- For plugins that read messages (`chat`/`messages` memory scope or `message.received` event), limit chat access in **Allowed chats** (`plugin.<id>._chats`), a comma-separated list of chat refs (leave blank for all non-hidden chats).
+- **New plugins** placed directly in `$LIFE_STATE_DIR/plugins/` appear as **New, turned off** with a **Review** button. Tap **Review** to see what the plugin reads, what hosts it talks to, whether it asks before running actions, and any missing secrets, then tap **Turn on**.
+- **Approved plugins** show a switch to turn them on or off live (`plugin.<id>._enabled`). A plugin waiting on a phone approval card shows **Waiting for approval** until you approve its card or run `bun life plugin enable <id> --yes`. Only one `live_voice` plugin and one `chat` plugin may be enabled at a time.
+- **Broken plugins** (missing or invalid `plugin.json`, or symlinked folders) appear as **Can't run** with the reason.
+- For plugins that read messages (`chat`/`messages` memory scope or `message.received` event), limit chat access in **Chats it sees** (`plugin.<id>._chats`), a comma-separated list of chat refs (leave blank for all non-hidden chats).
 - Edit any custom fields declared in the plugin's manifest (`settings`). On a `live_voice` plugin, a `voice` field opens the plugin's voice list and plays a spoken sample for each voice.
 
-Plugin settings require a tap in Settings or typed CLI input (`bun life settings set plugin.<id>.<key> <value> --said "..."`). Spoken requests and agents cannot change them. Turning a plugin on or widening **Allowed chats** requires the Life app or your computer's command line, not a connected assistant.
+Plugin settings require a tap in Settings or typed CLI input (`bun life settings set plugin.<id>.<key> <value> --said "..."`). Spoken requests and agents cannot change them. Turning a plugin on requires confirmation in the Life app or `--yes` on your computer's command line, and widening **Chats it sees** requires the Life app or the command line, not a connected assistant.
 
 ## Disable, re-enable or remove
 
@@ -3770,7 +3783,7 @@ bun life plugin enable <id>        # sends a phone approval card (add --yes to e
 bun life plugin remove <id>        # add --purge-data to also delete its data and settings folder
 ```
 
-You can also disable or re-enable an approved plugin from **Settings**, **Computer**, **Connection and setup**, **Plugins** in the Life app on iPhone, Mac or Android (turning a plugin on requires the Life app or the command line, not a connected assistant).
+You can also disable or re-enable a plugin from **Settings**, **Security**, **Plugins** in the Life app on iPhone, Mac or Android (turning a plugin on requires confirmation in the Life app or `--yes` on the command line, not a connected assistant).
 
 ## When changes take effect
 
@@ -3783,8 +3796,8 @@ Leave just one payments plugin on to read transactions. If several are on, Life 
 - Reads: Declared memory scopes (up to 64 KiB per read, respecting hidden sources, deletions and **Allowed chats**), plus any local files your computer user can access.
 - Stored: Plugin code lives in `$LIFE_STATE_DIR/plugins/<id>/`; plugin data, settings and annotations live in `$LIFE_STATE_DIR/plugin-data/<id>/`; plugin secrets live in `$LIFE_STATE_DIR/plugin-secrets/<id>.json` and are excluded from backups and exports.
 - Leaves your computer: Life does not fetch plugins, but plugin code can contact any network host.
-- Who approves: You, on the command line or in your Life app on your phone or Mac (a folder placed directly in `$LIFE_STATE_DIR/plugins/` can run at the next start without a card). A connected assistant cannot approve plugins or plugin action cards.
-- Turn it off: Disable in **Settings**, **Computer**, **Connection and setup**, **Plugins**, or run `bun life plugin disable <id>` or `bun life plugin remove <id> --purge-data`.
+- Who approves: You, on the command line or in **Settings**, **Security**, **Plugins** in your Life app on your phone or Mac. A folder placed directly in `$LIFE_STATE_DIR/plugins/` never runs until you turn it on. A connected assistant cannot approve plugins, turn them on, or approve plugin action cards.
+- Turn it off: Switch off in **Settings**, **Security**, **Plugins**, or run `bun life plugin disable <id>` or `bun life plugin remove <id> --purge-data`.
 - Limits: Plugins are not sandboxed. Plugins run as your computer user and can read files or contact the network beyond what the manifest declares.
 
 How it works: [Plugin system](/docs/how-its-built/agents/plugins). Build a plugin: [Plugin API](/docs/reference/plugin-api).
@@ -4193,7 +4206,7 @@ Source: https://hostedbyme.app/docs/reference/mcp-tools
 
 An assistant connected with owner access, such as ChatGPT or Claude, counts as you: it can read your memory, change most settings, answer ordinary draft cards, and use `ask_life` to start agents or send a message in your name. It cannot call the tools under Life apps only, approve unlocking, administrator commands, website sign-ins, plugins or plugin actions, turn a plugin on, widen a plugin's allowed chats, or confirm a memory deletion without your confirmation in the Life app. See [Agent limits and approvals](/docs/privacy-and-security/agent-limits-and-approvals).
 
-Life defines 67 built-in connector tools on `/mcp`; your pairing and enabled sources determine which are available, and "registered agent" here means an app paired as an agent (Life's own workers have separate role limits).
+Life defines 69 built-in connector tools on `/mcp`; your pairing and enabled sources determine which are available, and "registered agent" here means an app paired as an agent (Life's own workers have separate role limits).
 
 ## Search and read
 
@@ -4257,6 +4270,7 @@ Life defines 67 built-in connector tools on `/mcp`; your pairing and enabled sou
 | `read_system_resource_samples` | Read the last hour of CPU, memory, power and thermal samples on your computer. | Reads | Owner's assistant, Life apps |
 | `read_screen_words_today` | List the apps and window titles Life read on your screen today, without page text. | Reads | Owner's assistant, Life apps |
 | `read_settings` | Read settings and defaults. Setup steps are unavailable to agent pairings. | Reads | Owner's assistant, registered agent, Life apps |
+| `estimate_history` | Estimate how long reading older history from a date takes and what it costs. It starts nothing. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_design_catalog` | Read current display settings for thread text, spacing and message bubbles. | Reads | Owner's assistant, registered agent, Life apps |
 | `read_model_spending` | Read your AI usage and spending for a month by day, provider and matter. | Reads | Owner's assistant, Life apps |
 | `read_connected_lives` | Read other people's Life instances connected to yours and their exchanges. | Reads | Owner's assistant, Life apps |
@@ -4286,6 +4300,7 @@ Life defines 67 built-in connector tools on `/mcp`; your pairing and enabled sou
 | `read_hey_life_request_end` | Check where a live Hey Life spoken request ends while your phone listens. | Reads | Life phone app only |
 | `act_in_chat` | Unreact, unsend, mark read or send typing status in a chat from your app. | Writes | Life apps only |
 | `reconnect_messaging_network` | Reconnect a messaging network bridge from your phone or Mac app. | Writes | Life apps only |
+| `remove_messaging_network` | Remove a messaging network from Life. Messages Life already has stay. | Writes | Life apps only |
 | `mint_pairing_code` | Create a one-use code for connecting an assistant. A phone needs the QR code on the computer. | Writes | Life apps only |
 | `manage_connected_life` | Connect, pause, unlink or send exchanges with another person's Life. | Writes | Life apps only |
 | `sleep_host` | Put your computer to sleep immediately from your phone or Mac app. | Writes | Life apps only |
@@ -4332,7 +4347,7 @@ Every plugin declares `id` (matching its folder name and runtime `id`), `name`, 
 | `annotations` | Attach and remove read-time entity annotations via `host.setAnnotation` and `host.deleteAnnotation`. |
 | `chat` | Offer a separate chat using the model host in the manifest. |
 | `events` | Receive domain notifications (`events.notify`). |
-| `live_voice` | Provide a two-way spoken conversation with Life (`liveVoice.start`, `liveVoice.hear`, `liveVoice.read`, `liveVoice.end`, `liveVoice.voices`, `liveVoice.sample`). Cannot be combined with other capabilities, `events`, or `permissions.memoryRead`. |
+| `live_voice` | Provide a two-way spoken conversation with Life (`liveVoice.start`, `liveVoice.hear`, `liveVoice.read`, `liveVoice.context`, `liveVoice.end`, `liveVoice.voices`, `liveVoice.sample`). Cannot be combined with other capabilities, `events`, or `permissions.memoryRead`. |
 | `payments` | Supply payments when exactly one provider is registered (`payments.between`, `payments.readSync`). |
 | `source` | Ingest records as a data source (`source.sync`, `source.newest`). |
 | `tools` | Expose read-only MCP tools prefixed `<plugin_id>_` (hyphens become underscores) (`tools.call`). |
@@ -4384,19 +4399,21 @@ The plugin loader never starts a `live_voice` plugin. Instead, Life's HTTP gatew
 | Life asks | `liveVoice.start` `{ conversation, instructions, names, greets }` | Starts the provider session. Returns `{ speed }` (`0.7` to `1.5`, applied by the phone or Mac during playback) once ready to listen. Timeout: 14 s. |
 | Life tells | `liveVoice.hear` `{ conversation, pcm }` | Notification (no `id`). 16 kHz mono PCM from the owner's microphone. Stdin write bounded at 2 s; stalling ends the conversation (`failed`). |
 | Life tells | `liveVoice.read` `{ conversation, text }` | Notification (no `id`). Words typed by the owner while the conversation is active. Stdin write bounded at 2 s. |
+| Life tells | `liveVoice.context` `{ conversation, text }` | Notification (no `id`). Plain text of what was asked, answered or posted in the Life chat since the conversation began. Give it to the model as background; it must not make the voice speak. |
 | Life tells | `liveVoice.end` `{ conversation }` | Notification (no `id`). Close the provider connection immediately. |
 | Plugin tells | `liveVoice.sound` `{ conversation, pcm }` | Notification (no `id`). 24 kHz mono PCM to play, at most 64 KiB decoded. |
 | Plugin tells | `liveVoice.heard` `{ conversation, text }` | Notification (no `id`). Whole transcript of the owner's words so far this turn (max 8,000 chars). |
 | Plugin tells | `liveVoice.said` `{ conversation, text }` | Notification (no `id`). Whole transcript of the voice's words so far this turn (max 8,000 chars). |
+| Plugin tells | `liveVoice.exchanged` `{ conversation, heard, said }` | Notification (no `id`). At the end of a turn the voice answered without `host.askLife`: the owner's words and what was spoken (each 1 to 8,000 chars, at most 200 a conversation). Life shows it in the Life chat as answered by the voice. Leave out questions sent to Life, the telling of its answers, and the goodbye. |
 | Plugin tells | `liveVoice.interrupted` `{ conversation }` | Notification (no `id`). The owner spoke over the voice; clients drop unplayed audio. |
 | Plugin tells | `liveVoice.ended` `{ conversation, reason?, message? }` | Notification (no `id`). Ends the conversation (`reason`: `"goodbye"`, `"provider"`, or `"failed"`, default `"provider"`; optional user-facing `message` up to 1,000 chars). |
-| Plugin asks | `host.askLife` `{ conversation?, words }` | Sends `words` to Life's main session (`input: "live"`) and returns `{ text }` or `{ error }`. Allowed only inside an open conversation (max 3 concurrent, separate from the 4-call host limit; refused after end and from all other plugins with `-32003`). |
-| Life asks | `liveVoice.voices` `{}` | Returns `{ voices: [{ id, name, detail? }] }` (up to 200 items). Timeout: 15 s. |
+| Plugin asks | `host.askLife` `{ conversation?, words, reading? }` | Sends `words`, the transcript of what the owner said, to Life's main session (`input: "live"`), with `reading`, what the voice understood, as data (up to 8,000 chars each), and returns `{ text }` or `{ error }`. Allowed only inside an open conversation (max 3 concurrent, separate from the 4-call host limit; refused after end and from all other plugins with `-32003`). |
+| Life asks | `liveVoice.voices` `{}` | Returns `{ voices: [{ id, name, detail?, language?, gender?, pitch?, place?, age? }] }` (up to 5,000 items). `name` titles the row: the voice's own name, or how it sounds. `language` is BCP 47 (`fr-CA`); leave it out for a voice that speaks any language. `gender` is `female`, `male` or `neutral`, `pitch` is `low`, `medium` or `high`. The app filters on these. Timeout: 15 s. |
 | Life asks | `liveVoice.sample` `{ voice }` | Returns `{ pcm, sampleRate? }` (24 kHz mono PCM by default) or `{ wav }` (base64 RIFF/WAVE, max 4 MiB). Life serves it as `audio/wav`. Timeout: 15 s. |
 
 Route-visible behavior and ending reasons:
 
-- Gateway routes (paired phone or Mac app over the Mac link only): `GET /live-voice` (`204` or `{ id, name, appearance? }`), `GET /live-voice/conversation?greets=` (NDJSON stream: `ready`, `alive` every 5 s, `heard`, `said`, `sound`, `interrupted`, `asked`, `step`, `answered`, `ended`), `POST /live-voice/input` (`{ conversation, n, pcm?, text? }` returning `200 { taken: "taken" | "repeated" }` or `409` once ended; muted clients post an empty heartbeat every 3 s), `POST /live-voice/end` (`204`), `GET /live-voice/voices`, and `GET /live-voice/voices/:id/sample` (`audio/wav`).
+- Gateway routes (paired phone or Mac app over the Mac link only): `GET /live-voice` (`204` or `{ id, name, appearance? }`), `GET /live-voice/conversation?greets=` (NDJSON stream: `ready`, `alive` every 5 s, `heard`, `said`, `sound`, `interrupted`, `asked`, `step`, `answered`, `ended`), `POST /live-voice/input` (`{ conversation, n, pcm?, text? }` returning `200 { taken: "taken" | "repeated" }` or `409` once ended; muted clients post an empty heartbeat every 3 s), `POST /live-voice/screen` (`{ conversation, screen }`, `204` or `409`; the app's open screen as refs, added to the next asks and never given to the plugin), `POST /live-voice/end` (`204`), `GET /live-voice/voices`, and `GET /live-voice/voices/:id/sample` (`audio/wav`).
 - Ending reasons on `ended`: `owner` (client ended, disconnected, or signed out), `goodbye` (plugin ended after goodbye), `quiet` (10 s with no input post, or 5 minutes with no spoken/typed words and no ask in flight), `replaced` (another conversation opened), `off` (plugin disabled, removed, or replaced during the conversation; checked every 1 s), `provider` (upstream closed), `failed` (plugin crashed, hung, or stalled stdin).
 - A setting changed during an open conversation leaves it running and takes effect on the next conversation. An ask already sent to Life continues and lands in the Life chat even if the voice conversation ends.
 - Words sent through `host.askLife` run with `input: "live"`: outgoing message cards always wait for the owner's Send, and typed-only guards stay closed.
@@ -5715,7 +5732,7 @@ Two constraints govern the design. The same plan is read more than once: when th
 
 The calendar is a Google calendar. Life has no calendar until one is chosen. Connecting a Google account in setup chooses its main calendar. Life changes only events that carry its own hidden mark, and invites nobody.
 
-Recordings do not create events: only new chat messages and emails do. A plan that is cancelled later in a chat does not take its event away. The owner removes it.
+Recordings do not create events: only new chat messages and emails do. When a plan Life added is clearly cancelled later in a chat, Life verifies the quoted message and removes only the event it wrote itself. A moved plan moves to its new time, and an unsure message or one person dropping out of a group plan leaves the event alone.
 
 ## Steps
 
@@ -6310,7 +6327,9 @@ Instant detection is off by default and requires an iPhone or Android phone with
 
 - **Pendant button** (Pendant): Hands Life the preceding speech and the button instruction on a short button press, without “Hey Life”.
 
-   The press works backwards: it comes after the request, not before it. It needs no detection on the iPhone, but it always uses Full recording transcription, so it is slower than the Transcription fast track.
+   The press works backwards: it comes after the request, not before it. It needs no detection on the phone. The phone first sends the last 30 seconds of live sound to the computer for transcription. If some of that sound is missing, Full recording transcription answers instead, which is slower.
+
+   The phone shows “Pendant button pressed” at once. If the pendant is paused, nothing was recorded: Life says so and offers **Resume recording**. A button instruction that needs no speech still runs.
 
    It works with a short press on a Limitless pendant and with one tap on an Omi that streams live. A long press on a Limitless pendant is different: it pauses or resumes recording. The iPhone ignores presses that the pendant repeats after a reconnection.
 
@@ -7537,6 +7556,8 @@ The limits: Windows packages are not signed. A Mac file can be published by hand
 7. **Installation and update check** (GitHub): Checks the new app, its update from the previous release and the previous version before publication.
 
    The new app must pass macOS' own security check with its Apple ticket. Its version must be higher, its update signature must match the key in the previous release, and it must have the same signer.
+
+   The new app must also contain the app window, built from the same commit and signed and notarized with it.
 
    The previous release must still install, because that is the way back after a bad update. The job also opens the DMG file and starts the app. A failure stops publication.
 
