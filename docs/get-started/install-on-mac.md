@@ -38,7 +38,7 @@ macOS 27 calls **Accessibility** "Device Control and Data Access". macOS can ask
 ## Privacy and security
 
 - Reads: The sources you turn on, through the permissions you grant.
-- Stored: On your Mac, not encrypted by Life. Turn on FileVault. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
+- Stored: On your Mac, not encrypted by Life. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
 - Leaves your computer: Your AI provider receives the text and files it needs to work. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
 - Who approves: You, in macOS, for each permission.
 - Turn it off: Remove a permission in macOS System Settings, or turn off a source in **Settings**, **Privacy**, **Data sources**.

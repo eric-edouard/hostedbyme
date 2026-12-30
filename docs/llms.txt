@@ -144,6 +144,7 @@
 - [Memory files](https://hostedbyme.app/docs/reference/memory-files.md): Files, formats and fields in the data folder.
 - [Architecture](https://hostedbyme.app/docs/reference/architecture.md): Programs, the connections between them, and where each part's code is.
 - [Contributing](https://hostedbyme.app/docs/reference/contributing.md): Repository setup, tests, development folders and pull requests.
+- [Hosting services for a fork](https://hostedbyme.app/docs/reference/hosting-services-for-a-fork.md): Optional instructions for developers replacing the hosted services in a fork.
 
 ## Other
 
@@ -166,7 +167,7 @@
 - [Process supervision and recovery](https://hostedbyme.app/docs/reference/how-it-works/keep-running.md): Supervises Life's background processes, restarts crashed services with backoff, manages sleep and resumes from saved positions.
 - [Matter tracking](https://hostedbyme.app/docs/reference/how-it-works/matters.md): Tracks open outcomes for the owner from verified source quotes and updates or closes them until resolved.
 - [Message collection](https://hostedbyme.app/docs/reference/how-it-works/messages-in.md): Collects messages from six chat bridges, Gmail, iMessage and Apple Mail. Bridges and Gmail are copied into local archives that preserve edits and deletions; iMessage and Apple Mail are read where they are.
-- [Notification privacy](https://hostedbyme.app/docs/reference/how-it-works/notification-privacy.md): Sends only opaque IDs in standard pushes so the phone fetches text over an encrypted link; iPhone Live Activities send plain text.
+- [Notification privacy](https://hostedbyme.app/docs/reference/how-it-works/notification-privacy.md): Sends only opaque IDs in standard pushes so the phone fetches text over an encrypted link, and encrypts iPhone Live Activity snapshots per phone.
 - [Notification timing](https://hostedbyme.app/docs/reference/how-it-works/notification-timing.md): Decides with deterministic rules whether and when an owner request triggers a phone notification: now, later or never.
 - [Page and situation generation](https://hostedbyme.app/docs/reference/how-it-works/pages.md): Generates cited person and area pages nightly and short current situations every 30 minutes, checking every source in code.
 - [Pendant connection](https://hostedbyme.app/docs/reference/how-it-works/pendant-link.md): Connects the iPhone to a Limitless or Omi pendant over Bluetooth, drains stored audio safely, and recovers stalled links.

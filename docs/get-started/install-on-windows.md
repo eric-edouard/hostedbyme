@@ -31,7 +31,7 @@ iMessage, Apple Notes, unlocking the computer from a phone and running commands 
 ## Privacy and security
 
 - Reads: The sources you connect.
-- Stored: On your PC, not encrypted by Life. Turn on BitLocker. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
+- Stored: On your PC, not encrypted by Life. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
 - Leaves your computer: Your AI provider receives the text and files it needs to work. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
 - Who approves: You run the installer and finish setup on the PC.
 - Turn it off: Quit Life from the system tray, or uninstall it in Windows Settings.

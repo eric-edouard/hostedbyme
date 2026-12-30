@@ -30,6 +30,7 @@ Shown when a pendant is paired. More controls live under **Voice and alerts**.
 | **Light brightness** | How bright the pendant's recording light glows |
 | **Recording privacy** | What Life keeps of what the pendant hears |
 | **Speech to text** | Transcribes recordings on your computer, in the cloud, or hybrid |
+| **Local speech models** | Allows Life to download local speech transcription and voice recognition models onto this Mac (off until you agree, or already present on disk) |
 | **“Hey Life” questions** | Where "Hey Life" clips are transcribed |
 | **Transcribe audio** | Turns audio transcription on or off |
 | **Hey Life** | Listens for "Hey Life" spoken requests |
@@ -117,6 +118,7 @@ More controls live under **Accounts and models**.
 | **OpenRouter memory model** | Specific OpenRouter model used for memory |
 | **Speed** | OpenRouter speed preference |
 | **Agent AI** | Default provider and model for agents |
+| **Access for new agent work** | Chooses **Full Access** (default) or **Isolated** (OS-sandboxed OpenRouter Pi workspace with approved Life lookups only) |
 | **Ask Life AI** | Provider and model for Ask Life |
 | **Spending limit** | Monthly amount in dollars after which Life slows or stops background work |
 | **Background work limit** | Subscription usage percentage where background work pauses |
@@ -144,6 +146,7 @@ More controls live under **People and services**.
 
 | Setting | What it changes |
 | --- | --- |
+| **Recent AI activity** | Shows up to 50 direct AI requests Life tried to send or blocked on your computer |
 | **Data sources** | Sets each source to **In memory**, **Hidden from memory**, or **Off** |
 | **History** | How far back Life reads when importing history |
 | **Photo descriptions** | Date from which Life generates local photo descriptions |
@@ -161,13 +164,21 @@ More controls live under **People and services**.
 | **Feature use** | Sends feature counts to PostHog, in the EU, under random IDs |
 | **Setup progress** | Sends setup step events to PostHog, in the EU, under random IDs |
 
+All three reporting switches start off. Earlier versions turned them on automatically. Your existing settings stay as they were.
+
+**Share setup progress** covers setup from **Start** until your phone pairs. At the end of setup, you can choose separately whether to share feature usage and error reports. Leave both off and tap **Open Life** to decline. The first answer applies to your phones and computer. You can change it in **Privacy**, **Usage and diagnostics**.
+
+**Recent AI activity** starts over when Life restarts on your computer. **Attempted** means Life tried to send the request. It cannot confirm delivery. **Blocked** means Life stopped before sending. The list leaves out agents, speech and AI subscriptions. An empty list cannot tell you whether any requests were made.
+
 ## Security
 
 | Setting | What it changes |
 | --- | --- |
 | **Whose voice counts** | Checks your voice on "Hey Life" only, or on every word |
 | **Unlock from iPhone** (**Unlock from phone** on Android) | Saves your Mac password on your phone behind biometrics |
-| **Saved logins** | Website passwords saved on your phone and 1Password connection |
+| **Saved logins** | Website passwords saved on your phone (including CSV import) and 1Password connection |
+| **Codes and passwords** | Keeps codes from messages you open behind device lock, with optional encrypted saves under a Vault recovery key |
+| **Plugins** | Lists local plugins, lets you review and turn them on or off, and sets allowed chats and plugin fields |
 | **Connected apps** | Lists and revokes paired phones, Macs, satellites and assistants |
 
 Next: [Overview](/docs/privacy-and-security/overview).
