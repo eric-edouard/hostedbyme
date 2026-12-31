@@ -1335,7 +1335,7 @@ Passing `--yes` enables the plugin in `state.json` without a card. A folder plac
 
 ## Capabilities
 
-If `capabilities` is present in `plugin.json`, Life rejects a plugin that registers a capability it did not list. The calls `host.submitCard`, `host.setAnnotation`, `host.deleteAnnotation`, and `host.setPillBlock` always require their matching capability in `plugin.json`.
+Every `plugin.json` must list a non-empty `capabilities` array; Life skips a plugin without it and asks to update it. Life rejects a plugin that registers a capability it did not list. The calls `host.submitCard`, `host.setAnnotation`, `host.deleteAnnotation`, and `host.setPillBlock` always require their matching capability in `plugin.json`.
 
 | Capability | What it connects to |
 | --- | --- |
@@ -1350,9 +1350,9 @@ If `capabilities` is present in `plugin.json`, Life rejects a plugin that regist
 
 ## Live voice conversations
 
-The plugin loader never starts a `live_voice` plugin. When a paired phone or Mac app opens `GET /live-voice/conversation` over the Mac link, the HTTP gateway spawns one isolated subprocess for that conversation, passes Life's voice prompt (`prompts/live-voice.v2.md`), the last six exchanges of the Life chat, and up to 100 contact names, and stops the process when the conversation ends.
+The plugin loader never starts a `live_voice` plugin. When a paired phone or Mac app opens `GET /live-voice/conversation` over the Mac link, the HTTP gateway spawns one isolated subprocess for that conversation, passes Life's voice prompt (`prompts/live-voice.v3.md`), and the last six exchanges of the Life chat, and stops the process when the conversation ends.
 
-One conversation runs at a time; opening another replaces the current one. Inside an open conversation, the plugin may call `host.askLife` (up to 3 concurrent calls, separate from the 4-call host limit) to ask Life's main session (`input: "live"`). Each ask carries the transcript as the owner's words, the voice's own `reading` as data, and the screen the app last posted to `POST /live-voice/screen`. Every 3 seconds the gateway compares the newest 20 thread entries; an entry answered or posted since the start goes to the plugin as `liveVoice.context`, except those this conversation wrote and those about something the owner hid.
+One conversation runs at a time; opening another replaces the current one. Inside an open conversation, the plugin may call `host.askLife` (up to 3 concurrent calls, separate from the 4-call host limit) to ask Life's main session (`input: "live"`). Each ask carries the transcript as the owner's words, the voice's own `reading` as data, and the screen the app last posted to `POST /live-voice/screen`. A name the voice is unsure of goes to `host.lookUpName`, answered in code from the names already in memory: at most five that sound like it, never someone the owner hid, and no contact list at any time. Every 3 seconds the gateway compares the newest 20 thread entries; an entry answered or posted since the start goes to the plugin as `liveVoice.context`, except those this conversation wrote and those about something the owner hid.
 
 What the voice answers without asking Life comes back as `liveVoice.exchanged`. The gateway hands it to the agent service over `/live-voice-exchange`, which stores a thread entry of kind `voice_exchange` with no owner words: it starts no turn, sends no notification, and no act, send or deletion can rest on it. Life's main session reads it with the next ask.
 
@@ -1448,7 +1448,7 @@ Some notification types always show a fixed text, such as an exact alert or an a
 
 ## Encrypted Live Activities on iPhone
 
-iOS updates a Live Activity from the push payload itself, so the host compresses each snapshot and encrypts it with AES-256-GCM using a separate key for each paired iPhone before sending. The push relay and Apple see only the ciphertext, delivery metadata (push token, topic, size, event, priority, generation, sequence, timing) and a fixed start alert. Only that iPhone and its widget share the device-only decryption key in the Keychain. There is no plaintext fallback.
+iOS updates a Live Activity from the push payload itself, so the host compresses each snapshot and encrypts it with AES-256-GCM using a separate key for each paired iPhone before sending. The push relay and Apple see only the ciphertext, delivery metadata (push token, topic, size, event, priority, generation, sequence, timing) and a fixed start alert. That iPhone keeps the decryption key in the Keychain, with a copy for drawing the activity in a folder only Life and its extensions can read. Neither is included in backups. There is no plaintext fallback.
 
 This applies to asks started with "Hey Life" or typed in the app. Turning off Live Activities for Life in iPhone Settings makes the app clear the phone's Live Activity tokens on the host, and Life stops sending updates. If the phone is offline, this happens when it reconnects. Android builds its live notification on the phone, so Google never receives that text.
 
@@ -1844,7 +1844,7 @@ Work you start keeps full access unless **Isolated** is on. In **Isolated**, Lif
 Before each tool call, Life checks what that agent may do. A background agent cannot:
 
 - send a message or email through Life without your approval
-- change the rules for when Life sends on your request
+- change the rules for when Life sends on your request, or your **Approvals** preference
 - pair or remove a device, or enable a plugin
 
 Ask Life can also send a message and remove a paired app when you ask it to. It cannot pair a device.
@@ -1861,6 +1861,12 @@ An agent you gave work through Ask Life can change your to-dos, settings, memory
 Life checks that the words are yours. The agent decides whether they ask for that change. A broad request, such as "tidy my to-dos", lets it make many changes.
 
 This check is not a sandbox. An agent with full access can still run a script that reads your files, or use another app to send.
+
+## When an agent asks first
+
+What you ask for is approved: an agent carries out each step your request needs, such as merging a change or refunding an order. It asks you first about steps your request doesn't cover. To be asked more or less often, edit **Approvals** in **Settings**, **Preferences**. See [Standing instructions](/docs/agents-and-ai/standing-instructions).
+
+The AI model judges this from your words, so it can misread a request. The approvals below are always enforced for Life's own actions.
 
 ## What needs your approval
 
@@ -1881,7 +1887,7 @@ If you tell Ask Life to send a message, that counts as approval. See [Approve an
 
 - Life treats a connected assistant, such as ChatGPT or Claude, as you. It can start agents with full access, approve drafts and change most settings (it cannot turn a plugin on or widen a plugin's allowed chats). For memory deletions, it can preview and ask, and you confirm the card in the Life app on your phone or Mac within 10 minutes. Life cannot check that you asked for its other actions. A malicious text in that chat could make the assistant do any of them.
 - When Life asks for Face ID, it trusts the app's report that the check passed.
-- When you sign an agent in to a website, Life keeps it on that site for up to 30 minutes. The site can still load content from other places.
+- When you sign an agent in to a website, Life keeps it on that site for up to 30 minutes. The site can still load content from other places. If you turned on **Stay signed in on your computer**, any agent with full access can read that site again later without asking until you sign out.
 - If you saved your Mac password for unlocking, malware running as you could capture it at the next unlock.
 
 Next: [Remote access and public links](/docs/privacy-and-security/remote-access-and-public-links).
@@ -2065,7 +2071,7 @@ Open **Settings**, **Security** and choose under **Whose voice counts**:
 | **Me saying “Hey Life”** (default) | Confirms your voice said "Hey Life" and removes speech confirmed as someone else. If any remaining word is unsure, outgoing messages wait for **Send** |
 | **Only my voice, every word** | Every word must be in at least 1.5 seconds of clear speech confirmed as yours. Unsure or shorter speech is refused |
 
-Follow-ups without a new "Hey Life" use the stricter every-word check.
+Follow-ups without a new "Hey Life" use the stricter every-word check. If Life refuses a "Hey Life" request because it could not confirm your voice, tapping **That was me** on that notice teaches that clip as your voice and runs the refused request once. Other speakers' words, deleted words and words already asked stay out.
 
 ## Dictate in a field
 
@@ -2285,6 +2291,8 @@ Life writes a draft for one chat or email thread. You approve the exact version 
 1. Open the draft in its chat or from its notification.
 2. Check the recipient and the text. Tap the pencil to edit it, the sparkle to ask Life for a change, or the trash to discard it.
 3. Tap **Send**.
+
+While a chat draft waits, the message field still sends your own message and removes the waiting draft once yours sends. Tapping the pencil or sparkle switches the field into draft-editing mode, where nothing you type goes directly to the person.
 
 ## Send outcomes
 
@@ -3046,7 +3054,7 @@ Life can notify you directly about new messages and reactions from your connecte
 - Turn notifications on per messaging app in **Settings**, **Interruptions**, **Message notifications**.
 - Choose a default for **Group chats**: **All**, **Quiet** (no sound) or **Off** (silent unless turned on for a specific group).
 - Life skips hidden, archived, filtered and muted chats, and respects standing quiet and interrupt instructions without calling an AI model. Follow-up messages in the same chat within 3 seconds coalesce into one notification.
-- Notifications carry only an opaque chat ID through Apple or Google; your phone fetches the sender, message text and recent messages over the encrypted link, and lets you reply, mark as read or mute from the notification. Reading, muting or archiving the chat clears the notification on your other devices.
+- Notifications carry only an opaque chat ID through Apple or Google; your phone fetches the sender, message text, recent messages and chat picture over the encrypted link, and lets you reply, mark as read or mute from the notification. On iPhone and Mac, chat notifications show the person's or group's picture in front without donating anything to Siri. Reading, muting or archiving the chat clears the notification on your other devices.
 
 ## Timing, holds and wording
 
@@ -3058,6 +3066,15 @@ Life can notify you directly about new messages and reactions from your connecte
 - When something in Life breaks and Life cannot fix it, you get one notification on your phone. If your phone cannot be reached, it shows on your computer. No email account is needed.
 - The nightly report can also come by email, from your own Google account to itself. Turn it on in **Settings**, **Interruptions**, **Alerts and wording**, **Computer alerts**.
 
+## Notification sounds
+
+"Make Nora's messages sound like a marimba." Life's agent picks a sound for a person, a chat, a messaging app or a kind of notification, on iPhone, Mac and Android.
+
+- The agent uses one of the five sounds Life ships, makes or finds another, or goes back to the default sound of your device. A sound lasts less than 30 seconds.
+- The most specific choice plays: the request's or reminder's own sound, then the chat's, the person's, the messaging app's and the kind's. Life may choose a sound for a request or a reminder it raises.
+- A sound never makes a silent notification audible. If your phone cannot get the file from your computer in time, the default sound plays.
+- On Android, each sound appears as its own notification category. Turning the ordinary category off also stops its sounds.
+
 ## Access by party
 
 - Regular pushes (iPhone and Android): Life's push relay, Apple and Google see device tokens, priority, type and an ID. Your phone fetches text over an end-to-end encrypted link.
@@ -3067,7 +3084,7 @@ Life can notify you directly about new messages and reactions from your connecte
 ## Privacy and security
 
 - Reads: Open cards, deadlines, standing instructions, calendar and Focus state.
-- Stored: Preferences and delivery records stay on your computer. Shown notifications stay on your phone until cleared.
+- Stored: Preferences, notification sounds and delivery records stay on your computer. Your paired devices keep copies of the sounds you chose. Shown notifications stay on your phone until cleared.
 - Leaves your computer: Tokens, types, priorities, IDs and encrypted iPhone Live Activity snapshots go to Life's push relay, Apple and Google. The nightly report goes through your own Google account if you turned its email on. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
 - Who approves: You choose the interruption level and OS permissions. Code enforces delivery rules; the AI suggests urgency.
 - Turn it off: Pick **Only what I ask** in **Settings**, **Interruptions**, disable notifications in OS Settings, or turn off Live Activities for Life in iPhone Settings.
@@ -3149,9 +3166,11 @@ Alerts cannot watch unsupported mail folders such as spam, junk or trash; Life r
 
 Any rule without a built-in effect is labeled **Life follows this**. Life includes it in the AI's context when drafting, answering or observing matters, so code cannot guarantee it.
 
-## Personality, reply format and learned skills
+## Personality, reply format, approvals and learned skills
 
-In **Settings**, **Preferences**, **How Life responds** holds two texts you can edit: **Personality** and **Reply format**.
+In **Settings**, **Preferences**, **How Life behaves** holds three texts you can edit: **Personality**, **Reply format** and **Approvals**.
+
+**Approvals** says when an agent goes ahead and when it asks you first. By default, your request covers every step it needs, and Life asks before spending you haven't agreed to, extras that can't be undone and choices only you can make. Write your own version to be asked more or less often, for example "Ask me before every change". Agents judge by this text. It doesn't change how messages are sent.
 
 At night, Life may also save **Learned skills** from your feedback, such as your changes to drafts and your answers on cards. A learned skill is guidance for the AI model, not a rule or a permission. You can edit or remove each one on the same page.
 
@@ -3267,34 +3286,50 @@ Next: [Website sign-in](/docs/agents-and-ai/website-sign-in).
 # Website sign-in
 Source: https://hostedbyme.app/docs/agents-and-ai/website-sign-in
 
-When an agent needs a signed-in website, Life asks you on a sign-in card. Life opens a clean browser on your computer and types your credentials directly over a private pipe, so the agent does not see your password or two-factor code.
+When an agent needs a signed-in website, it first uses access it already has on your computer, such as a sign-in you chose to keep, a browser that is signed in or a login it can read in your password manager. Otherwise Life asks you on a sign-in card. Life then opens its own browser on your computer and types your credentials directly over a private pipe, so the agent does not see your password or two-factor code.
 
 ## How sign-in works
 
-1. An agent requests sign-in for one HTTPS site. This requires desktop Google Chrome on Mac or Windows, or Microsoft Edge on Windows.
+1. An agent requests sign-in for one HTTPS site.
 2. In your phone or Mac app, fill the form, pick from **Saved logins**, or pick a matching 1Password item.
 3. Life opens the browser in a fresh temporary profile, verifies the site's HTTPS address, and fills your credentials directly.
 4. If the site asks for a two-factor code, Life asks you and enters it the same way.
-5. Once signed in, the agent can read pages on that site, or click and type if you approved an interactive card. The session closes after up to 30 minutes, or sooner if you tap Undo.
+5. Once signed in, the agent can read pages on that site, or click and type if you approved an interactive card. The session closes after up to 30 minutes, or sooner if you tap Undo, unless you chose to stay signed in.
 
 Declining a card blocks further sign-in cards for that site on that task.
+
+## Staying signed in
+
+**Stay signed in on your computer** on the card is off by default. With it on, Life keeps the site's session on your computer, and any agent with full access can read that site again later without asking you. Agents can only open pages and save files this way. Clicking and typing still need an interactive card.
+
+The kept session lasts until the site ends it, you undo the card, or you sign out in **Settings**, **Security**, **Saved logins**, under **Signed in on your computer**. Signing out deletes the session from your computer. It does not end the session on the website.
 
 ## Saved logins and 1Password
 
 Manage logins in **Settings**, **Security**, **Saved logins**:
 
 - Device saved logins stay on your phone (iPhone Keychain or Android Keystore) and require biometrics or your screen lock.
-- On iPhone and Android, you can import a Google Password Manager or Chrome CSV export during onboarding or in **Settings**, **Security**, **Saved logins** (up to 2 MB and 2,000 rows; HTTPS sites only, fields up to 1,024 characters; existing entries are kept by default unless you choose to replace them). The file is parsed locally on your phone and saved directly into the Keychain or Keystore; passwords are not sent to your computer until you approve a sign-in card.
-- To use 1Password, connect a read-only service account token for one vault. This needs the 1Password CLI (version 2.18 or newer) on your computer. Disconnecting deletes the token and closes active 1Password sign-in sessions.
+- Bring logins from another password app during setup or with **Import logins**. See [Bring your logins](#bring-your-logins).
+- To use 1Password, connect a read-only service account token for one vault. This needs the 1Password CLI (version 2.18 or newer) on your computer. Disconnecting deletes the token and closes active 1Password sign-in sessions. A session you chose to keep stays until you sign out of it.
+
+## Bring your logins
+
+- iPhone: pick Apple Passwords, 1Password or Google Chrome. Life opens that app and shows each tap in a small floating window. The app then sends the logins straight to Life, with no file.
+- Android: tap **Choose the app** in setup, or **Import logins** in Settings, and pick your password app from Android's list.
+- Any other app, and the Mac app: export a CSV file and choose it in Life. Life shows how. Anyone who opens that file can read your passwords, so delete it afterwards.
+
+You see which logins arrived, never their passwords, and Life keeps only the ones you save. If the same login arrives twice or is already in Life, the password changed most recently wins. Without dates, Life keeps the one it has.
+
+Life takes website logins on HTTPS sites, up to 2,000 at a time. Passkeys, verification codes, cards and notes stay behind. Everything happens on your phone: passwords are not sent to your computer until you approve a sign-in card.
 
 ## Privacy and security
 
 - Reads: The card's URL, credentials or code you submit, and same-site pages the agent reads.
-- Stored: Passwords are not saved on your computer, and the temporary browser profile is deleted on close. A 1Password token stays on your computer outside backups. Saved logins stay on your phone. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
+- Stored: Passwords are not saved on your computer, and the temporary browser profile is deleted on close. If you stay signed in, the site's cookies stay on your computer, outside Life's backups and Time Machine. A 1Password token stays on your computer outside backups. Saved logins stay on your phone. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
 - Leaves your computer: Life enters your credentials only on the site named on the card. If 1Password is connected, your computer contacts 1Password for that vault.
 - Who approves: You, in the Life app. Connected assistants cannot approve website sign-in.
-- Turn it off: Decline a card, tap Undo to close the browser, or remove logins and disconnect 1Password in **Settings**, **Security**, **Saved logins**.
-- Limits: The browser cannot open other sites, but the site's own scripts can still send information to other services in the background. Sign in only on sites you trust. Malware running as your user can access host processes.
+- Turn it off: Decline a card, tap Undo to close the browser, sign out of a kept session, or remove logins and disconnect 1Password in **Settings**, **Security**, **Saved logins**.
+- Limits: The browser cannot open other sites, but the site's own scripts can still send information to other services in the background. Sign in only on sites you trust. Malware running as your user can access host processes and the cookies of a kept session.
 
 Next: [Publish a web page](/docs/agents-and-ai/publish-a-web-page).
 
@@ -3733,7 +3768,7 @@ Open Life on the second Mac to pause sending, toggle **Photos**, **Remember the 
 
 ## Updates
 
-While **Updates** is on on your main computer, the second Mac updates itself to match your main computer's version from Life's signed GitHub releases, without a click. It checks every minute for a new host version and retries a failed update every 15 minutes or after wake, verifies the signature with Sparkle and refuses older versions. If an update fails three times or the app is not writable by your user account, it stops retrying and asks on the second Mac. Turning off **Updates** on your main computer stops automatic update checks on the second Mac.
+While **Updates** is on on your main computer, the second Mac updates itself to match your main computer's version from Life's signed GitHub releases, without a click. It checks every minute for a new host version and retries a failed update every 15 minutes or after wake, verifies the signature with Sparkle and refuses older versions. Even a manual **Check for Updates** from its menu checks only up to your main computer's version and never passes it. If an update fails three times or the app is not writable by your user account, it stops retrying and asks on the second Mac. Turning off **Updates** on your main computer stops automatic update checks on the second Mac.
 
 ## Privacy and security
 
@@ -3760,7 +3795,7 @@ Local plugins are separate from the Life plugin for Claude. They add data source
 Before installing, read the plugin's `plugin.json` manifest and code:
 
 - Command: what Life starts as a separate process on your computer.
-- Capabilities: which features it adds (sources, tools, actions, events, annotations, payments, chat or live voice). A `live_voice` plugin receives microphone audio, your recent Life messages and those that come meanwhile, contact names and Life's answers during a conversation.
+- Capabilities: which features it adds (sources, tools, actions, events, annotations, payments, chat or live voice). A `live_voice` plugin receives microphone audio, your recent Life messages and those that come meanwhile, Life's answers and up to five names that sound like one you said during a conversation.
 - Permissions: which memory scopes it asks to read, whether it uses a data folder, which secrets it asks for and which network hosts it declares. Declared network hosts are informational; the OS does not block other hosts.
 
 ## Install and approve
@@ -3908,6 +3943,7 @@ More controls live under **Alerts and wording**.
 | --- | --- |
 | **Interruptions** | Minimum importance needed for Life to notify you |
 | **Message notifications** | Which connected messaging apps notify you directly, and the **Group chats** default (**All**, **Quiet**, **Off**) |
+| **Sounds** | Sound played for each kind of notification, person, chat or messaging app |
 | **Low battery alert** | Pendant battery percentage that triggers a warning |
 | **Full storage alert** | Pendant storage percentage that triggers a warning |
 | **Upload reminder** | Minutes before reminding you to open Life to upload |
@@ -3962,7 +3998,7 @@ More controls live under **Accounts and models**.
 
 | Setting | What it changes |
 | --- | --- |
-| **How Life responds** | Plain-text preferences for tone and formatting |
+| **How Life behaves** | Plain-text preferences for tone, formatting and when agents ask you first |
 | **Learned skills** | Skills Life saved from your feedback |
 | **Developer mode** | Reveals the **Developer** page under **Settings**, **Computer**, **Connection and setup** |
 
@@ -4002,7 +4038,7 @@ All three reporting switches start off. Earlier versions turned them on automati
 | --- | --- |
 | **Whose voice counts** | Checks your voice on "Hey Life" only, or on every word |
 | **Unlock from iPhone** (**Unlock from phone** on Android) | Saves your Mac password on your phone behind biometrics |
-| **Saved logins** | Website passwords saved on your phone (including CSV import) and 1Password connection |
+| **Saved logins** | Website passwords saved on your phone (including import from other password apps) and 1Password connection |
 | **Codes and passwords** | Keeps codes from messages you open behind device lock, with optional encrypted saves under a Vault recovery key |
 | **Plugins** | Lists local plugins, lets you review and turn them on or off, and sets allowed chats and plugin fields |
 | **Connected apps** | Lists and revokes paired phones, Macs, satellites and assistants |
@@ -4063,7 +4099,7 @@ Without the recovery key, a backup cannot be opened.
 
 | Backed up (encrypted) | Left out |
 | --- | --- |
-| Memory, people, matters and local version history | Sign-in secrets, connection tokens, AI keys and plugin secrets |
+| Memory, people, matters and local version history | Sign-in secrets, kept website sign-ins, connection tokens, AI keys and plugin secrets |
 | Message archive, saved screen words and attachments | Running agents' state and AI sign-ins |
 | In a separate voice backup, the voice archive, transcripts, voiceprints and available recordings | Rebuilt caches, search indexes and temporary files |
 | Settings, agent notes and project work folders | Inside project folders: `.git`, `.env*`, `node_modules` and `.cache` |
@@ -4368,7 +4404,7 @@ A Life plugin is a local folder under `$LIFE_STATE_DIR/plugins/<id>/` with a `pl
 
 ## Manifest (`plugin.json`)
 
-Every plugin declares `id` (matching its folder name and runtime `id`), `name`, and at least one of `command` or `chat`.
+Every plugin declares `id` (matching its folder name and runtime `id`), `name`, a non-empty `capabilities` list, and at least one of `command` or `chat`.
 
 | Field | Required | Format and limits |
 | --- | --- | --- |
@@ -4378,7 +4414,7 @@ Every plugin declares `id` (matching its folder name and runtime `id`), `name`, 
 | `appearance` | No | Optional visual icon and colour (`{ symbol? (1 to 64 chars), accent?: "#RRGGBB" \| { light, dark } }`) used in Settings and the live voice key. |
 | `chat` | Without a command | HTTPS `url`, `secret` from `permissions.secrets`, initial `model` and optional fixed `request` fields. See [Side chat](/docs/how-its-built/agents/plugins#a-separate-chat). |
 | `command` | Without chat | Non-empty argv array for a stdio JSON-RPC 2.0 subprocess, such as `["bun", "server.ts"]`. Path-qualified `command[0]` must stay inside the plugin folder; bare names resolve via `PATH`. |
-| `capabilities` | No | Up to 10 values. When present, Life refuses registrations outside this list; `host.submitCard`, `host.setAnnotation` and `host.deleteAnnotation` always require their capability to be listed. `live_voice` must be the sole capability and cannot declare `events` or `permissions.memoryRead`. |
+| `capabilities` | Yes | 1 to 10 values. Life refuses plugins without it and refuses registrations outside this list; `host.submitCard`, `host.setAnnotation`, `host.deleteAnnotation` and `host.setPillBlock` always require their capability to be listed. `live_voice` must be the sole capability and cannot declare `events` or `permissions.memoryRead`. |
 | `events` | No | Up to 4 subscribed domain events: `day.closed`, `draft.created`, `exchange.settled`, `message.received`. |
 | `permissions` | No | Optional `dataDir` (boolean, default `true`), `memoryRead` (up to 10 scopes), `network` (up to 20 strings, 1 to 120 chars each, informational only), and `secrets` (up to 20 keys matching `^[A-Z][A-Z0-9_]{0,63}$`). |
 | `settings` | No | Up to 20 unique fields: `key` matching `/^[a-z][a-zA-Z0-9_]{0,39}$/` (excluding `__proto__`, `constructor`, `prototype`), `label` (1 to 80 chars), `type` (`boolean`, `choice`, `number`, `string`, or `voice` on `live_voice` plugins only), optional `caption` (1 to 200 chars), `choices` (1 to 20 strings, 1 to 80 chars, required for `choice`), optional `default` matching `type` and `choices`. |
@@ -4442,7 +4478,7 @@ The plugin loader never starts a `live_voice` plugin. Instead, Life's HTTP gatew
 
 | Direction | Message | Meaning and limits |
 | --- | --- | --- |
-| Life asks | `liveVoice.start` `{ conversation, instructions, names, greets }` | Starts the provider session. Returns `{ speed }` (`0.7` to `1.5`, applied by the phone or Mac during playback) once ready to listen. Timeout: 14 s. |
+| Life asks | `liveVoice.start` `{ conversation, instructions, greets }` | Starts the provider session. Returns `{ speed }` (`0.7` to `1.5`, applied by the phone or Mac during playback) once ready to listen. Timeout: 14 s. |
 | Life tells | `liveVoice.hear` `{ conversation, pcm }` | Notification (no `id`). 16 kHz mono PCM from the owner's microphone. Stdin write bounded at 2 s; stalling ends the conversation (`failed`). |
 | Life tells | `liveVoice.read` `{ conversation, text }` | Notification (no `id`). Words typed by the owner while the conversation is active. Stdin write bounded at 2 s. |
 | Life tells | `liveVoice.context` `{ conversation, text }` | Notification (no `id`). Plain text of what was asked, answered or posted in the Life chat since the conversation began. Give it to the model as background; it must not make the voice speak. |
@@ -4454,6 +4490,7 @@ The plugin loader never starts a `live_voice` plugin. Instead, Life's HTTP gatew
 | Plugin tells | `liveVoice.interrupted` `{ conversation }` | Notification (no `id`). The owner spoke over the voice; clients drop unplayed audio. |
 | Plugin tells | `liveVoice.ended` `{ conversation, reason?, message? }` | Notification (no `id`). Ends the conversation (`reason`: `"goodbye"`, `"provider"`, or `"failed"`, default `"provider"`; optional user-facing `message` up to 1,000 chars). |
 | Plugin asks | `host.askLife` `{ conversation?, words, reading? }` | Sends `words`, the transcript of what the owner said, to Life's main session (`input: "live"`), with `reading`, what the voice understood, as data (up to 8,000 chars each), and returns `{ text }` or `{ error }`. Allowed only inside an open conversation (max 3 concurrent, separate from the 4-call host limit; refused after end and from all other plugins with `-32003`). |
+| Plugin asks | `host.lookUpName` `{ conversation?, name }` | Returns `{ names }`: up to 5 known people, organizations and projects that sound like `name` (1 to 100 chars), nearest first, or none. Answered in code, without the main session. Life gives no other names: never hint a transcriber with a list, which it can return as the owner's words. Allowed only inside an open conversation (`-32003` otherwise). |
 | Life asks | `liveVoice.voices` `{}` | Returns `{ voices: [{ id, name, detail?, language?, gender?, pitch?, place?, age? }] }` (up to 5,000 items). `name` titles the row: the voice's own name, or how it sounds. `language` is BCP 47 (`fr-CA`); leave it out for a voice that speaks any language. `gender` is `female`, `male` or `neutral`, `pitch` is `low`, `medium` or `high`. The app filters on these. Timeout: 15 s. |
 | Life asks | `liveVoice.sample` `{ voice }` | Returns `{ pcm, sampleRate? }` (24 kHz mono PCM by default) or `{ wav }` (base64 RIFF/WAVE, max 4 MiB). Life serves it as `audio/wav`. Timeout: 15 s. |
 
@@ -5097,7 +5134,7 @@ Life does not run the models itself. It includes its own copy of the T3 server, 
 
    Life starts its own T3 server, reachable only from the same computer. The agent program runs there, while the model answers from the chosen provider.
 
-   The agent can search memory, read chats, write notes, submit a request to the owner, and give part of the work to helper agents. Life includes its own copies of tools for projects (Node, Bun, npm, pnpm) and desktop apps (agent-desktop), and provides `life browser` (launching Stagehand with Life's self-signed Chrome for Testing over a private CDP pipe when installed) for isolated public web reads. The turn stays open until every helper has answered. When **Access for new agent work** is set to **Isolated**, supported OpenRouter Pi turns run in a fresh OS-sandboxed worker with approved Life lookups only and no delegation.
+   The agent can search memory, read chats, write notes, submit a request to the owner, and give part of the work to helper agents. Life includes its own copies of tools for projects (Node, Bun, npm, pnpm) and desktop apps (agent-desktop), and provides `life browser` (launching Stagehand with Life's self-signed Chrome for Testing over a private CDP pipe when installed) to read and use public websites in an isolated browser with no sign-in. The turn stays open until every helper has answered. When **Access for new agent work** is set to **Isolated**, supported OpenRouter Pi turns run in a fresh OS-sandboxed worker with approved Life lookups only and no delegation.
 
    News that arrives meanwhile is added to the running turn. If the owner writes, the agent must read those words before it can finish. See [Agent permissions](/docs/reference/how-it-works/agent-limits).
 
@@ -5745,7 +5782,7 @@ The same backup moves Life to another computer. “Move to another computer…�
 
 4. **Excluded files** (Computer): Leaves out sign-in keys, the backup key and anything that can be built again. Lists what is missing.
 
-   The sign-ins of messaging networks, AI providers and paired devices are not saved. Neither are search indexes, caches, the embedded agent server's folder or the copies made before an update.
+   The sign-ins of messaging networks, kept website sign-ins, AI providers and paired devices are not saved. Neither are search indexes, caches, the embedded agent server's folder or the copies made before an update.
 
    The records of what Life already read are included, so that a restored computer does not read or report the same things again.
 
@@ -6453,7 +6490,7 @@ Instant detection is off by default and requires an iPhone or Android phone with
 
    The request takes the owner's turns until a pause of more than 15 seconds, a new “Hey Life”, another person's “Hey Life”, or the point where the AI model closed the request. Other people's words are left out.
 
-   Every turn must be recognised as the owner by voice. A name the owner corrected by hand is not enough. If a voice has no name yet, the computer waits up to 40 seconds, and then refuses. A detected “Hey Life” that leads to nothing still ends with a visible reason, such as “That didn't sound like you”.
+   Every turn must be recognised as the owner by voice. A name the owner corrected by hand elsewhere is not enough. If a voice has no name yet, the computer waits up to 40 seconds, and then refuses. A detected “Hey Life” that leads to nothing still ends with a visible reason, such as “That didn't sound like you”. Tapping **That was me** on that refusal teaches the clip as the owner's voice and runs the refused request once under the same hearing rules, keeping other speakers' words, deleted words and already-asked words out.
 
 Privacy and security: [Hey Life and dictation](/docs/ask-life/hey-life-and-dictation#privacy-and-security).
 
@@ -7051,7 +7088,7 @@ On iPhone, Live Activities for requests the owner started via “Hey Life” or 
 
    A draft is never shortened by Life, because the owner may approve it from the notification. The notification remembers the version it showed. If the draft changed since, its Send button is refused.
 
-   iOS stores the visible text with the notification until it is removed. For a draft to a chat, Life adds only ids and a digest to it, and reads the request again when the owner taps. See [Draft approval and sending](/docs/reference/how-it-works/approved-send).
+   iOS stores the visible text with the notification until it is removed. For a draft to a chat, Life adds only ids and a digest to it, and reads the request again when the owner taps. A chat message notification shows the chat's picture in front, from the phone's copy or fetched over the encrypted link and not kept by Life, with an opaque chat id and nothing donated to Siri. Custom notification sounds are also fetched over the encrypted link (`GET /notification-sounds/<id>`) and applied on the phone; the push payload still names only the default sound, so the push relay, Apple and Google never see the chosen sound. See [Draft approval and sending](/docs/reference/how-it-works/approved-send).
 
 9. **Notification dismissal** (Phone): Sends a silent push with the same opaque ID to clear the notification once answered elsewhere.
 
@@ -7071,7 +7108,7 @@ On iPhone, Live Activities for requests the owner started via “Hey Life” or 
 
 - **Encrypted Live Activity push** (Voice server): Compresses and encrypts the owner's request, current step, first answer line and working agents with a per-iPhone AES-256-GCM key before sending through the push relay and Apple.
 
-   iOS updates a Live Activity directly from the push payload. To keep the words private from the push relay and Apple, the host enrolls a separate key per paired iPhone (over the paired link, or a separate QR secret for a direct HTTPS pairing) and stores only the grant-bound key, token digests and ordering receipts in private host state (`activity-bindings`, excluded from export and restore). Only that iPhone and its widget share the device-only decryption key in the Keychain.
+   iOS updates a Live Activity directly from the push payload. To keep the words private from the push relay and Apple, the host enrolls a separate key per paired iPhone (over the paired link, or a separate QR secret for a direct HTTPS pairing) and stores only the grant-bound key, token digests and ordering receipts in private host state (`activity-bindings`, excluded from export and restore). That iPhone keeps the device-only decryption key in the Keychain. iOS gives the process that draws a Live Activity no Keychain access, so the app also keeps a copy of the key in its private App Group folder. Only Life and its extensions can read it, after the first unlock since the iPhone started, and it is excluded from backups.
 
    The encrypted snapshot contains the question, the latest step, the first line of the answer or the reason it ended, and up to three working agents with task title, step and provider. Questions from Siri or from other apps are not included. The push relay and Apple see the push token, topic, size, event, priority, generation, sequence, timing, ciphertext and a fixed start alert. There is no plaintext fallback.
 
@@ -7643,7 +7680,7 @@ The limits: Windows packages are not signed. A Mac file can be published by hand
 
    A public version ends in .0, such as v1.2.0. The first job checks that the tag points to a verified production commit and contains the exact notes and the line "Independent privacy audit: safe".
 
-   The protected jobs of a tag wait for approval. This keeps a new tag from reaching the signing keys without a person's decision. The job also selects which of Mac and Windows changed.
+   The protected jobs of a tag wait for approval. This keeps a new tag from reaching the signing keys without a person's decision. A release can ship all platforms, the computer apps alone, or the mobile apps alone, and the job selects which of Mac and Windows changed.
 
 5. **Mac build on GitHub** (GitHub): Builds the Mac app on a GitHub computer from the tagged commit, with pinned versions of build actions.
 
@@ -7673,7 +7710,7 @@ The limits: Windows packages are not signed. A Mac file can be published by hand
 
 9. **Public GitHub release** (GitHub): Publishes the downloads, update feeds and approved notes together after every selected build passed.
 
-   If only one computer platform changed, the other one's last files are copied from the previous release after their checksums are verified. Their original attestations still apply.
+   If a computer platform did not change (including in a mobile-only release), its last files are copied from the previous release after their checksums are verified, and their original attestations still apply. When a release leaves the Android app unchanged, it marks it so phones look back to the last release with an APK.
 
    A Mac release can also be published by hand on the maintainer's decision, after the same Mac checks. Its app is signed and notarized, but it has no GitHub attestation.
 
@@ -8522,7 +8559,7 @@ The owner can accept an update on the phone or at the computer. On Windows, an u
 
 - **Second Mac update** (Computer): Installs the host's version automatically from GitHub while the host's update checks are on.
 
-   The host returns its version and update-check setting on each heartbeat. Every minute the second Mac checks for a new host version and uses Sparkle to download and install the matching signed release without a click; a failed update retries every 15 minutes or after wake. Sparkle refuses older versions.
+   The host returns its version and update-check setting on each heartbeat. Every minute the second Mac checks for a new host version and uses Sparkle to download and install the matching signed release without a click; a failed update retries every 15 minutes or after wake. Sparkle refuses older versions, and even a manual check from the second Mac's menu targets only the host's version and never passes it.
 
    After three failures for the same version, or if the app is not writable by the user account, it stops retrying and asks on the second Mac instead. No recovery watcher runs because a second Mac converts no stored data.
 
@@ -8543,11 +8580,11 @@ Source: https://hostedbyme.app/docs/reference/how-it-works/website-sign-in
 
 The owner signs in to a website for one task. The agent can then read that site and is never given the password.
 
-Some work needs a page behind a login, such as an invoice in a customer account. The agent asks with a card. The owner types the login on the phone or uses a saved one, and Life signs in on the computer in a separate Chrome or Microsoft Edge window.
+Some work needs a page behind a login, such as an invoice in a customer account. The agent asks with a card. The owner types the login on the phone or uses a saved one, and Life signs in on the computer in a separate, invisible browser.
 
 The problem is to use a password without showing it to an AI model. The password therefore goes from the phone to a small piece of code, never into the conversation. That code types it only on the exact address of the card. The agent receives the text of the pages, but no password, cookie or control of the browser.
 
-The access is read-only by default (interactive only when explicitly requested), lasts at most 30 minutes and is bound to one card. It works on Mac (with Google Chrome) and Windows (with Google Chrome or Microsoft Edge), from iPhone or Android.
+The access is read-only by default (interactive only when explicitly requested), lasts at most 30 minutes and is bound to one card, unless the owner chooses to stay signed in. It works on Mac and Windows with the browser that comes with Life, from iPhone or Android.
 
 These limits apply to this route. An agent with full access can also use other programs on the computer, as SECURITY.md states.
 
@@ -8557,9 +8594,9 @@ These limits apply to this route. An agent with full access can also use other p
 
    The agent first uses what it already has: the document may be in the mail. Only an agent working on an assignment can ask, because it alone can use the result. The Ask Life session has to pass the work to such an agent. See [Agent turns and waits](/docs/reference/how-it-works/agent-work).
 
-2. **Pre-request validation** (Computer): Code refuses the card if the page's connection is not encrypted, a supported browser is missing, or the owner already declined this site.
+2. **Pre-request validation** (Computer): Code refuses the card if the page's connection is not encrypted, Life's browser is missing, or the owner already declined this site.
 
-   The computer needs desktop Google Chrome on Mac, or Google Chrome or Microsoft Edge on Windows. An address that contains a user name or password is refused.
+   An address that contains a user name or password is refused.
 
    A refusal by the owner is found in the earlier cards of the same task. It covers the whole domain, so an agent cannot ask again for a neighbouring address.
 
@@ -8573,11 +8610,11 @@ These limits apply to this route. An agent with full access can also use other p
 
    The entry is never copied to another device, and disappears if the owner removes the passcode. The computer never keeps it. After Face ID, the login takes the same way as a typed one.
 
-5. **Separate browser** (Computer): Life starts a new, invisible Chrome (or Microsoft Edge on Windows) with an empty profile, controlled through a private pipe.
+5. **Separate browser** (Computer): Life starts its own invisible browser with an empty profile, controlled through a private pipe.
 
-   Life first checks Google's signature on Chrome (or Microsoft's signature on Edge on Windows). The owner's normal browser, with its open accounts, is not used.
+   The browser is a copy of Chrome for Testing that comes with Life. Life first checks its signature on Mac and its file digests on Windows. The owner's normal browser, with its open accounts, is not used.
 
-   Programs often control Chrome or Edge through a network port, which any other program on the computer could try to use. A pipe exists only between Life and this browser. The profile is a temporary folder and is deleted when the browser closes.
+   Programs often control a browser through a network port, which any other program on the computer could try to use. A pipe exists only between Life and this browser. The profile is a temporary folder and is deleted when the browser closes, unless the owner chose to stay signed in.
 
 6. **Exact URL check and fill** (Computer): Just before typing, code checks that the page is on the card's exact address and the right field is selected.
 
@@ -8611,6 +8648,16 @@ These limits apply to this route. An agent with full access can also use other p
 
 ## Other paths
 
+- **Kept sign-in** (Computer): With **Stay signed in on your computer** on, Life keeps the browser profile, and agents read the site again without a card.
+
+   Any agent with full access can use it, for any of its work. It can open pages and save files of that exact address, and cannot click or type. Life opens the browser for each read and closes it after. A read-only card's own browser closes as soon as the sign-in succeeds.
+
+   Code checks before the browser opens and again before the agent receives anything: the assignment is open with full access, the owner has not declined this site for this task, an owner app is still paired, and the owner has not signed out. If the page shows that the site ended the session, the agent asks with a card again.
+
+   Many sites use a cookie that ends with the browser. Life gives such a cookie a date 400 days ahead, and does not change a date set by the site. A new sign-in to the same site and account replaces the kept one after it succeeds.
+
+   The profile is in a folder that only the owner's user account can open, outside Life's backups and Time Machine. A program running as the owner could read its cookies. Signing out in Settings or undoing the card deletes the profile.
+
 - **Domain refusal** (You): Any answer other than signing in blocks all further sign-in cards to that domain for this task.
 
    The block applies to every agent, every account of that site, and to codes or password resets through Life. Only the owner lifts it, by undoing the answer. A card that is not answered blocks nothing and allows nothing.
@@ -8627,7 +8674,7 @@ These limits apply to this route. An agent with full access can also use other p
 
    This is optional and off until the owner connects it. It needs the 1Password command-line program, version 2.18 or later, and an access token that can see exactly one vault. The token is stored on the computer. The owner should give it read-only access.
 
-   The card first receives only titles and user names. After the tap, code fetches that one login and checks its address again. Nothing is written to 1Password. Disconnecting it closes every browser that was opened with it.
+   The card first receives only titles and user names. After the tap, code fetches that one login and checks its address again. Nothing is written to 1Password. Disconnecting it closes every browser that was opened with it. A kept sign-in stays until the owner signs out of it.
 
 Privacy and security: [Website sign-in](/docs/agents-and-ai/website-sign-in#privacy-and-security).
 

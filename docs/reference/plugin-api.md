@@ -7,7 +7,7 @@ A Life plugin is a local folder under `$LIFE_STATE_DIR/plugins/<id>/` with a `pl
 
 ## Manifest (`plugin.json`)
 
-Every plugin declares `id` (matching its folder name and runtime `id`), `name`, and at least one of `command` or `chat`.
+Every plugin declares `id` (matching its folder name and runtime `id`), `name`, a non-empty `capabilities` list, and at least one of `command` or `chat`.
 
 | Field | Required | Format and limits |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Every plugin declares `id` (matching its folder name and runtime `id`), `name`, 
 | `appearance` | No | Optional visual icon and colour (`{ symbol? (1 to 64 chars), accent?: "#RRGGBB" \| { light, dark } }`) used in Settings and the live voice key. |
 | `chat` | Without a command | HTTPS `url`, `secret` from `permissions.secrets`, initial `model` and optional fixed `request` fields. See [Side chat](/docs/how-its-built/agents/plugins#a-separate-chat). |
 | `command` | Without chat | Non-empty argv array for a stdio JSON-RPC 2.0 subprocess, such as `["bun", "server.ts"]`. Path-qualified `command[0]` must stay inside the plugin folder; bare names resolve via `PATH`. |
-| `capabilities` | No | Up to 10 values. When present, Life refuses registrations outside this list; `host.submitCard`, `host.setAnnotation` and `host.deleteAnnotation` always require their capability to be listed. `live_voice` must be the sole capability and cannot declare `events` or `permissions.memoryRead`. |
+| `capabilities` | Yes | 1 to 10 values. Life refuses plugins without it and refuses registrations outside this list; `host.submitCard`, `host.setAnnotation`, `host.deleteAnnotation` and `host.setPillBlock` always require their capability to be listed. `live_voice` must be the sole capability and cannot declare `events` or `permissions.memoryRead`. |
 | `events` | No | Up to 4 subscribed domain events: `day.closed`, `draft.created`, `exchange.settled`, `message.received`. |
 | `permissions` | No | Optional `dataDir` (boolean, default `true`), `memoryRead` (up to 10 scopes), `network` (up to 20 strings, 1 to 120 chars each, informational only), and `secrets` (up to 20 keys matching `^[A-Z][A-Z0-9_]{0,63}$`). |
 | `settings` | No | Up to 20 unique fields: `key` matching `/^[a-z][a-zA-Z0-9_]{0,39}$/` (excluding `__proto__`, `constructor`, `prototype`), `label` (1 to 80 chars), `type` (`boolean`, `choice`, `number`, `string`, or `voice` on `live_voice` plugins only), optional `caption` (1 to 200 chars), `choices` (1 to 20 strings, 1 to 80 chars, required for `choice`), optional `default` matching `type` and `choices`. |
@@ -81,7 +81,7 @@ The plugin loader never starts a `live_voice` plugin. Instead, Life's HTTP gatew
 
 | Direction | Message | Meaning and limits |
 | --- | --- | --- |
-| Life asks | `liveVoice.start` `{ conversation, instructions, names, greets }` | Starts the provider session. Returns `{ speed }` (`0.7` to `1.5`, applied by the phone or Mac during playback) once ready to listen. Timeout: 14 s. |
+| Life asks | `liveVoice.start` `{ conversation, instructions, greets }` | Starts the provider session. Returns `{ speed }` (`0.7` to `1.5`, applied by the phone or Mac during playback) once ready to listen. Timeout: 14 s. |
 | Life tells | `liveVoice.hear` `{ conversation, pcm }` | Notification (no `id`). 16 kHz mono PCM from the owner's microphone. Stdin write bounded at 2 s; stalling ends the conversation (`failed`). |
 | Life tells | `liveVoice.read` `{ conversation, text }` | Notification (no `id`). Words typed by the owner while the conversation is active. Stdin write bounded at 2 s. |
 | Life tells | `liveVoice.context` `{ conversation, text }` | Notification (no `id`). Plain text of what was asked, answered or posted in the Life chat since the conversation began. Give it to the model as background; it must not make the voice speak. |
@@ -93,6 +93,7 @@ The plugin loader never starts a `live_voice` plugin. Instead, Life's HTTP gatew
 | Plugin tells | `liveVoice.interrupted` `{ conversation }` | Notification (no `id`). The owner spoke over the voice; clients drop unplayed audio. |
 | Plugin tells | `liveVoice.ended` `{ conversation, reason?, message? }` | Notification (no `id`). Ends the conversation (`reason`: `"goodbye"`, `"provider"`, or `"failed"`, default `"provider"`; optional user-facing `message` up to 1,000 chars). |
 | Plugin asks | `host.askLife` `{ conversation?, words, reading? }` | Sends `words`, the transcript of what the owner said, to Life's main session (`input: "live"`), with `reading`, what the voice understood, as data (up to 8,000 chars each), and returns `{ text }` or `{ error }`. Allowed only inside an open conversation (max 3 concurrent, separate from the 4-call host limit; refused after end and from all other plugins with `-32003`). |
+| Plugin asks | `host.lookUpName` `{ conversation?, name }` | Returns `{ names }`: up to 5 known people, organizations and projects that sound like `name` (1 to 100 chars), nearest first, or none. Answered in code, without the main session. Life gives no other names: never hint a transcriber with a list, which it can return as the owner's words. Allowed only inside an open conversation (`-32003` otherwise). |
 | Life asks | `liveVoice.voices` `{}` | Returns `{ voices: [{ id, name, detail?, language?, gender?, pitch?, place?, age? }] }` (up to 5,000 items). `name` titles the row: the voice's own name, or how it sounds. `language` is BCP 47 (`fr-CA`); leave it out for a voice that speaks any language. `gender` is `female`, `male` or `neutral`, `pitch` is `low`, `medium` or `high`. The app filters on these. Timeout: 15 s. |
 | Life asks | `liveVoice.sample` `{ voice }` | Returns `{ pcm, sampleRate? }` (24 kHz mono PCM by default) or `{ wav }` (base64 RIFF/WAVE, max 4 MiB). Life serves it as `audio/wav`. Timeout: 15 s. |
 
