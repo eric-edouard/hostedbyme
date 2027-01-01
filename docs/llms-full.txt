@@ -1833,7 +1833,7 @@ Next: [Storage and encryption](/docs/privacy-and-security/storage-and-encryption
 # Storage and encryption
 Source: https://hostedbyme.app/docs/privacy-and-security/storage-and-encryption
 
-Life stores your memory, recordings and keys on your computer. On Windows editions and NTFS volumes that support Encrypting File System (EFS), Life encrypts its folder at rest once backups are verified and your recovery key is saved; on a Mac, and on Windows without EFS or verified backups, those files are not encrypted by Life. Backups are encrypted, and phones encrypt keys and passwords.
+Life stores your memory, recordings and keys on your computer. Life can encrypt that folder once a backup is verified and your recovery key is saved: after your approval on a Mac with macOS 26 or later, and automatically on Windows editions and NTFS volumes that support Encrypting File System (EFS). Otherwise Life does not encrypt those files. Backups are encrypted, and phones encrypt keys and passwords.
 
 ## On your computer
 
@@ -1841,15 +1841,28 @@ The files are in `~/Library/Application Support/Life` on a Mac, and `%LOCALAPPDA
 
 | Data | Encrypted by Life |
 | --- | --- |
-| Memory, people and matters | On Windows with EFS and verified backups: yes (except `logs` and `tray`). On Mac and Windows Home: no |
-| Copies of messages, voice recordings, transcripts and voiceprints | On Windows with EFS and verified backups: yes. On Mac and Windows Home: no |
-| Words on screen, if you turn that on | On Windows with EFS and verified backups: yes. On Mac and Windows Home: no |
-| Imported ChatGPT and Claude conversations | On Windows with EFS and verified backups: yes. On Mac and Windows Home: no |
-| Keys, sign-ins and passwords for services | On Windows with EFS and verified backups: yes. On Mac: no, readable only by your user |
+| Memory, people and matters | When folder encryption is on (on Windows, except `logs` and `tray`) |
+| Copies of messages, voice recordings, transcripts and voiceprints | When folder encryption is on |
+| Words on screen, if you turn that on | When folder encryption is on |
+| Imported ChatGPT and Claude conversations | When folder encryption is on |
+| Keys, sign-ins and passwords for services | When folder encryption is on. Otherwise no (on a Mac, readable only by your user) |
 | Saved copies in **Codes and passwords** | Yes, with your separate Vault recovery key; the computer holds only ciphertext, record IDs, sizes and deleted IDs |
 | Backups | Yes |
 
-On Windows, EFS encryption runs at startup before helpers open stores once backups are on, verified on this computer (including voice backups when recordings exist), and your recovery key is saved. File and folder names remain readable, programs running as your Windows user can still read decrypted files, and resetting your Windows password as an administrator or reinstalling Windows loses the EFS key (restore from backup with your recovery key). EFS is not available on Windows Home or non-NTFS volumes.
+### Turn on encryption on a Mac
+
+Life asks once, and the switch stays in **Settings → Computer → Encryption**. It needs macOS 26 or later, a backup verified on this Mac in the last 48 hours (voice backups too when recordings exist), a saved recovery key, and free space for a second copy of Life's folder plus 10 GiB.
+
+1. Tap **Encrypt Life’s files** on your paired phone and approve with your computer's password.
+2. Life stops, copies its folder to an encrypted volume and compares every file. If anything differs or another program is using the folder, Life returns to the original and says so.
+3. Life comes back by itself. Later restarts ask for nothing new: the volume's key is in the Mac's login Keychain.
+4. The readable original stays until you tap **Delete original**. The button appears after a later restart and new verified backups.
+
+Programs running as your user can read the files while the volume is open. With FileVault off and automatic sign-in on, someone who has the whole disk may recover the key. Deleting the original does not erase old disk blocks or system snapshots.
+
+### Encryption on Windows
+
+EFS encryption runs at startup before helpers open stores once backups are on, verified on this computer (including voice backups when recordings exist), and your recovery key is saved. File and folder names remain readable, programs running as your Windows user can still read decrypted files, and resetting your Windows password as an administrator or reinstalling Windows loses the EFS key (restore from backup with your recovery key). EFS is not available on Windows Home or non-NTFS volumes.
 
 The memory's version history is a local Git repository. Life refuses to save new versions if someone adds a remote.
 
@@ -2470,6 +2483,17 @@ Life connects over Bluetooth to a Limitless Pendant or an Omi from your iPhone o
 
 To switch hardware later, on iPhone open **Settings**, **Pendant**, **Voice and alerts** and choose **Replace this pendant**. On Android, open the pendant screen and choose **Replace pendant**.
 
+## Move it to a new phone
+
+A Limitless Pendant stays paired with one phone and ignores commands from any other. Turning off Bluetooth on the old phone does not free it. Resetting it does.
+
+1. On the old phone, open the pendant's status screen and tap **Sync now**. Wait until nothing is left on the pendant or the phone: the reset erases recordings that are still on the pendant.
+2. Turn off Bluetooth on the old phone, so that it cannot pair with the pendant again.
+3. For a Limitless Pendant, press the button once, then immediately press and hold it. Keep holding through red and let go at purple. The light goes off, then turns blue. If it stays red, the two presses were too far apart: hold the button for 10 seconds until the red clears, then try again. An Omi needs no reset.
+4. On the new phone, open **Settings**, **Pendant** and follow pairing. If an iPhone restored from a backup already shows a pendant there, choose **Voice and alerts**, **Replace this pendant** first.
+
+To move the rest of Life, see [Change phones](/docs/devices-and-connections/pair-or-remove-a-device#change-phones).
+
 ## Check that it records
 
 | Pendant | What Life shows | Notes |
@@ -2489,7 +2513,7 @@ If syncing stalls, open the pendant's status screen and tap **Sync now**. Check 
 - Stored: Buffered audio stays on your phone (encrypted until first unlock on iPhone; readable in app storage on Android) until uploaded, then stays on your computer unencrypted by Life.
 - Leaves your computer: Uploads go over the encrypted link to your computer. Removing a phone in **Settings**, **Security**, **Connected apps** ends its access, recordings included.
 - Who approves: You grant Bluetooth permission and pair the pendant on your phone.
-- Turn it off: Pause recording. On iPhone, turn on **Use without a pendant** in **Settings**, **Pendant**. On Android, choose **Forget pendant** on the pendant screen.
+- Turn it off: Pause recording. On Android, **Forget pendant** on the pendant screen also disconnects it. If you have no pendant, tap **I don’t use one** during pairing on iPhone.
 - Limits: Limitless Pendant does not encrypt its Bluetooth connection, so someone nearby could read or erase a pendant that is not paired with a phone. Some Omi firmware erases audio as it sends it, so closing Life before your phone saves it can lose audio.
 
 Next: [Record and replay](/docs/voice-and-recordings/record-and-replay).
@@ -3595,6 +3619,14 @@ Each QR code works once for 5 minutes. Keep the screen private while it is shown
 ## Pair a Mac
 
 Opening the Mac app on the same Mac running Life pairs it locally without a QR code. For a second Mac that sends photos and screen words, and for the app there, see [Add a second Mac](/docs/devices-and-connections/add-a-second-mac).
+
+## Change phones
+
+1. Pair the new phone with the QR code from your computer, as above. A phone restored from a backup needs this too.
+2. Allow Bluetooth, notifications and the other permissions again when Life asks, or in the phone's own settings.
+3. If you use a pendant, [move it to the new phone](/docs/voice-and-recordings/set-up-a-pendant#move-it-to-a-new-phone).
+4. Add your saved logins and cards again, and the computer password if you use Unlock. They never leave the old phone.
+5. On the new phone, remove the old one as below. Until then it keeps full access and its notifications.
 
 ## Remove a device or lost phone
 
@@ -5157,7 +5189,7 @@ Life does not run the models itself. It includes its own copy of the T3 server, 
 
    Life starts its own T3 server, reachable only from the same computer. The agent program runs there, while the model answers from the chosen provider.
 
-   The agent can search memory, read chats, write notes, submit a request to the owner, and give part of the work to helper agents. Life includes its own copies of tools for projects (Node, Bun, npm, pnpm) and desktop apps (agent-desktop), and provides `life browser` (launching Stagehand with Life's self-signed Chrome for Testing over a private CDP pipe when installed) to read and use public websites in an isolated browser with no sign-in. On a Mac, an agent can fill a cart there and hand the browser to the owner, who pays in it from the phone; the agent can no longer read or use that browser. The turn stays open until every helper has answered. When **Access for new agent work** is set to **Isolated**, supported OpenRouter Pi turns run in a fresh OS-sandboxed worker with approved Life lookups only and no delegation.
+   The agent can search memory, read chats, write notes, submit a request to the owner, and give part of the work to helper agents. Life includes its own copies of tools for projects (Node, Bun, npm, pnpm) and desktop apps (agent-desktop), and provides `life browser` (launching Stagehand with Life's self-signed Chrome for Testing over a private CDP pipe when installed) to read and use public websites in an isolated browser with no sign-in. If a page shows a CAPTCHA, the agent can ask the owner to solve it. The owner's app shows the picture, and the agent goes on reading once it is solved. On a Mac, an agent can fill a cart there and hand the browser to the owner, who pays in it from the phone; the agent can no longer read or use that browser. The turn stays open until every helper has answered. When **Access for new agent work** is set to **Isolated**, supported OpenRouter Pi turns run in a fresh OS-sandboxed worker with approved Life lookups only and no delegation.
 
    News that arrives meanwhile is added to the running turn. If the owner writes, the agent must read those words before it can finish. See [Agent permissions](/docs/reference/how-it-works/agent-limits).
 
@@ -8663,7 +8695,7 @@ These limits apply to this route. An agent with full access can also use other p
 
    This has a cost: a site that signs in through a second address, such as a separate login service, does not work. WebSocket connections are outside this guard, as docs/SECURITY.md states: only the site's own scripts can open one.
 
-7. **Sign-in result check** (Computer): Code reads the page for up to 8 seconds: signed in, code needed, refused or unclear.
+7. **Sign-in result check** (Computer): Code reads the page for up to 8 seconds: signed in, code needed, CAPTCHA shown, refused or unclear.
 
    “Signed in” means that the sign-in form is gone and the site showed no error. It is not proof, so the agent is told to check the first page itself. Only then is the card marked as answered and the agent woken.
 
@@ -8690,6 +8722,12 @@ These limits apply to this route. An agent with full access can also use other p
    The browser also closes if its page leaves the card's address. Life does not press “Sign out” on the website, so the site may list the session until it expires there.
 
 ## Other paths
+
+- **CAPTCHA** (Phone): If the sign-in page shows a CAPTCHA, the owner solves it in the card, and the same sign-in goes on.
+
+   Life sends the app a picture of the CAPTCHA only. Each press goes back to the same place in the browser on the computer. No agent or AI model sees the picture or solves it. The browser waits within the same 30 minutes, and closes if the card is answered another way.
+
+   To show it, the browser contacts the company behind it: Google reCAPTCHA, hCaptcha or Cloudflare Turnstile. That company receives the internet address, browser details, the page address and the presses. Life does not send it the password. A site can still refuse the browser after a solved CAPTCHA.
 
 - **Kept sign-in** (Computer): With **Stay signed in on your computer** on, Life keeps the browser profile, and agents read the site again without a card.
 
