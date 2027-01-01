@@ -36,7 +36,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..DknAfjVj.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
+--><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..dEGrocnV.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
   <title>Life</title>
   <g fill="currentColor">
     <path
@@ -144,6 +144,14 @@ SOFTWARE.
 <td>Approval referencing the approved version digests</td>
 </tr>
 <tr>
+<td><code>send-scheduled</code></td>
+<td>Approval of a draft with a future send time (up to 365 days ahead)</td>
+</tr>
+<tr>
+<td><code>send-unscheduled</code></td>
+<td>Schedule cancelled by an owner app</td>
+</tr>
+<tr>
 <td><code>send-started</code></td>
 <td>Marker written before the message leaves the host</td>
 </tr>
@@ -187,7 +195,7 @@ SOFTWARE.
 <p>Life never retries a send automatically. If Life stops immediately after <code>send-started</code>, the outcome is uncertain even when nothing left the host, because the log cannot distinguish the two cases.</p>
 <p>A multi-message draft can stop partway through. Messages already sent remain sent. Any remaining messages known not to have left become a new draft.</p>
 <h2 id="approval-sources"><a class="blume-heading-anchor" href="#approval-sources">Approval sources</a></h2>
-<p>Approval can come from the owner’s app or from an assistant connected by the owner. An explicit request to send in Ask Life can also count as approval. These checks cover Life’s own send path. An agent with full access can invoke other programs directly, and Life does not block sends through those programs.</p>
+<p>Approval can come from the owner’s app or from an assistant connected by the owner. An explicit request to send in Ask Life can also count as approval. A scheduled draft fires once by code within 2 hours of its set time; past 2 hours it records a failure, reopens the draft and never retries. A full-power recurring task can send a plain text message into one chat under a time-limited <code>send-on-schedule</code> standing instruction (up to 365 days) granted by the owner, subject to six code checks and overridden by <code>ask-before-send</code>. These checks cover Life’s own send path. An agent with full access can invoke other programs directly, and Life does not block sends through those programs.</p>
 <h2 id="in-the-code"><a class="blume-heading-anchor" href="#in-the-code">In the code</a></h2>
 <ul>
 <li><code>apps/server/src/memory/needs-owner/answer-submitted-request.ts</code>: approval handling</li>

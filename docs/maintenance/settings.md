@@ -149,6 +149,7 @@ More controls live under **People and services**.
 | --- | --- |
 | **Recent AI activity** | Shows up to 50 direct AI requests Life tried to send or blocked on your computer |
 | **Data sources** | Sets each source to **In memory**, **Hidden from memory**, or **Off** |
+| **Google accounts** | Lists each Google account and what Life does with it, adds another, signs in again or removes one. In **Data sources** |
 | **History** | How far back Life reads when importing history |
 | **Photo descriptions** | Date from which Life generates local photo descriptions |
 | **Device names** | Friendly names for your devices |
@@ -177,7 +178,7 @@ All three reporting switches start off. Earlier versions turned them on automati
 | --- | --- |
 | **Whose voice counts** | Checks your voice on "Hey Life" only, or on every word |
 | **Unlock from iPhone** (**Unlock from phone** on Android) | Saves your Mac password on your phone behind biometrics |
-| **Saved logins** | Website passwords saved on your phone (including import from other password apps) and 1Password connection |
+| **Your Vault** | Website logins and payment cards saved on your phone (including import from other password apps) and 1Password connection |
 | **Codes and passwords** | Keeps codes from messages you open behind device lock, with optional encrypted saves under a Vault recovery key |
 | **Plugins** | Lists local plugins, lets you review and turn them on or off, and sets allowed chats and plugin fields |
 | **Connected apps** | Lists and revokes paired phones, Macs, satellites and assistants |

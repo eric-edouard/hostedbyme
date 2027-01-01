@@ -30,6 +30,7 @@
 - [Speaker identification](https://hostedbyme.app/docs/how-its-built/voice/voices-and-names.md): How Life extracts voice embeddings, matches speakers against known profiles and groups unnamed voices.
 - [Dictation and transcription fallback](https://hostedbyme.app/docs/how-its-built/voice/dictation.md): How dictation is transcribed on the phone and when audio falls back to the host or cloud.
 - [Hey Life voice requests](https://hostedbyme.app/docs/how-its-built/voice/hey-life.md): How voice requests are detected, transcribed, matched and sent.
+- [Live voice conversations](https://hostedbyme.app/docs/how-its-built/voice/live-voice.md): How a spoken conversation runs between the phone, Life and Gemini or ChatGPT, and how it ends.
 
 ### Agents
 

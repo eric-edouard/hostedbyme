@@ -40,7 +40,7 @@ A notification for a request can carry buttons that answer it without opening Li
 
 ## Incoming message notifications
 
-Life can notify you directly about new messages and reactions from your connected messaging networks on iPhone, Mac and Android.
+Life can notify you directly about new messages and reactions from your connected messaging networks on iPhone, Mac and Android. You can also choose in **Settings → Interruptions → Sounds**, or on the **Sound** row in the info of a chat. Tap a sound to hear and choose it. Tap **New sound** to describe one that is not in the list.
 
 - Turn notifications on per messaging app in **Settings**, **Interruptions**, **Message notifications**.
 - Choose a default for **Group chats**: **All**, **Quiet** (no sound) or **Off** (silent unless turned on for a specific group).
@@ -62,7 +62,7 @@ Life can notify you directly about new messages and reactions from your connecte
 "Make Nora's messages sound like a marimba." Life's agent picks a sound for a person, a chat, a messaging app or a kind of notification, on iPhone, Mac and Android.
 
 - The agent uses one of the five sounds Life ships, makes or finds another, or goes back to the default sound of your device. A sound lasts less than 30 seconds.
-- The most specific choice plays: the request's or reminder's own sound, then the chat's, the person's, the messaging app's and the kind's. Life may choose a sound for a request or a reminder it raises.
+- The most specific choice plays: the request's, reminder's or answer's own sound, then the chat's, the person's, the messaging app's and the kind's. Life may choose a sound for a single request, reminder or answer. Ask it to always use the same one if you prefer.
 - A sound never makes a silent notification audible. If your phone cannot get the file from your computer in time, the default sound plays.
 - On Android, each sound appears as its own notification category. Turning the ordinary category off also stops its sounds.
 

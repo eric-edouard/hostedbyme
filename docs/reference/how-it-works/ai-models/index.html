@@ -36,7 +36,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..DknAfjVj.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
+--><link href="/docs/third-party-notices.txt" rel="describedby" title="Third-party notices" type="text/plain"><link rel="stylesheet" href="/docs/_astro/WebMcp.DZeXmccv.css"><link rel="stylesheet" href="/docs/_astro/_..dEGrocnV.css"><script type="module" src="/docs/_astro/page.lxQ4NWzR.js"></script></head><body class="bg-background font-sans text-foreground antialiased" data-blume-code-copy="" data-blume-image-zoom data-i18n-copied="Copied!" data-i18n-copy-code="Copy code" data-i18n-diagram-error="Could not render this diagram." data-i18n-show-less="Show less" data-i18n-show-more="Show more"><a class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0" href="#blume-content">Skip to content</a><span hidden id="blume-new-tab-hint">Opens in a new tab</span><header class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]" data-blume-header><div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1"><button aria-controls="blume-nav-drawer" aria-expanded="false" aria-label="Toggle navigation" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden" data-blume-nav-toggle type="button"><svg aria-hidden="true" height="20" width="20"><use href="#blume-i-menu"></use></svg></button><a class="inline-flex min-w-0 items-center gap-2 font-semibold text-base text-foreground" href="/docs"><span aria-hidden="true" class="inline-flex h-5 shrink-0 items-center [&amp;&gt;svg]:h-5 [&amp;&gt;svg]:w-auto"><svg viewBox="0 -860 1567 860" xmlns="http://www.w3.org/2000/svg">
   <title>Life</title>
   <g fill="currentColor">
     <path
@@ -75,7 +75,7 @@ SOFTWARE.
 <li>
 <p><strong>Model and effort selection</strong> (Computer): Selects the model and reasoning effort for each task in code. Subscriptions default to the lightest level.</p>
 <p>On a subscription, one setting covers almost all memory work. “Economy” is the default: Haiku with Claude, or GPT-6.1 Sol at low effort with Codex. “Balanced” means Sonnet or medium effort, “High” means Opus or high effort.</p>
-<p>OpenRouter defaults to DeepSeek V4.1 Flash on hosts listed as keeping no data. The owner can choose another model that supports images and reasoning and has enough context. Life marks models that may keep a copy. Life uses low reasoning effort for facts and episodes and high effort for pages. In a test, low effort produced about as many correct facts and half as many wrong ones as high effort.</p>
+<p>OpenRouter defaults to DeepSeek V4.1 Flash on hosts listed as having no routine storage. The owner can choose another model that supports images and reasoning and has enough context. Life marks models that may keep a copy. Life uses low reasoning effort for facts and episodes and high effort for pages. In a test, low effort produced about as many correct facts and half as many wrong ones as high effort.</p>
 <p>Finding the end of a “Hey Life” request always uses the fastest level. The model that grades Life’s tests has its own fixed level, so that results stay comparable.</p>
 </li>
 <li>
@@ -91,9 +91,9 @@ SOFTWARE.
 <p>The next host always belongs to the same service.</p>
 </li>
 <li>
-<p><strong>OpenRouter</strong> (Outside service): openrouter.ai passes the call to one named host. With the default model, the host keeps nothing.</p>
-<p>OpenRouter receives the instructions, the text and the images, and passes them to the host. Every request refuses the collection of data. If OpenRouter lists hosts of the model that keep nothing, Life uses only those and demands zero data retention. Life relies on that list; it cannot look inside a host.</p>
-<p>A model without such a host may keep a copy. It receives nothing until the owner chooses it in the app, where it is marked. If a chosen model stops keeping nothing, Life pauses it and the owner keeps it or chooses another.</p>
+<p><strong>OpenRouter</strong> (Outside service): openrouter.ai passes the call to one named host. The default model uses hosts listed for zero retention.</p>
+<p>OpenRouter receives the instructions, the text and the images, and passes them to the host. Life asks hosts to decline data collection. When OpenRouter lists hosts for that model with no routine storage, Life uses only those hosts and requests zero data retention. Life relies on that list. See <a href="/docs/privacy-and-security/what-leaves-your-computer">what zero retention covers and its exception</a>.</p>
+<p>A model without such a host may keep a copy. It receives nothing until the owner chooses it in the app, where it is marked. If a chosen model loses its zero-retention hosts, Life pauses it and the owner keeps it or chooses another.</p>
 <p>Life reads OpenRouter’s public list again after one hour. Without the list, only the default model runs, on fixed hosts: DeepInfra and Morph, or Modal and Fireworks first for “Fastest”. Reading the list sends no key and no personal data.</p>
 </li>
 <li>
@@ -114,7 +114,7 @@ SOFTWARE.
 <li>
 <p><strong>Claude</strong> (Outside service): Anthropic (api.anthropic.com) receives the calls through Claude Code, on the owner’s subscription.</p>
 <p>Anthropic receives the instructions, the text and the images of each call. Claude Code also sends its own usage statistics.</p>
-<p>What Anthropic keeps, and for how long, follows from the owner’s agreement with Anthropic. Life cannot set it for a subscription and makes no promise about it. This is a difference from OpenRouter, where a request can demand that nothing is kept when the model has a host that offers it.</p>
+<p>What Anthropic keeps, and for how long, follows from the owner’s agreement with Anthropic. Life cannot set it for a subscription and makes no promise about it. This is a difference from OpenRouter, where Life can request zero retention when the model has a host that offers it.</p>
 </li>
 <li>
 <p><strong>Codex</strong> (Outside service): OpenAI (chatgpt.com) receives the calls through the Codex program, on the owner’s ChatGPT subscription.</p>
@@ -131,7 +131,7 @@ SOFTWARE.
 <p><strong>Local models</strong> (Computer): Transcribes speech on the host by default. On a Mac, photo descriptions and semantic search embeddings also run locally.</p>
 <p>Parakeet writes the words of recordings. On a Mac, Qwen3.5-9B describes photos from the photo library, so the photos themselves never leave, and EmbeddingGemma-300M compares meaning for the search. The resulting words are then text like any other, and can go to the chosen provider.</p>
 <p>The files of these two models come from Hugging Face, which sees only the download. Life compares each file with a fixed fingerprint before use.</p>
-<p>Cloud speech is off by default. If the owner turns it on, the sound goes to Microsoft’s MAI model on Azure through OpenRouter, with the demand to keep nothing. That can be only the parts in a language Parakeet does not know, or everything. See <a href="/docs/reference/how-it-works/transcription">Recording transcription</a>.</p>
+<p>Cloud speech is off by default. If the owner turns it on, the sound goes to Microsoft’s MAI model on Azure through OpenRouter, with zero retention requested. That can be only the parts in a language Parakeet does not know, or everything. See <a href="/docs/reference/how-it-works/transcription">Recording transcription</a>.</p>
 </li>
 </ul>
 <p>Privacy and security: <a href="/docs/agents-and-ai/ai-models-and-spending#privacy-and-security">AI models and spending</a>.</p>

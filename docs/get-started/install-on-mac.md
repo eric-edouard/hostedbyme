@@ -14,7 +14,7 @@ Open the `.dmg`, drag Life to `Applications`, and follow the setup window. Life 
 ## Install
 
 1. Open the `.dmg` and drag Life to `Applications`. Leave it there, so updates can install.
-2. Open Life. Setup checks your Mac, asks for permissions, connects your AI account (or choose **Set up later** to pair your phone first while memory and Ask Life wait) and shows a QR code for your phone.
+2. Open Life. Setup checks your Mac, asks for permissions, lets you [choose AI and decide whether to draft replies](/docs/get-started/requirements-and-costs#ai-account) (or choose **Set up later** to pair your phone first while memory and Ask Life wait) and shows a QR code for your phone.
 3. Install the phone app, then scan the QR code: [iPhone](/docs/get-started/install-on-iphone) or [Android](/docs/get-started/install-on-android).
 4. To reach your Mac when you are away, open **Settings**, **Computer**, **Computer sleep** on your phone and choose **Never**. Low battery or heat can still put the Mac to sleep.
 
