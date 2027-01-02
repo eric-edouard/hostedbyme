@@ -20,7 +20,7 @@ If you downloaded the installer from Life's official release, click More info, t
 ## Install
 
 1. Run `LifeApp-<version>-win-Setup.exe` on an x64 PC.
-2. Setup opens in your browser, from your own PC. It checks the PC, lets you [choose AI and decide whether to draft replies](/docs/get-started/requirements-and-costs#ai-account) (or choose **Set up later** to pair your phone first while memory and Ask Life wait) and shows a QR code for your phone.
+2. Setup opens in your browser, from your own PC. It checks the PC, lets you [choose AI and decide whether to draft replies](/docs/get-started/requirements-and-costs#ai-account) (or choose **Set up later** to pair your phone first while memory and Ask Life wait), offers screen search and remote control, and shows a QR code for your phone.
 3. Install the phone app, then scan the QR code: [iPhone](/docs/get-started/install-on-iphone) or [Android](/docs/get-started/install-on-android).
 4. To reach your PC when you are away, open **Settings**, **Computer**, **Computer sleep** on your phone and choose **Never**.
 
@@ -31,7 +31,7 @@ iMessage, Apple Notes, unlocking the computer from a phone and running commands 
 ## Privacy and security
 
 - Reads: The sources you connect.
-- Stored: On your PC, not encrypted by Life. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
+- Stored: On your PC. Life encrypts its folder with Windows EFS on supported editions once backups are verified and your recovery key is saved. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
 - Leaves your computer: Your AI provider receives the text and files it needs to work. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
 - Who approves: You run the installer and finish setup on the PC.
 - Turn it off: Quit Life from the system tray, or uninstall it in Windows Settings.

@@ -6,7 +6,7 @@ code:
   - apps/ios/Kit/Sources/HeyLife/**
   - apps/ios/Kit/Sources/AudioPipeline/Press/**
   - apps/ios/Life/Root/AppDelegate+Press.swift
-  - apps/ios/Life/Settings/Areas/PendantPage.swift
+  - apps/ios/Life/Settings/Areas/PendantSettingsRows.swift
   - apps/ios/Life/Dictation/**
   - apps/ios/Kit/Sources/FieldDictation/**
   - apps/android/app/src/main/kotlin/com/ericedouard/life/heylife/**
@@ -47,6 +47,10 @@ Follow-ups without a new "Hey Life" use the stricter every-word check. If Life r
 ## Dictate in a field
 
 Tap the microphone in Ask Life or a chat composer. Your phone transcribes on the device, and can send short pieces of audio to your computer while you speak. When unsure, it sends the whole clip to your computer and marks unsure words to check before sending.
+
+Start dictating in Life's chat and you can use the rest of the app while you talk. A bar at the bottom shows that Life still hears you, with **Stop** and **Send**. Tap its words to go back to the chat.
+
+You can leave the app too: Life keeps recording. iPhone shows the time in the Dynamic Island and on the Lock Screen. Android shows a notification with **Stop**. Tap either to go back.
 
 A pendant that is recording can also record and transcribe what you dictate. Pause it before you dictate something private. Unfinished dictation audio stays on your phone for up to 7 days.
 

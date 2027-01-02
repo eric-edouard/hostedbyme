@@ -17,7 +17,7 @@ Download `Life.apk`, allow your browser to install it, then scan the QR code on 
 1. Download `Life.apk` from Life's official release.
 2. Open the file. If Android blocks it, allow installs from your browser or file manager.
 3. On a Samsung phone, turn off Auto Blocker if it stops the install. Turn it on again after.
-4. On your computer, choose **Pair an app** in Life's menu. Setup also shows the QR code at its last step.
+4. On your computer, choose **Pair an app** in Life's menu. Setup also shows this QR code.
 5. Open Life on your phone and scan the code within 5 minutes.
 
 The phone then connects to your computer over an encrypted link. Life also tries to register a web address for your computer. Pairing works even if that registration fails.
@@ -34,7 +34,7 @@ Life asks for some permissions during setup, and for others when you first use a
 | --- | --- |
 | Notifications | Tell you about messages, drafts and answers |
 | Microphone | Dictate |
-| Nearby devices | Connect a pendant |
+| Nearby devices | Pair a pendant |
 | Location | Record places about every 5 minutes with a pendant. Recording in the background needs its own permission |
 | Health Connect | Read sleep, workouts and active calories |
 | Alarms and reminders | Ring on time. Without it, reminders can come late |

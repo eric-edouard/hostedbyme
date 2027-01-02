@@ -9,12 +9,12 @@ code:
   - apps/server/src/host/processes/voice.ts
 ---
 
-Open the `.dmg`, drag Life to `Applications`, and follow the setup window. Life asks for the macOS permissions your chosen features need.
+Open the `.dmg`, drag Life to `Applications`, and follow the setup window. Setup asks for the macOS permissions Life uses, each one yours to skip.
 
 ## Install
 
 1. Open the `.dmg` and drag Life to `Applications`. Leave it there, so updates can install.
-2. Open Life. Setup checks your Mac, asks for permissions, lets you [choose AI and decide whether to draft replies](/docs/get-started/requirements-and-costs#ai-account) (or choose **Set up later** to pair your phone first while memory and Ask Life wait) and shows a QR code for your phone.
+2. Open Life. Setup checks your Mac, lists the permissions Life uses, lets you [choose AI and decide whether to draft replies](/docs/get-started/requirements-and-costs#ai-account) (or choose **Set up later** to pair your phone first while memory and Ask Life wait), offers screen search and remote control, and shows a QR code for your phone. Once a phone is paired, it offers to unlock your Mac from there.
 3. Install the phone app, then scan the QR code: [iPhone](/docs/get-started/install-on-iphone) or [Android](/docs/get-started/install-on-android).
 4. To reach your Mac when you are away, open **Settings**, **Computer**, **Computer sleep** on your phone and choose **Never**. Low battery or heat can still put the Mac to sleep.
 
@@ -38,7 +38,7 @@ macOS 27 calls **Accessibility** "Device Control and Data Access". macOS can ask
 ## Privacy and security
 
 - Reads: The sources you turn on, through the permissions you grant.
-- Stored: On your Mac, not encrypted by Life. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
+- Stored: On your Mac. Life can encrypt its folder on macOS 26 or later once backups are verified and you approve it. See [Storage and encryption](/docs/privacy-and-security/storage-and-encryption).
 - Leaves your computer: Your AI provider receives the text and files it needs to work. See [What leaves your computer](/docs/privacy-and-security/what-leaves-your-computer).
 - Who approves: You, in macOS, for each permission.
 - Turn it off: Remove a permission in macOS System Settings, or turn off a source in **Settings**, **Privacy**, **Data sources**.
